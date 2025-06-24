@@ -1,4 +1,6 @@
-import Navbar from "./components/Navbar"
+import Navbar from "./components/Navbar";
+import LandingPage from "./pages/Landing_Page";
+import ServicePage from "./pages/Service_Page";
 
 function App() {
   
@@ -6,7 +8,8 @@ function App() {
   return (
     <>
       <Navbar/>
-      <div className="h-[1600px] bg-[#191919]"></div>
+      <LandingPage />
+      <ServicePage />
     </>
   )
 }

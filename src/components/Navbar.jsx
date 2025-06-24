@@ -49,8 +49,8 @@ export default function Navbar() {
 
     return (
         <nav 
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
-            ${scrolled ? 'bg-[#191919]/50 backdrop-blur-md shadow-md' : 'bg-[#191919] backdrop-blur-sm'}
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out
+            ${scrolled ? 'bg-[#191919]/30 backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] border-b border-white/20' : 'bg-[#191919] border-b border-[#262626]'}
             lg:px-[162px] lg:py-6 px-6 py-4 flex justify-between items-center`}>
             
             {/* Logo */}
@@ -66,7 +66,7 @@ export default function Navbar() {
                     <a 
                         key={index}
                         className='font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#E6E6E6]
-                        hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all'
+                        hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all ease-in-out'
                         href={item.link}>
                         {item.name}
                     </a>
@@ -78,7 +78,7 @@ export default function Navbar() {
                 <a href="#contact">
                     <button 
                         className='bg-[#3B82F6] px-6 py-4 rounded-lg font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#262626]
-                        hover:bg-[#2563EB] hover:font-semibold transition-all cursor-pointer'>
+                        hover:bg-[#2563EB] hover:font-semibold transition-all duration-300 ease-in-out cursor-pointer'>
                         Contact Us
                     </button>
                 </a>
