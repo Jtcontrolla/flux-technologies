@@ -51,7 +51,7 @@ export default function Navbar() {
         <nav 
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out
             ${scrolled ? 'bg-[#191919]/30 backdrop-blur-md shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] border-b border-white/20' : 'bg-[#191919] border-b border-[#262626]'}
-            lg:px-[162px] lg:py-6 px-6 py-4 flex justify-between items-center`}>
+            lg:px-[81px] lg:py-6 px-6 py-4 flex justify-between items-center`}>
             
             {/* Logo */}
             <div>
