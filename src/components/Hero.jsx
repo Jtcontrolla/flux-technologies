@@ -47,7 +47,7 @@ export default function Hero() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: 'easeOut' }}
                         viewport={{ once: false, amount: 0.3 }}
-                        className="font-barlow font-semibold text-5xl lg:text-[68px] leading-[100%] tracking-[0] text-center 
+                        className="font-barlow font-semibold text-5xl lg:text-[58px] leading-[100%] tracking-[0] text-center 
                             bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent w-full max-w-[850px] xl:max-w-[1160px]">
                         Flux Technologies <span className="text-white"> - Reimagining Digital. One Pixel at a Time.</span>
                     </motion.h1>
