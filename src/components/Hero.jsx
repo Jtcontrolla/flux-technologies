@@ -33,7 +33,7 @@ export default function Hero() {
                     backgroundBlendMode: 'normal',
                     opacity: '1'
                 }}>
-
+                <div className="absolute inset-0 bg-black/40 z-0" />
                 {/* Static Abstract Design */}
                 <img
                     src={AbstractDesign}
@@ -97,7 +97,6 @@ export default function Hero() {
                     <motion.div
                         variants={tagVariants}
                         custom={1}
-                        whileHover={{ boxShadow: '0 0 8px #3B82F6' }}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
                         Startups
                     </motion.div><span className="hidden lg:block">,</span>
@@ -105,7 +104,6 @@ export default function Hero() {
                     <motion.div
                         variants={tagVariants}
                         custom={2}
-                        whileHover={{ boxShadow: '0 0 8px #3B82F6' }}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
                         Enterprise Leaders
                     </motion.div><span className="hidden lg:block">,</span>
@@ -113,7 +111,6 @@ export default function Hero() {
                     <motion.div
                         variants={tagVariants}
                         custom={3}
-                        whileHover={{ boxShadow: '0 0 8px #3B82F6' }}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
                         Media & Publishers
                     </motion.div>
@@ -128,7 +125,6 @@ export default function Hero() {
                     <motion.div
                         variants={tagVariants}
                         custom={5}
-                        whileHover={{ boxShadow: '0 0 8px #3B82F6' }}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
                         Social Good
                     </motion.div>
@@ -141,21 +137,25 @@ export default function Hero() {
                     transition={{ duration: 0.7, delay: 0.6, ease: 'easeOut' }}
                     viewport={{ once: false, amount: 0.3 }}
                     className="mt-[50px] mb-5 flex flex-col lg:flex-row items-center gap-[13px] z-10">
-                    <motion.div whileHover={{ scale: 1.05, boxShadow: '0 0 8px #3B82F6' }}>
+                    <div>
                         <a href="#work">
-                            <button className="rounded-[10px] border border-[#333333] py-[18px] px-7 
+                            <motion.button className="rounded-[10px] border border-[#333333] py-[18px] px-7 
                                 bg-[#242424]/20 backdrop-blur-md 
-                                font-barlow font-medium text-lg leading-[100%] tracking-[0] text-white cursor-pointer transition-all duration-300 ease-in-out">
+                                font-barlow font-medium text-lg leading-[100%] tracking-[0] text-white 
+                                cursor-pointer transition-all duration-300 ease-in-out"
+                                whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
                                 Our Work
-                            </button>
+                            </motion.button>
                         </a>
-                    </motion.div>
+                    </div>
                     <div>
                         <a href="#contact">
-                            <button className="rounded-lg border border-[#3B82F6] py-4 px-6 
-                                bg-[#3B82F6] hover:bg-[#2563EB] font-barlow font-medium hover:font-semibold text-lg leading-[150%] tracking-[0] text-[#262626] cursor-pointer">
+                            <motion.button className="rounded-lg border border-[#3B82F6] py-4 px-6 
+                                bg-[#3B82F6] hover:bg-[#2563EB] font-barlow font-medium hover:font-semibold text-lg 
+                                leading-[150%] tracking-[0] text-[#262626] cursor-pointer transition-all duration-300 ease-in-out"
+                                whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
                                 Contact Us
-                            </button>
+                            </motion.button>
                         </a>
                     </div>
                 </motion.div>

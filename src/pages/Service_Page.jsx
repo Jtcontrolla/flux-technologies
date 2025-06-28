@@ -1,7 +1,9 @@
+import Navbar from '../components/Navbar'
+
 export default function ServicePage() {
     return (
-        <div>
-            
-        </div>
+        <section id='services'>
+            <Navbar /> 
+        </section>
     )
 }
