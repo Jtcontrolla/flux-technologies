@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 html {
@@ -9,4 +10,47 @@ html {
 @theme {
     --font-barlow: 'Barlow', sans-serif;
     --font-inter: 'Inter', sans-serif;
+    --font-archivo: 'Archivo', sans-serif;
+    --font-segoe: 'Segoe UI', sans-serif;
+}
+
+/* Custom class for gradient border and background */
+.gradient-border-wrapper {
+    background: linear-gradient(#2E2E2E, #2E2E2E 0%);
+    padding: 1px;
+    border-radius: 12px;
+}
+
+.gradient-border-inner {
+  background: linear-gradient(#242424, #242424 0%);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* Custom class for checkbox */
+.custom-checkbox {
+    position: relative;
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background-color: #262626;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.custom-checkbox img {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2 ease;
+}
+
+input[type='checkbox']:checked + label .custom-checkbox img {
+    opacity: 1;
+    transform: scale(1);
 }
