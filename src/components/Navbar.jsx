@@ -74,7 +74,8 @@ export default function Navbar() {
                                 key={index}
                                 to={`/${item.link}`}
                                 className='font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#E6E6E6]
-                                hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all ease-in-out'>
+                                hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all ease-in-out'
+                            >
                                 {item.name}
                             </Link>
                         );
@@ -85,7 +86,8 @@ export default function Navbar() {
                             key={index}
                             href={item.link}
                             className='font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#E6E6E6]
-                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all ease-in-out'>
+                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all ease-in-out'
+                        >
                             {item.name}
                         </a>
                     ) : (
@@ -93,7 +95,8 @@ export default function Navbar() {
                             key={index}
                             to={item.link}
                             className='font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#E6E6E6]
-                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all ease-in-out'>
+                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all ease-in-out'
+                        >
                             {item.name}
                         </Link>
                     );
@@ -144,7 +147,8 @@ export default function Navbar() {
                                 to={`/${item.link}`}
                                 onClick={() => setMobileMenuOpen(false)}
                                 className='font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#E6E6E6]
-                                hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all'>
+                                hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all'
+                            >
                                 {item.name}
                             </Link>
                         );
@@ -156,7 +160,8 @@ export default function Navbar() {
                             href={item.link}
                             onClick={() => setMobileMenuOpen(false)}
                             className='font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#E6E6E6]
-                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all'>
+                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all'
+                        >
                             {item.name}
                         </a>
                     ) : (
@@ -165,7 +170,8 @@ export default function Navbar() {
                             to={item.link}
                             onClick={() => setMobileMenuOpen(false)}
                             className='font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#E6E6E6]
-                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all'>
+                            hover:bg-[#262626] hover:font-semibold hover:px-6 hover:py-3.5 hover:rounded-lg transition-all'
+                        >
                             {item.name}
                         </Link>
                     );
