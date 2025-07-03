@@ -61,8 +61,8 @@ export default function Contact () {
                         </a>
                     </motion.div>
                 </div>
-                <div className="px-[134px]">
-                    <div className="p-20 border border-[#262626]">
+                <div className="lg:px-[134px]">
+                    <div className="lg:p-20 p-1.5 border border-[#262626]">
                         <form action="" className="flex flex-col gap-y-10">
                             <div className="flex flex-col lg:flex-row justify-evenly gap-10">
                                 <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
