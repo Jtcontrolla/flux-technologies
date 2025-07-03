@@ -115,7 +115,7 @@ export default function Pricing() {
 
                 {/* Header Section with Parallax Background */}
                 <div
-                    className="relative flex flex-col justify-center items-center lg:px-[300px] py-[120px] gap-3.5"
+                    className="relative flex flex-col justify-center items-center lg:px-[300px] py-[200px] gap-3.5"
                     style={{
                         backgroundImage: `url(${Squares}), url(${PricingImage})`,
                         backgroundRepeat: 'repeat, no-repeat',
@@ -165,7 +165,7 @@ export default function Pricing() {
                                     {item.desc}
                                 </p>
                                 <div className='w-full mt-4'>
-                                    <a href="">
+                                    <a href="#contact">
                                         <motion.button className='bg-[#3B82F6] border-[1.12px] border-[#3B82F6] rounded-[15px] px-4 py-[18px]
                                             font-archivo font-normal text-[16px] leading-[100%] text-white w-full cursor-pointer transition-all
                                             ease-in-out duration-100'

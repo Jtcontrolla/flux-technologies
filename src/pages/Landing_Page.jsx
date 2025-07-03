@@ -4,6 +4,7 @@ import Service from "../components/Service"
 import Process from "../components/Process"
 import Pricing from "../components/Pricing"
 import FAQ from "../components/FAQ"
+import Contact from "../components/Contact"
 
 export default function LandingPage() {
     return (
@@ -14,6 +15,7 @@ export default function LandingPage() {
             <Process />
             <Pricing />
             <FAQ />
+            <Contact />
         </>
     )
 }
