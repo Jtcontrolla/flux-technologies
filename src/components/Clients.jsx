@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import LandD from '../assets/L_and_D.svg';
 import Foxcom from '../assets/Foxcom_Synergy.svg';
 import Paul from '../assets/Paulazanda.svg';
@@ -11,7 +12,12 @@ export default function clients () {
     return (
         <section id="clients" className="lg:px-[130px] py-8 bg-[#191919]">
             <h2 className="font-segoe font-normal text-xl leading-7 text-center text-[#3B82F6]">Clients</h2>
-            <div className="pt-[35px] flex flex-col lg:flex-row items-center justify-center gap-8">
+            <motion.div 
+                className="pt-[35px] flex flex-col lg:flex-row items-center justify-center gap-8"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.3 }}
+                transition={{ duration: 0.8 }}>
                 <div>
                     <a href="">
                         <div className='flex gap-1 items-center'>
@@ -60,8 +66,13 @@ export default function clients () {
                         </div>
                     </a>
                 </div>
-            </div>
-            <div className="pt-[32px] flex flex-col lg:flex-row items-center justify-center gap-8">
+            </motion.div>
+            <motion.div 
+                className="pt-[32px] flex flex-col lg:flex-row items-center justify-center gap-8"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.3 }}
+                transition={{ duration: 0.8 }}>
                 <div>
                     <a href="">
                         <div className='flex gap-1 items-center'>
@@ -78,7 +89,7 @@ export default function clients () {
                         </div>
                     </a>
                 </div>
-            </div>
+            </motion.div>
         </section>
     )
 }

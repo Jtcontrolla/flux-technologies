@@ -49,7 +49,6 @@ export default function Service() {
                             Transform your brand with our innovative digital solutions that captivate and engage your audience.
                         </p>
                     </motion.div>
-
                 </div>
 
                 {/* Service Cards */}
@@ -58,11 +57,13 @@ export default function Service() {
                         title: "Design",
                         icon: BrushIcon,
                         desc: "At Flux, our design team is passionate about creating stunning, user-centric designs that captivate your audience and elevate your brand. We believe that great design is not just about aesthetics; it's about creating seamless and intuitive user experiences.",
-                    }, {
+                    }, 
+                    {
                         title: "Engineering & Development",
                         icon: PuzzleIcon,
                         desc: "Our engineering team combines technical expertise with a passion for innovation to build robust and scalable digital solutions. We leverage the latest technologies and best practices to deliver high-performance applications & softwares tailored to your specific needs.",
-                    }, {
+                    }, 
+                    {
                         title: "Project Management",
                         icon: BatteryIcon,
                         desc: "Our experienced project management team ensures that your projects are delivered on time, within budget, and according to your specifications. We follow industry-standard methodologies and employ effective communication and collaboration tools to keep you informed throughout the development process.",
@@ -86,7 +87,11 @@ export default function Service() {
                                     </p>
                                 </div>
                                 <div className='mt-[104px] w-full'>
-                                    <a href="">
+                                    <a href={
+                                        card.title === "Design" ? "/Flux-Technologies/services#design" :
+                                        card.title === "Engineering & Development" ? "/Flux-Technologies/services#engineering" :
+                                        card.title === "Project Management" ? "/Flux-Technologies/services#project" :
+                                        "#"}>
                                         <motion.button
                                             className='rounded-lg px-4 py-[18px] bg-[#262626] w-full cursor-pointer
                                             font-barlow font-medium text-lg leading-6 -tracking-[0.6%] text-white transition-all

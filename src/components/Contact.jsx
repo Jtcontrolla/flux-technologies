@@ -51,20 +51,25 @@ export default function Contact () {
                         <p className='font-barlow font-normal text-[14px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
                             We would love to hear from you and discuss how we can help bring your digital ideas to life. Here are the different ways you can get in touch with us.
                         </p>
-                        <a href="">
+                        <div onClick={() => window.scrollBy({ top: 350, behavior: 'smooth' })}>
                             <motion.button className='bg-[#3B82F6] border-[1.12px] border-[#3B82F6] rounded-[15px] px-[34px] py-[18px] mt-[50px]
                                     font-archivo font-medium text-lg leading-[150%] text-[#1A1A1A] cursor-pointer transition-all
                                     ease-in-out duration-100'
                                     whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
                                 Start Project
                             </motion.button>
-                        </a>
+                        </div>
                     </motion.div>
                 </div>
                 <div className="lg:px-[134px]">
                     <div className="lg:p-20 p-1.5 border border-[#262626]">
                         <form action="" className="flex flex-col gap-y-10">
-                            <div className="flex flex-col lg:flex-row justify-evenly gap-10">
+                            <motion.div 
+                                className="flex flex-col lg:flex-row justify-evenly gap-10"
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: false, amount: 0.3 }}
+                                transition={{ duration: 0.8 }}>
                                 <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Full Name</label>
                                     <input type="text" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
@@ -75,8 +80,13 @@ export default function Contact () {
                                     <input type="email" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
                                             focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" />
                                 </div>
-                            </div>
-                            <div className="flex flex-col gap-10 rounded-xl border border-[#262626] p-10 bg-[#242424]/50 w-full">
+                            </motion.div>
+                            <motion.div 
+                                className="flex flex-col gap-10 rounded-xl border border-[#262626] p-10 bg-[#242424]/50 w-full"
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: false, amount: 0.3 }}
+                                transition={{ duration: 0.8 }}>
                                 <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Why are you contacting us?</label>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-6 gap-x-2.5">
                                     {[
@@ -104,8 +114,13 @@ export default function Contact () {
                                         </div>
                                     ))}
                                 </div>
-                            </div>
-                            <div className="flex flex-col gap-10 rounded-xl border border-[#262626] p-10 pb-[65px] bg-[#242424]/50 w-full">
+                            </motion.div>
+                            <motion.div 
+                                className="flex flex-col gap-10 rounded-xl border border-[#262626] p-10 pb-[65px] bg-[#242424]/50 w-full"
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: false, amount: 0.3 }}
+                                transition={{ duration: 0.8 }}>
                                 <div className="flex flex-col gap-3.5">
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Your Budget</label>
                                     <label className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-[#E6E6E6]">
@@ -184,13 +199,23 @@ export default function Contact () {
                                         `}
                                     </style>
                                 </div>
-                            </div>
-                            <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
+                            </motion.div>
+                            <motion.div 
+                                className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full"
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: false, amount: 0.3 }}
+                                transition={{ duration: 0.8 }}>
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Your Message</label>
                                     <input type="text" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
                                             focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" />
-                            </div>
-                            <div className="flex justify-center">
+                            </motion.div>
+                            <motion.div 
+                                className="flex justify-center"
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: false, amount: 0.3 }}
+                                transition={{ duration: 0.8 }}>
                                 <a href="">
                                     <motion.button
                                         className="rounded-lg py-[18px] px-11 bg-[#3B82F6] font-barlow font-medium text-lg leading-[150%] 
@@ -199,7 +224,7 @@ export default function Contact () {
                                             Submit
                                     </motion.button>
                                 </a>
-                            </div>
+                            </motion.div>
                         </form>
                     </div>
                 </div>
