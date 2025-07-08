@@ -3,6 +3,7 @@ import FluxLogo from '../assets/flux_nav_logo.svg';
 import Facebook from '../assets/facebook.svg';
 import Twitter from '../assets/twitter.svg';
 import LinkedIn from '../assets/linkedin.svg';
+import Instagram from '../assets/square-instagram-brands.svg'
 import Mail from '../assets/mail.svg';
 import Phone from '../assets/phone.svg';
 import Location from '../assets/location.svg';
@@ -28,7 +29,7 @@ export default function Footer () {
                     </ul>
                     <div className='py-3.5 px-3.5 border border-[#262626] rounded-xl flex flex-col lg:flex-row items-center gap-5'>
                         <p className='font-barlow font-medium text-base leading-[150%] text-[#E6E6E6]'>Stay Connected</p>
-                        <div className='flex gap-3.5'>
+                        <div className='flex gap-1.5'>
                             <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
                                 <img src={Facebook} alt="Facebook" />
                             </a>
@@ -38,6 +39,9 @@ export default function Footer () {
                             <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
                                 <img src={LinkedIn} alt="LinkedIn" />
                             </a>
+                            {/* <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
+                                <img src={Instagram} alt="Instagram"/>
+                            </a> */}
                         </div>
                     </div>
                 </div>

@@ -39,7 +39,7 @@ export default function ServicePage() {
                     }}>
                     <div className="absolute inset-0 bg-black/40 z-0" />
                     {/* Green tint overlay (ACFF24 with 80% opacity) */}
-                    <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#ACFF24', opacity: 0.8 }} />
+                    <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#3B82F6', opacity: 0.8 }} />
                     <motion.div 
                         className='absolute z-10 text-center'
                         initial={{ opacity: 0, y: 50 }}
@@ -71,7 +71,7 @@ export default function ServicePage() {
                                 }}>
                                 <div className="absolute inset-0 bg-black/40 z-0" />
                                 {/* Green tint overlay (ACFF24 with 80% opacity) */}
-                                <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#ACFF24', opacity: 0.8 }} />
+                                <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#3B82F6', opacity: 0.8 }} />
                                 <motion.div
                                     initial={{ opacity: 0, y: 40 }}
                                     whileInView={{ opacity: 1, y: 0 }}
