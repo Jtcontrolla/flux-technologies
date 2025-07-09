@@ -98,8 +98,8 @@ export default function FAQ () {
                             className={`flex gap-[20px] justify-between items-center cursor-pointer
                                 ${openIndex === index ? 'text-[#3B82F6]' : 'text-white hover:text-[#3B82F6]'}`}
                                 onClick={() => toggleFAQ(index)}>
-                                <div className='gradient-border-wrapper'>
-                                    <div className="gradient-border-inner">
+                                <div className='relative group p-[1px] rounded-lg bg-gradient-to-b from-[#2E2E2E] to-transparent'>
+                                    <div className="rounded-lg p-5 bg-gradient-to-b from-[#242424] to-transparent">
                                         <h3 className="font-barlow font-semibold text-[28px] leading-[150%] text-inherit">
                                             0<span>{index + 1}</span>
                                         </h3>
