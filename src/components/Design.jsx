@@ -35,7 +35,7 @@ export default function Design () {
                 transition={{ duration: 0.8 }}>
                 <h2 className="font-barlow font-semibold text-5xl leading-[100%] text-white  p-2.5 lg:px-[50px]">Design</h2>
                 <p className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
-                    At Flux Technologies, our design team is passionate about creating stunning, 
+                    At Flux Creative Technologies, our design team is passionate about creating stunning, 
                     user-centric designs that captivate your audience and elevate your brand. 
                     We believe that great design is not just about aesthetics; it's about creating seamless and intuitive user experiences. 
                 </p>

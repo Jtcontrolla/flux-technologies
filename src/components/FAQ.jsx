@@ -8,22 +8,22 @@ import XIcon from '../assets/x-mark.svg';
 const faqs = [
     {
         id: 1,
-        question: 'What service does Flux Technologies provide?',
-        answer: 'Flux Technologies offers a range of services including design, engineering, and project management. We specialize in user experience design, web development, mobile app development, custom software development, branding and identity, and more.'
+        question: 'What service does Flux Creative Technologies provide?',
+        answer: 'Flux Creative Technologies offers a range of services including design, engineering, and project management. We specialize in user experience design, web development, mobile app development, custom software development, branding and identity, and more.'
     },
     {
         id: 2,
-        question: 'How can Flux Technologies help my business?',
+        question: 'How can Flux Creative Technologies help my business?',
         answer: 'We help businesses by providing tailored digital solutions that enhance user engagement, streamline operations, and drive growth. Our team works closely with clients to understand their unique needs and deliver solutions that align with their business goals.'
     },
     {
         id: 3,
-        question: 'What industries does Flux Technologies work with?',
+        question: 'What industries does Flux Creative Technologies work with?',
         answer: 'We work with a diverse range of industries including healthcare, finance, education, e-commerce, and more. Our expertise allows us to adapt our services to meet the specific needs of various sectors.',
     },
     {
         id: 4,
-        question: 'How long does it take to complete a project with Flux Technologies?',
+        question: 'How long does it take to complete a project with Flux Creative Technologies?',
         answer: 'The timeline for project completion varies based on the scope and complexity of the project. We typically provide a detailed timeline during the initial consultation phase, ensuring transparency and alignment with client expectations.'
     },
     {

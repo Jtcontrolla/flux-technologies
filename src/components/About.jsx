@@ -59,7 +59,7 @@ export default function About() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}>
                         <h2 className="font-barlow font-semibold text-4xl md:text-5xl leading-[150%] tracking-normal text-white text-left">
-                            About <span className='bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent'>Flux Technologies</span>
+                            About <span className='bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent'>Flux Creative Technologies</span>
                         </h2>
                         <p className='mt-5 font-barlow font-normal text-[18px] md:text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                             Flux is a digital product agency that is passionate about crafting exceptional digital experiences.
@@ -105,7 +105,7 @@ export default function About() {
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}>
-                    What We Do At <span className='bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent'>Flux Technologies</span>
+                    What We Do At <span className='bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent'>Flux Creative Technologies</span>
                 </motion.h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 border-t border-[#262626] my-20 px-2.5 lg:px-[35px]'>
                     {services.map((item, index) => (
