@@ -71,7 +71,7 @@ export default function Process () {
                             Process of Starting the Project
                         </h2>
                         <p className='font-barlow font-normal text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-4'>
-                            At Flux Technologies, we value transparency, collaboration, and delivering exceptional results.
+                            At Flux Creative Technologies, we value transparency, collaboration, and delivering exceptional results.
                         </p>
                     </motion.div>
                 </div>
@@ -94,7 +94,7 @@ export default function Process () {
                             viewport={{ once: false, amount: 0.2 }}
                             className='flex flex-col'>
                             <h2 className='font-barlow font-semibold text-3xl lg:text-5xl leading-[100%] text-white'>
-                                At Flux Technologies
+                                At Flux Creative Technologies
                             </h2>
                             <p className='font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
                                 We follow a structured and collaborative process to ensure the successful delivery of exceptional digital products.

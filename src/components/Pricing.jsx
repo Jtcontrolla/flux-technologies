@@ -136,7 +136,7 @@ export default function Pricing() {
                             Software Development & Design Packages
                         </h2>
                         <p className='font-barlow font-normal text-[14px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
-                            Flux Technologies offers flexible pricing packages tailored to your goals, scale, and budget — 
+                            Flux Creative Technologies offers flexible pricing packages tailored to your goals, scale, and budget — 
                             so you get exactly what you need, nothing you don’t. We’re also happy to work within your budget. 
                             Simply send us a message through the contact page or fill out the form below, and we’ll build a solution that fits.
                         </p>

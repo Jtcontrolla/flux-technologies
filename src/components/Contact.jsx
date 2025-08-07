@@ -46,7 +46,7 @@ export default function Contact () {
                         className="absolute z-10 flex flex-col items-center text-center w-full max-w-[900px] p-3.5">
                         <img src={Logo} alt="Flux Logo" />
                         <h2 className='font-barlow font-semibold text-3xl lg:text-5xl leading-[100%] text-white mt-[50px]'>
-                            Thank you for your interest in Flux Technologies.
+                            Thank you for your interest in Flux Creative Technologies.
                         </h2>
                         <p className='font-barlow font-normal text-[14px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
                             We would love to hear from you and discuss how we can help bring your digital ideas to life. Here are the different ways you can get in touch with us.

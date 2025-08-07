@@ -49,7 +49,7 @@ export default function Hero() {
                         viewport={{ once: false, amount: 0.3 }}
                         className="font-barlow font-semibold text-5xl lg:text-[58px] leading-[100%] tracking-[0] text-center 
                             bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent w-full max-w-[850px] xl:max-w-[1160px]">
-                        Flux Technologies <span className="text-white"> - Reimagining Digital. One Pixel at a Time.</span>
+                        Flux Creative Technologies <span className="text-white"> - Reimagining Digital. One Pixel at a Time.</span>
                     </motion.h1>
                 </div>
 
@@ -61,7 +61,7 @@ export default function Hero() {
                     viewport={{ once: false, amount: 0.3 }}
                     className="mt-5 z-10">
                     <p className="font-barlow font-normal text-xl lg:text-2xl leading-[100%] tracking-[0] text-center text-white w-full max-w-[650px] xl:max-w-[990px]">
-                        At Flux Technologies, we blend design, code, and strategy to craft bold digital experiences that move with the world.
+                        At Flux Creative Technologies, we blend design, code, and strategy to craft bold digital experiences that move with the world.
                         We deliver innovative software development services and custom digital solutions that help businesses streamline operations,
                         enhance user experiences, and drive sustainable growth. Partner with us for agile development, seamless integration,
                         and world-class support.

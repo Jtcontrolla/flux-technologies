@@ -3,7 +3,7 @@ import FluxLogo from '../assets/flux_nav_logo.svg';
 import Facebook from '../assets/facebook.svg';
 import Twitter from '../assets/twitter.svg';
 import LinkedIn from '../assets/linkedin.svg';
-import Instagram from '../assets/square-instagram-brands.svg'
+import Instagram from '../assets/instagram.svg'
 import Mail from '../assets/mail.svg';
 import Phone from '../assets/phone.svg';
 import Location from '../assets/location.svg';
@@ -15,7 +15,7 @@ export default function Footer () {
                 <div className='flex flex-col lg:flex-row justify-between items-center pb-[50px] gap-y-5'>
                     <div className='py-4'>
                         <Link to="/">
-                            <img src={FluxLogo} alt="Flux Logo" />
+                            <img src={FluxLogo} alt="Flux Logo" width={110} />
                         </Link>
                     </div>
                     <ul className='flex flex-col lg:flex-row gap-[30px] list-none'>
@@ -28,16 +28,24 @@ export default function Footer () {
                         <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#contact">Contact</a></li>
                     </ul>
                     <div className='py-3.5 px-3.5 border border-[#262626] rounded-xl flex flex-col lg:flex-row items-center gap-5'>
-                        <p className='font-barlow font-medium text-base leading-[150%] text-[#E6E6E6]'>Stay Connected</p>
-                        <div className='flex gap-1.5'>
+                        <p className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6]'>Stay Connected</p>
+                        <div className='flex gap-3.5'>
+
                             <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
-                                <img src={Facebook} alt="Facebook" />
+                                <img src={Facebook} alt="Facebook" width={60} />
                             </a>
                             <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
-                                <img src={Twitter} alt="Twitter" />
+                                <img src={Twitter} alt="Twitter" width={60} />
                             </a>
                             <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
-                                <img src={LinkedIn} alt="LinkedIn" />
+                                <img src={LinkedIn} alt="LinkedIn" width={60} />
+                            </a>
+                            <a href="">
+                                <div className="relative group p-[1px] rounded-lg hover:scale-105 transition-all duration-100 ease-in-out bg-gradient-to-b from-[#2E2E2E] to-transparent">
+                                    <div className='flex items-center rounded-lg p-5 bg-gradient-to-b from-[#242424] to-transparent'>
+                                        <img src={Instagram} alt="Instagram" width={24} />
+                                    </div>
+                                </div>
                             </a>
                             {/* <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
                                 <img src={Instagram} alt="Instagram"/>
