@@ -30,6 +30,7 @@ export default function Footer () {
                     <div className='py-3.5 px-3.5 border border-[#262626] rounded-xl flex flex-col lg:flex-row items-center gap-5'>
                         <p className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6]'>Stay Connected</p>
                         <div className='flex gap-3.5'>
+
                             <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
                                 <img src={Facebook} alt="Facebook" width={60} />
                             </a>
@@ -46,6 +47,9 @@ export default function Footer () {
                                     </div>
                                 </div>
                             </a>
+                            {/* <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
+                                <img src={Instagram} alt="Instagram"/>
+                            </a> */}
                         </div>
                     </div>
                 </div>
