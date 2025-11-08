@@ -135,7 +135,7 @@ export default function About() {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ duration: 0.6 }}>
-                    <div
+                    {/* <div
                         className="absolute -top-[30px] left-[50%] -translate-x-[50%] bg-[#1A1A1A] rounded-[100px] border border-[#262626]
                         py-5 px-[34px] z-10 font-barlow font-medium leading-[100%] text-white text-[14px] lg:text-lg text-center">
                         Trusted by 10+ Companies
@@ -149,7 +149,7 @@ export default function About() {
                             <img src={Amazon} alt="Amazon Logo" />
                             <img src={Adobe} alt="Adobe Logo" />
                         </div>
-                    </Marquee>
+                    </Marquee> */}
                 </motion.div>
             </div>
         </motion.section>

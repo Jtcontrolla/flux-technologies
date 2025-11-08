@@ -33,7 +33,7 @@ export default function Pricing() {
         {
             id: 3,
             title: 'E-commerce Website Package',
-            price: 'Starting from $1500',
+            price: 'Starting from $1100',
             desc: 'Built for brands that want to sell online with confidence. From product management to secure payments and mobile optimization — this package is your gateway to a full-scale digital storefront.',
             list: [
                 'Product Listing & Management',
@@ -75,7 +75,7 @@ export default function Pricing() {
             price: 'Starting from $150',
             desc: 'For personal brands, solopreneurs, or early-stage projects. Get a clean, user-friendly interface that makes a lasting impression.',
             list: [
-                '1-3 screens/pages',
+                'Mobile/Web screens',
                 'Mobile or Web interface',
                 'Moodboard & color palette',
                 'Project Delivery in 4-6 days'
@@ -87,7 +87,7 @@ export default function Pricing() {
             price: 'Starting from $350',
             desc: 'Ideal for startups and growing brands. We design experiences that are not just beautiful, but also user-centric and conversion-focused.',
             list: [
-                '4-8 screens/pages',
+                'Mobile/Web screens',
                 'User flow & wireframes',
                 'UI kit & reusable components',
                 'Mobile or Web interface',
@@ -100,7 +100,7 @@ export default function Pricing() {
             price: 'Starting from $750',
             desc: 'For businesses launching full-scale platforms, apps, or dashboards. This package includes full UX strategy, design systems, and everything your developers need.',
             list: [
-                '10+ screens/pages',
+                'Mobile/Web screens',
                 'Complete UX research & personas',
                 'Fully interactive Figma prototype',
                 'Dev handoff + design documentation',

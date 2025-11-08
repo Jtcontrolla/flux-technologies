@@ -158,6 +158,17 @@ export default function Hero() {
                             </motion.button>
                         </a>
                     </div>
+                    <div>
+                        <a href="#work">
+                            <motion.button className="rounded-[10px] border border-[#333333] py-[18px] px-7 
+                                bg-[#242424]/20 backdrop-blur-md 
+                                font-barlow font-medium text-lg leading-[100%] tracking-[0] text-white 
+                                cursor-pointer transition-all duration-300 ease-in-out"
+                                whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
+                                Visit Flux Campus
+                            </motion.button>
+                        </a>
+                    </div>
                 </motion.div>
             </div>
         </section>

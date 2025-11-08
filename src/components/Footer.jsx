@@ -62,15 +62,15 @@ export default function Footer () {
                     </div>
                     <div className='flex gap-2.5'>
                         <img src={Phone} alt="Phone Icon" width={21} />
-                        <a href="tel:+2348160336224" className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>+2348160336224</a>
+                        <a href="tel:+2348160336224" className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>+2349019338724</a>
                     </div>
                     <div className='flex gap-2.5'>
                         <img src={Location} alt="Location Icon" width={21} />
-                        <p className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>Somewhere in the World</p>
+                        <p className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>Lagos, Nigeria.</p>
                     </div>
                 </div>
                 <p className='font-barlow font-normal text-[14px] leading-[150%] text-[#98989A]'>
-                    &copy; {new Date().getFullYear()} Flux Technologies LTD | Developed by <span className='text-[#3B82F6]'>Timothy J-M. Miyenseigha</span>
+                    &copy; {new Date().getFullYear()} Flux Creative Technologies LTD | Developed by <span className='text-[#3B82F6]'>Flux Team</span>
                 </p>
             </div>
         </footer>
