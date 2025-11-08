@@ -5,7 +5,7 @@ import Famous from '../assets/Famous.png';
 import Campus from '../assets/CampusMarket.png';
 import Jeropay from '../assets/Jeropay.png';
 import FluxCampus from '../assets/FluxCampus.png';
-import Olokpo from '../assets/Olokpo.svg';
+import Controlla from '../assets/Controlla.png';
 import FutureFish from '../assets/FutureFish Agro.svg';
 
 export default function clients () {
@@ -76,16 +76,8 @@ export default function clients () {
                 <div>
                     <a href="">
                         <div className='flex gap-1 items-center'>
-                            <img src={Olokpo} alt="Olokpo" width={64}/>
-                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>Olokpo</p>
-                        </div>
-                    </a>
-                </div>
-                <div>
-                    <a href="">
-                        <div className='flex gap-1 items-center'>
-                            <img src={FutureFish} alt="FutureFish Agro" width={64}/>
-                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>FutureFish Agro</p>
+                            <img src={Controlla} alt="Controlla" width={64}/>
+                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>ControllaForex</p>
                         </div>
                     </a>
                 </div>
