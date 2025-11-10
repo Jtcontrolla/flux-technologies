@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import emailjs from '@emailjs/browser';
 import { motion } from "framer-motion";
 import Squares from '../assets/Squares.png';
 import ContactImage from '../assets/contact-image.png'
@@ -6,6 +7,36 @@ import Logo from '../assets/flux_small_logo.svg';
 import Tick from '../assets/Tick.svg'
 
 export default function Contact () {
+    // EmailJS
+    const form = useRef();
+    const [status, setStatus] = useState("");
+
+    const handleSubmit = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm(
+        "service_i0grdw8",    // replace with your EmailJS Service ID
+        "template_fzzmgtf",   // replace with your EmailJS Template ID
+        form.current,
+        "5-IlTyGv5k6LtQ4ak"        // replace with your EmailJS Public Key/User ID
+      )
+      .then(
+        (result) => {
+          console.log(result.text);
+          setStatus("Message sent successfully!");
+          form.current.reset(); // Reset form after sending
+        },
+        (error) => {
+          console.log(error.text);
+          setStatus("Failed to send message. Please try again.");
+        }
+      )
+    }
+
+    // end of EmailJS
+
+    // Budget Range Slider
 
     const [minBudget, setMinBudget] = useState(1000);
     const [maxBudget, setMaxBudget] = useState(5000);
@@ -63,7 +94,7 @@ export default function Contact () {
                 </div>
                 <div className="lg:px-[134px]">
                     <div className="lg:p-20 p-1.5 border border-[#262626]">
-                        <form action="" className="flex flex-col gap-y-10">
+                        <form action="" ref={form} onSubmit={ handleSubmit } className="flex flex-col gap-y-10">
                             <motion.div 
                                 className="flex flex-col lg:flex-row justify-evenly gap-10"
                                 initial={{ opacity: 0, y: 40 }}
@@ -73,12 +104,12 @@ export default function Contact () {
                                 <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Full Name</label>
                                     <input type="text" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
-                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" />
+                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="full_name"/>
                                 </div>
                                 <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Email</label>
                                     <input type="email" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
-                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" />
+                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="from_email"/>
                                 </div>
                             </motion.div>
                             <motion.div 
@@ -90,16 +121,16 @@ export default function Contact () {
                                 <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Why are you contacting us?</label>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-6 gap-x-2.5">
                                     {[
-                                        { id: 'service1', label: 'Web Design & Development', value: 'Web' },
-                                        { id: 'service2', label: 'Collaboration', value: 'Collaboration' },
-                                        { id: 'service3', label: 'Mobile App Design & Development', value: 'Mobile' },
-                                        { id: 'service4', label: 'Others', value: 'Others' },
+                                        { id: 'service1', label: 'Web Design & Development', value: 'Web', name: 'reason_contact' },
+                                        { id: 'service2', label: 'Collaboration', value: 'Collaboration', name: 'reason_contact' },
+                                        { id: 'service3', label: 'Mobile App Design & Development', value: 'Mobile', name: 'reason_contact' },
+                                        { id: 'service4', label: 'Others', value: 'Others', name: 'reason_contact' },
                                     ].map((item) => (
                                         <div key={item.id} className="flex items-center gap-2.5">
                                             <input
                                                 type="checkbox"
                                                 id={item.id}
-                                                name="services"
+                                                name="reason_contact"
                                                 value={item.value}
                                                 className="hidden" />
                                             <label
@@ -159,7 +190,9 @@ export default function Contact () {
                                         step={step}
                                         value={minBudget}
                                         onChange={handleMinChange}
-                                        className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20" />
+                                        className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20" 
+                                        name="budget"
+                                        />
                                     <input 
                                         type="range"
                                         min={min}
@@ -167,7 +200,8 @@ export default function Contact () {
                                         step={step}
                                         value={maxBudget}
                                         onChange={handleMaxChange}
-                                        className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20" />
+                                        className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20"
+                                        name="budget" />
 
                                     {/* Thumb Style */}
                                     <style>
@@ -208,7 +242,7 @@ export default function Contact () {
                                 transition={{ duration: 0.8 }}>
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Your Message</label>
                                     <input type="text" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
-                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" />
+                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="message"/>
                             </motion.div>
                             <motion.div 
                                 className="flex justify-center"
@@ -216,7 +250,7 @@ export default function Contact () {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: false, amount: 0.3 }}
                                 transition={{ duration: 0.8 }}>
-                                <a href="">
+                                <a href="" >
                                     <motion.button
                                         className="rounded-lg py-[18px] px-11 bg-[#3B82F6] font-barlow font-medium text-lg leading-[150%] 
                                         text-[#1A1A1A] cursor-pointer"
@@ -231,4 +265,5 @@ export default function Contact () {
             </div>
         </section>
     )
+
 }

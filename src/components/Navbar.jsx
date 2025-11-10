@@ -5,6 +5,7 @@ import FluxLogo from '../assets/flux_nav_logo.svg';
 import Bars from '../assets/bars-3.svg';
 import X_Mark from '../assets/x-mark.svg';
 
+
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -176,7 +177,7 @@ export default function Navbar() {
                         </Link>
                     );
                 })}
-
+                
                 <a href="#contact">
                     <motion.button
                         className='bg-[#3B82F6] px-6 py-4 rounded-lg font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#262626]
@@ -185,6 +186,7 @@ export default function Navbar() {
                         Contact Us
                     </motion.button>
                 </a>
+                
             </div>
 
             {/* Mobile Menu Overlay */}

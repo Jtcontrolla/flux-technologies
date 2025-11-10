@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import AbstractDesign from '../assets/Abstract.svg';
 import Squares from '../assets/Squares.png';
+import Gmail from '../assets/Gmail.png';
+import WhatsApp from '../assets/WapImage.jpg';
 
 const tagVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -20,8 +22,18 @@ export default function Hero() {
     const ref = useRef(null);
 
     return (
-        <section id="home" 
-            className="bg-[#191919] px-6 pt-4 lg:px-[81px] lg:pt-[105px]">
+        <section id="home" className="bg-[#191919] px-6 pt-4 lg:px-[81px] lg:pt-[105px]">
+
+        <div className='message-us'>
+            <a href="mailto:fluxcreativetech.com">
+                <img src={Gmail} alt="Gmail"  className='w-[50px] ' id='Gm'/>
+            </a>
+            <br />
+            <a href="https://wa.me/+2349019338724" target="_blank" rel="noopener noreferrer">
+            <img src={WhatsApp} alt="WhatsApp" className='w-[50px]' id='wap'/>
+            </a>  
+        </div>
+
             <div
                 ref={ref}
                 className="relative flex flex-col justify-center items-center border-b border-r border-l border-[#262626] px-2.5"
