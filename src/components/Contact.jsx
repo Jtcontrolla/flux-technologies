@@ -9,10 +9,16 @@ import Tick from '../assets/Tick.svg'
 export default function Contact () {
     // EmailJS
     const form = useRef();
-    const [status, setStatus] = useState("");
+    const [isloading, setIsLoading] = useState(false);
+    const [showPopup, setShowPopup] = useState(false);
+    const [error, setError] = useState(null);
+    
 
     const handleSubmit = (e) => {
     e.preventDefault();
+    setIsLoading(true);
+    setError(null);
+    
 
     emailjs
       .sendForm(
@@ -24,12 +30,16 @@ export default function Contact () {
       .then(
         (result) => {
           console.log(result.text);
-          setStatus("Message sent successfully!");
+          setIsLoading(false);
+          setShowPopup(true);
           form.current.reset(); // Reset form after sending
+
+          setTimeout(() => setShowPopup(false), 3000); // Clear status message after 5 seconds
         },
         (error) => {
           console.log(error.text);
-          setStatus("Failed to send message. Please try again.");
+          setError("Failed to send message. Please try again.");
+          setIsLoading(false);
         }
       )
     }
@@ -250,16 +260,31 @@ export default function Contact () {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: false, amount: 0.3 }}
                                 transition={{ duration: 0.8 }}>
-                                <a href="" >
+                                <a href="" type="submit" disabled={isloading} >
                                     <motion.button
                                         className="rounded-lg py-[18px] px-11 bg-[#3B82F6] font-barlow font-medium text-lg leading-[150%] 
                                         text-[#1A1A1A] cursor-pointer"
                                         whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                                            Submit
+                                           {isloading ? "sending..." : "Send Message"}
                                     </motion.button>
                                 </a>
+
+                                {error && <p className="text-red-500 mt-2">{error}</p>}
                             </motion.div>
                         </form>
+                        
+                        {/* Popup Message */}
+                        {showPopup && (
+                            <div className="popup-box">
+                                <div className="popup-content">
+                                    <h3>
+                                        Your message has been sent successfully!
+                                    </h3>
+                                    <p>We'll get back to you soon. Thank you for choosing Flux!</p>
+                                </div>
+                            </div>
+                        )}
+                        
                     </div>
                 </div>
             </div>

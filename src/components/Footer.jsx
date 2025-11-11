@@ -58,7 +58,7 @@ export default function Footer () {
                 <div className='flex flex-col lg:flex-row gap-[30px]'>
                     <div className='flex gap-2.5'>
                         <img src={Mail} alt="Mail Icon" width={21} />
-                        <a href="mailto:info@fluxtechnologies.com" className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>info@fluxtechnologies.com</a>
+                        <a href="mailto:info@fluxtechnologies.com" className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>fluxcreativetech@gmail.com <br /> admin@fluxtechnologies.com</a>
                     </div>
                     <div className='flex gap-2.5'>
                         <img src={Phone} alt="Phone Icon" width={21} />
