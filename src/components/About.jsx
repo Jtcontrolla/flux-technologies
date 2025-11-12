@@ -135,21 +135,6 @@ export default function About() {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ duration: 0.6 }}>
-                    {/* <div
-                        className="absolute -top-[30px] left-[50%] -translate-x-[50%] bg-[#1A1A1A] rounded-[100px] border border-[#262626]
-                        py-5 px-[34px] z-10 font-barlow font-medium leading-[100%] text-white text-[14px] lg:text-lg text-center">
-                        Trusted by 10+ Companies
-                    </div>
-                    <Marquee className="bg-[#1B1B1B]">
-                        <div className="flex gap-[60px] py-12 lg:py-10 px-[35px] items-center">
-                            <img src={Zaiper} alt="Zaiper Logo" />
-                            <img src={Spotify} alt="Spotify Logo" />
-                            <img src={Zoom} alt="Zoom Logo" />
-                            <img src={Slack} alt="Slack Logo" />
-                            <img src={Amazon} alt="Amazon Logo" />
-                            <img src={Adobe} alt="Adobe Logo" />
-                        </div>
-                    </Marquee> */}
                 </motion.div>
             </div>
         </motion.section>

@@ -32,7 +32,7 @@ export default function ServicePage() {
                     <img src={Gmail} alt="Gmail"  className='w-[50px] ' id='Gm'/>
                 </a>
                 <br />
-                <a href="https://wa.me/+2349019338724" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/message/VDO2BO6HJHOTC1" target="_blank" rel="noopener noreferrer">
                 <img src={WhatsApp} alt="WhatsApp" className='w-[50px]' id='wap'/>
                 </a>  
             </div>

@@ -31,25 +31,22 @@ export default function Footer () {
                         <p className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6]'>Stay Connected</p>
                         <div className='flex gap-3.5'>
 
-                            <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
+                            <a href="https://www.facebook.com/share/16KmHysipC/?mibextid=wwXIfr" className='hover:scale-105 ease-in-out transition-all duration-100' target='blank'>
                                 <img src={Facebook} alt="Facebook" width={60} />
                             </a>
-                            <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
+                            <a href="" className='hover:scale-105 ease-in-out transition-all duration-100' target='blank'>
                                 <img src={Twitter} alt="Twitter" width={60} />
                             </a>
-                            <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
+                            <a href="https://www.linkedin.com/company/flux-creative-technologies/" className='hover:scale-105 ease-in-out transition-all duration-100' target='blank'>
                                 <img src={LinkedIn} alt="LinkedIn" width={60} />
                             </a>
-                            <a href="">
+                            <a href="https://www.instagram.com/fluxcreativetechnologies?igsh=MnZkMmZhNjN6Ym02&utm_source=qr" target='blank'>
                                 <div className="relative group p-[1px] rounded-lg hover:scale-105 transition-all duration-100 ease-in-out bg-gradient-to-b from-[#2E2E2E] to-transparent">
                                     <div className='flex items-center rounded-lg p-5 bg-gradient-to-b from-[#242424] to-transparent'>
                                         <img src={Instagram} alt="Instagram" width={24} />
                                     </div>
                                 </div>
                             </a>
-                            {/* <a href="" className='hover:scale-105 ease-in-out transition-all duration-100'>
-                                <img src={Instagram} alt="Instagram"/>
-                            </a> */}
                         </div>
                     </div>
                 </div>
