@@ -114,12 +114,12 @@ export default function Contact () {
                                 <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Full Name</label>
                                     <input type="text" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
-                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="full_name"/>
+                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="full_name" required/>
                                 </div>
                                 <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Email</label>
                                     <input type="email" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
-                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="from_email"/>
+                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="from_email" required/>
                                 </div>
                             </motion.div>
                             <motion.div 
@@ -142,7 +142,7 @@ export default function Contact () {
                                                 id={item.id}
                                                 name="reason_contact"
                                                 value={item.value}
-                                                className="hidden" />
+                                                className="hidden"  required/>
                                             <label
                                                 htmlFor={item.id}
                                                 className="flex items-center gap-2.5 cursor-pointer text-white font-barlow text-lg leading-[150%]">
@@ -202,7 +202,7 @@ export default function Contact () {
                                         onChange={handleMinChange}
                                         className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20" 
                                         name="budget"
-                                        />
+                                         required/>
                                     <input 
                                         type="range"
                                         min={min}
@@ -211,7 +211,7 @@ export default function Contact () {
                                         value={maxBudget}
                                         onChange={handleMaxChange}
                                         className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20"
-                                        name="budget" />
+                                        name="budget" required/>
 
                                     {/* Thumb Style */}
                                     <style>
@@ -252,7 +252,7 @@ export default function Contact () {
                                 transition={{ duration: 0.8 }}>
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Your Message</label>
                                     <input type="text" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] 
-                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="message"/>
+                                            focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" name="message" required/>
                             </motion.div>
                             <motion.div 
                                 className="flex justify-center"

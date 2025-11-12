@@ -7,6 +7,8 @@ import Engineering from '../components/Engineering';
 import Project_Management from '../components/Project_Management';
 import Logo from '../assets/flux_small_logo.svg';
 import ContactImage from '../assets/contact-image - Copy.png';
+import Gmail from '../assets/Gmail.png';
+import WhatsApp from '../assets/WapImage.jpg';
 
 export default function ServicePage() {
 
@@ -24,6 +26,17 @@ export default function ServicePage() {
 
     return (
         <section id='services' className='bg-[#191919] px-6 lg:px-[81px] pt-4 lg:pt-[105px]'>
+            
+            <div className='message-us'>
+                <a href="mailto:fluxcreativetech.com">
+                    <img src={Gmail} alt="Gmail"  className='w-[50px] ' id='Gm'/>
+                </a>
+                <br />
+                <a href="https://wa.me/+2349019338724" target="_blank" rel="noopener noreferrer">
+                <img src={WhatsApp} alt="WhatsApp" className='w-[50px]' id='wap'/>
+                </a>  
+            </div>
+
             <div className='border-b border-r border-l border-[#262626]'>
                 {/* Header Section with Parallax Background */}
                 <div
