@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import emailjs from '@emailjs/browser';
 import { motion } from "framer-motion";
 import Squares from '../assets/Squares.png';
@@ -46,12 +46,44 @@ export default function Contact () {
 
     // end of EmailJS
 
+    // Currency Selector
+    const [currency, setCurrency] = useState('USD');
+    const [prevCurrency, setPrevCurrency] = useState('USD');
+    const currencySymbols = { USD: '$', NGN: '₦', EUR: '€', GBP: '£' };
+
+    // Currency conversion rates
+    const exchangeRates = {
+        USD: 1,
+        NGN: 1440,
+        EUR: 0.92,
+        GBP: 0.80
+    }
+
+    // Convert budget when currency changes
+    useEffect(() => {
+        if (currency !== prevCurrency) {
+            const fromRate = exchangeRates[prevCurrency];
+            const toRate = exchangeRates[currency];
+            const conversionFactor = toRate / fromRate;
+
+            setMinBudget(prev => Math.round(prev * conversionFactor));
+            setMaxBudget(prev => Math.round(prev * conversionFactor));
+            setPrevCurrency(currency);
+        }
+    }, [currency]);
+
     // Budget Range Slider
 
-    const [minBudget, setMinBudget] = useState(1000);
-    const [maxBudget, setMaxBudget] = useState(5000);
+    const [minBudget, setMinBudget] = useState(300);
+    const [maxBudget, setMaxBudget] = useState(3000);
     const min = 0;
-    const max = 10000;
+    const currencyMax = {
+        USD: 5000,
+        NGN: 8000000,
+        EUR: 5000,
+        GBP: 4000
+    };
+    const max = currencyMax[currency];
     const step = 100;
 
     const handleMinChange = (e) => {
@@ -164,6 +196,17 @@ export default function Contact () {
                                 transition={{ duration: 0.8 }}>
                                 <div className="flex flex-col gap-3.5">
                                     <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Your Budget</label>
+                                    
+                                    <select
+                                        value={currency}
+                                        onChange={(e) => setCurrency(e.target.value)}
+                                        className="bg-[#242424] border border-[#3B82F6] text-white rounded-md px-3 py-2 text-[16px] font-barlow">
+                                        <option value="USD">USD ($)</option>
+                                        <option value="NGN">NGN (₦)</option>
+                                        <option value="EUR">EUR (€)</option>
+                                        <option value="GBP">GBP (£)</option>
+                                    </select>
+
                                     <label className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-[#E6E6E6]">
                                         Slide to indicate your budget range
                                     </label>
@@ -184,13 +227,13 @@ export default function Contact () {
                                     <span 
                                         className="absolute text-white text-[16px] font-inter font-medium mt-4 transform -translate-x-1/2"
                                         style={{ left: `${(minBudget / max) * 100}%` }}>
-                                        ${minBudget}
+                                        {currencySymbols[currency]}{minBudget.toLocaleString()}
                                     </span>
                                     {/* Floating Max Label */}
                                     <span 
                                         className="absolute text-white text-[16px] font-inter font-medium mt-4 transform -translate-x-1/2"
                                         style={{ left: `${(maxBudget / max) * 100}%` }}>
-                                        ${maxBudget}
+                                        {currencySymbols[currency]}{maxBudget.toLocaleString()}
                                     </span>
                                     {/* Range inputs */}
                                     <input 
