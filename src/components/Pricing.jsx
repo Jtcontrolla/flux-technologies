@@ -188,7 +188,46 @@ export default function Pricing() {
                         </motion.div>
                     ))}
                 </div>
+                {/* Note Message */}
+                <div className="mt-6">
+                    <div className="rounded-lg border border-gray-700/60 bg-gray-50/60 dark:bg-gray-900/60 p-4 sm:p-5 flex gap-3 items-start">
+                        {/* Icon */}
+                        <svg
+                        className="w-6 h-6 text-blue-500 flex-shrink-0 mt-0.5"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                        >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M12 19.5A7.5 7.5 0 1 0 12 4.5a7.5 7.5 0 0 0 0 15z"
+                        />
+                        </svg>
+
+                        {/* Text */}
+                        <div>
+                        <p className="text-sm sm:text-base text-gray-800 dark:text-gray-200 leading-relaxed">
+                            <strong className="font-semibold">Note:</strong> We use{" "}
+                            <span className="font-medium">USD</span> as our base currency for global pricing
+                            and market consistency.
+                        </p>
+                        <p className="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                            Please{" "}
+                            <span className="font-medium">select your preferred currency</span> and{" "}
+                            <span className="font-medium">set your budget</span> before submitting your
+                            message below.
+                        </p>
+                        </div>
+                    </div>
+                </div>
+                
             </div>
+
+            
         </section>
     );
 }

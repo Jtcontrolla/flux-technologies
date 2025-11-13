@@ -82,10 +82,10 @@ export default function FAQ () {
                             Frequently Asked Question
                         </h2>
                         <p className='font-barlow font-normal text-[14px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
-                            Still you have any questions? Contact our Team via Info@fluxtechnologies.com
+                            Still you have any questions? Contact our Team via any of Our Platform
                         </p>
                     </motion.div>
-                </div>
+                </div>1
                 <div className="columns-1 lg:columns-2 gap-x-0 py-[80px]">
                     {faqs.map((faq, index) => (
                         <motion.div
