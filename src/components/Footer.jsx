@@ -22,7 +22,7 @@ export default function Footer () {
                         <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#home">Home</a></li>
                         <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#about">About</a></li>
                         <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><Link to="/services">Services</Link></li>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#work">Work</a></li>
+                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><Link to="/work">Work</Link></li>
                         <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#process">Our Process</a></li>
                         <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#pricing">Pricing</a></li>
                         <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#contact">Contact</a></li>

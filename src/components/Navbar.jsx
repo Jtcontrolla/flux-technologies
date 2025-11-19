@@ -45,7 +45,7 @@ export default function Navbar() {
         { name: 'Home', link: '#home' },
         { name: 'About', link: '#about' },
         { name: 'Services', link: '/services' },
-        { name: 'Work', link: '#work' },
+        { name: 'Work', link: '/work' },
         { name: 'Our Process', link: '#process' },
         { name: 'Pricing', link: '#pricing' },
     ];

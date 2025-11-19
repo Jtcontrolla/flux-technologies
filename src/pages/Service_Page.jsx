@@ -71,8 +71,8 @@ export default function ServicePage() {
             <Design />
             <Engineering />
             <Project_Management />
-            <div
-                                className="relative flex flex-col justify-center items-center lg:px-[350px] py-[300px] gap-3.5"
+            
+            <div className="relative flex flex-col justify-center items-center lg:px-[350px] py-[300px] gap-3.5"
                                 style={{
                                     backgroundImage: `url(${Squares}), url(${ContactImage})`,
                                     backgroundRepeat: 'repeat, no-repeat',
@@ -108,7 +108,7 @@ export default function ServicePage() {
                                         </motion.button>
                                     </a>
                                 </motion.div>
-                            </div>
+            </div>
         </section>
     )
 }
