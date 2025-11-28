@@ -37,7 +37,7 @@ export default function Pricing() {
                 'Full shopping cart & checkout system',
                 'Integrated secure payment gateways',
                 'SEO & Performance Optimization',
-                'Project delivery in 3-6 weeks'
+                'Project delivery in 4-6 weeks'
             ]
         },
         {
