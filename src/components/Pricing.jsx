@@ -8,7 +8,6 @@ export default function Pricing() {
         {
             id: 1,
             title: 'Basic Website Package',
-            price: 'Starting from $400',
             desc: 'A clean and professional website tailored for individuals, startups, and small businesses looking to establish a strong online presence without breaking the bank.',
             list: [
                 'Up to 5 pages',
@@ -20,7 +19,6 @@ export default function Pricing() {
         {
             id: 2,
             title: 'Business Website Package',
-            price: 'Starting from $800',
             desc: 'Designed for businesses ready to grow their brand online. This package offers a sleek, professional website that communicates trust, converts leads, and scales with your vision.',
             list: [
                 'Up to 10 pages',
@@ -33,7 +31,6 @@ export default function Pricing() {
         {
             id: 3,
             title: 'E-commerce Website Package',
-            price: 'Starting from $1100',
             desc: 'Built for brands that want to sell online with confidence. From product management to secure payments and mobile optimization — this package is your gateway to a full-scale digital storefront.',
             list: [
                 'Product Listing & Management',
@@ -46,7 +43,6 @@ export default function Pricing() {
         {
             id: 4,
             title: 'Basic Mobile App Package',
-            price: 'Starting from $1000',
             desc: 'Great for startups and small businesses needing a simple mobile app for user engagement.',
             list: [
                 'Cross-platform (IOS & Android)',
@@ -59,7 +55,6 @@ export default function Pricing() {
         {
             id: 5,
             title: 'Business Mobile App Package',
-            price: 'Starting from $2500',
             desc: 'A high performance mobile app with advanced features tailored for business growth and customer engagement.',
             list: [
                 'User Authentication & Profile',
@@ -72,7 +67,6 @@ export default function Pricing() {
         {
             id: 6,
             title: 'Starter Design Package',
-            price: 'Starting from $150',
             desc: 'For personal brands, solopreneurs, or early-stage projects. Get a clean, user-friendly interface that makes a lasting impression.',
             list: [
                 'Mobile/Web screens',
@@ -84,7 +78,6 @@ export default function Pricing() {
         {
             id: 7,
             title: 'Growth Design Package',
-            price: 'Starting from $350',
             desc: 'Ideal for startups and growing brands. We design experiences that are not just beautiful, but also user-centric and conversion-focused.',
             list: [
                 'Mobile/Web screens',
@@ -97,7 +90,6 @@ export default function Pricing() {
         {
             id: 8,
             title: 'Advanced Product Design Package',
-            price: 'Starting from $750',
             desc: 'For businesses launching full-scale platforms, apps, or dashboards. This package includes full UX strategy, design systems, and everything your developers need.',
             list: [
                 'Mobile/Web screens',
@@ -211,9 +203,9 @@ export default function Pricing() {
                         {/* Text */}
                         <div>
                         <p className="text-sm sm:text-base text-gray-800 dark:text-gray-200 leading-relaxed">
-                            <strong className="font-semibold">Note:</strong> We use{" "}
-                            <span className="font-medium">USD</span> as our base currency for global pricing
-                            and market consistency.
+                            <strong className="font-semibold">Note:</strong> Please use {" "}
+                            the form to tell us which <span className="font-medium">service or package</span> you’re interested in, include any details in the message, and select your budget range 
+                            before submitting. This helps us understand your needs and get back to you as quickly as possible.
                         </p>
                         <p className="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                             Please{" "}

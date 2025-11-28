@@ -166,7 +166,9 @@ export default function Contact () {
                                         { id: 'service1', label: 'Web Design & Development', value: 'Web', name: 'reason_contact' },
                                         { id: 'service2', label: 'Collaboration', value: 'Collaboration', name: 'reason_contact' },
                                         { id: 'service3', label: 'Mobile App Design & Development', value: 'Mobile', name: 'reason_contact' },
-                                        { id: 'service4', label: 'Others', value: 'Others', name: 'reason_contact' },
+                                         { id: 'service4', label: 'Project Management', value: 'Project', name: 'reason_contact' },
+                                          { id: 'service5', label: 'Tech Consulting', value: 'Tech', name: 'reason_contact' },
+                                        { id: 'service6', label: 'Others', value: 'Others', name: 'reason_contact' },
                                     ].map((item) => (
                                         <div key={item.id} className="flex items-center gap-2.5">
                                             <input

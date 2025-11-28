@@ -8,6 +8,7 @@ import Campus from '../assets/MCampus.png';
 import NurtureHope from '../assets/NurtureHope.png';
 import ITnext from '../assets/ITNext.png';
 import Atypical from '../assets/Atypical.png';
+import Travel from '../assets/Travel.png';
 
 const ProjectCard = ({ title, image, company, website, description }) => {
   return (
@@ -67,11 +68,11 @@ const WorkPage = () => {
       description: "We crafted a stylish Fashion Streetwear E-Commerce Mobile App for Atypical. Our design and development brought a seamless shopping experience, blending sleek UI with smooth UX, so users can shop the latest streetwear trends on-the-go."
     },
     {
-      title: "Web Portal for Real Estate Listings",
-      image: Atypical,
-      company: "ATYPICAL",
-      website: "htttps:/www.atypical.com",
-      description: "Dream Homes Realty wanted an intuitive web portal for showcasing their property listings. We created a visually appealing platform with advanced search filters, virtual tours, and a user-friendly interface, enabling potential buyers to find their dream homes easily."
+      title: "Website & App for TravelPride",
+      image: Travel,
+      company: "TravelPride",
+      website: "htttps:/www.travelpride.com",
+      description: "As Flux Creative Technologies, we partnered with TravelPride to design and develop their website and mobile app. Our team handled full UX/UI design, frontend and backend development, and ensured an intuitive, responsive, and visually engaging experience for their users. This project demonstrates our ability to deliver end-to-end digital solutions that combine functionality, design, and user experience."
     },
     {
       title: "Mobile App for Fitness Tracking",
