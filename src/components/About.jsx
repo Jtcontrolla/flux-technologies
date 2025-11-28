@@ -70,7 +70,7 @@ export default function About() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}>
                         <div className='flex items-center gap-5'>
-                            <img src={Founder} alt="CEO Image" className="w-[72px] h-[72px] md:w-24 md:h-24 object-cover rounded-full" />
+                            <img src={CEOImage} alt="CEO Image" className="w-[72px] h-[72px] md:w-24 md:h-24 object-cover rounded-full" />
                             <div className='flex flex-col'>
                                 <h3 className='font-barlow font-semibold text-[24px] md:text-[40px] text-white leading-[150%]'>
                                     Timothy-J M. Miyenseigha
