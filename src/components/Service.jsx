@@ -88,9 +88,9 @@ export default function Service() {
                                 </div>
                                 <div className='mt-[104px] w-full'>
                                     <a href={
-                                        card.title === "Design" ? "/Flux-Technologies/services#design" :
-                                        card.title === "Engineering & Development" ? "/Flux-Technologies/services#engineering" :
-                                        card.title === "Project Management" ? "/Flux-Technologies/services#project" :
+                                        card.title === "Design" ? "/services#design" :
+                                        card.title === "Engineering & Development" ? "/services#engineering" :
+                                        card.title === "Project Management" ? "/services#project" :
                                         "#"}>
                                         <motion.button
                                             className='rounded-lg px-4 py-[18px] bg-[#262626] w-full cursor-pointer

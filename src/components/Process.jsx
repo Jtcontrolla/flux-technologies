@@ -49,8 +49,7 @@ export default function Process () {
     return (
         <section id="process" className="bg-[#191919] px-6 lg:px-[81px]">
             <div className='border border-[#262626]'>
-                <div
-                    className="relative flex flex-col justify-center items-center lg:px-[300px] py-[120px] gap-3.5"
+                <div className="relative flex flex-col justify-center items-center lg:px-[300px] py-[120px] gap-3.5"
                     style={{
                         backgroundImage: `url(${Squares}), url(${ProcessImage})`,
                         backgroundRepeat: 'repeat, no-repeat',
@@ -75,6 +74,7 @@ export default function Process () {
                         </p>
                     </motion.div>
                 </div>
+                
                 <div
                     className="relative flex flex-col"
                     style={{

@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     const htmlMessage = `
-      <h2>New Contact Form Submission</h2>
+      <h2>New Mesaage from your client</h2>
       <p><b>Full Name:</b> ${full_name}</p>
       <p><b>Email:</b> ${from_email}</p>
       <p><b>Reason for Contact:</b> ${reason_contact.join(", ")}</p>
