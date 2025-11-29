@@ -10,7 +10,7 @@ function App() {
   
 
   return (
-    <Router basename="/Flux-Technologies">
+    <Router basename="/">
       <Navbar />
       <Routes>
         <Route path="/" element={<LandingPage />} />
