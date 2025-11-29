@@ -22,10 +22,10 @@ export default function Contact () {
 
     emailjs
       .sendForm(
-        "service_i0grdw8",    // replace with your EmailJS Service ID
-        "template_fzzmgtf",   // replace with your EmailJS Template ID
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,     // replace with your EmailJS Service ID
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,   // replace with your EmailJS Template ID
         form.current,
-        "5-IlTyGv5k6LtQ4ak"        // replace with your EmailJS Public Key/User ID
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY       // replace with your EmailJS Public Key/User ID
       )
       .then(
         (result) => {
