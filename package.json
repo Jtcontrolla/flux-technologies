@@ -9,9 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "optimize-images": "node optimize-images.js",
-    "watch-images": "node watch-images.js",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "watch-images": "node watch-images.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
