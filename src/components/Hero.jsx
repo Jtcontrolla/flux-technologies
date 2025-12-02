@@ -150,7 +150,7 @@ export default function Hero() {
                     viewport={{ once: false, amount: 0.3 }}
                     className="mt-[50px] mb-5 flex flex-col lg:flex-row items-center gap-[13px] z-10">
                     <div>
-                        <a href="#work">
+                        <a href="/work">
                             <motion.button className="rounded-[10px] border border-[#333333] py-[18px] px-7 
                                 bg-[#242424]/20 backdrop-blur-md 
                                 font-barlow font-medium text-lg leading-[100%] tracking-[0] text-white 
