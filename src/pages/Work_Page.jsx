@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import ServiceImage from '../assets/service_image - Copy.png';
 import Squares from '../assets/Squares.png';
@@ -38,6 +39,19 @@ const ProjectCard = ({ title, image, company, website, description }) => {
 };
 
 const WorkPage = () => {
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }
+    }
+    }, []);
+
   const projects = [
     {
       title: "E-Commerce Mobile App for Market Campus",
