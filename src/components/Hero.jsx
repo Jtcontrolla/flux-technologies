@@ -171,7 +171,7 @@ export default function Hero() {
                         </a>
                     </div>
                     <div>
-                        <a href="https://flux-campus.vercel.app/">
+                        <a href="https://flux-campus.vercel.app/" target="_blank">
                             <motion.button className="rounded-[10px] border border-[#333333] py-[18px] px-7 
                                 bg-[#242424]/20 backdrop-blur-md 
                                 font-barlow font-medium text-lg leading-[100%] tracking-[0] text-white 
