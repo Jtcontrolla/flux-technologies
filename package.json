@@ -9,8 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "optimize-images": "node optimize-images.js",
-    "watch-images": "node watch-images.js",
-    "postbuild": "react-snap"
+    "watch-images": "node watch-images.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -22,7 +21,6 @@
     "react-dom": "^19.1.0",
     "react-fast-marquee": "^1.6.5",
     "react-router-dom": "^7.6.3",
-    "react-snap": "^1.23.0",
     "resend": "^6.5.2",
     "tailwindcss": "^4.1.10"
   },
@@ -43,14 +41,5 @@
     "tailwindcss": "^4.1.10",
     "vite": "^6.3.5",
     "vite-plugin-sitemap": "^0.8.2"
-  },
-
-  "reactSnap": {
-  "include": [
-      "/",
-      "/work",
-      "/services"
-    ]
   }
-
 }
