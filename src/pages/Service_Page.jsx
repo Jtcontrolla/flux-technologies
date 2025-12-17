@@ -5,6 +5,9 @@ import Squares from '../assets/Squares.png';
 import Design from '../components/Design';
 import Engineering from '../components/Engineering';
 import Project_Management from '../components/Project_Management';
+import IT_Infrastructure from '../components/IT_Infrastructure';
+import AI_ML from '../components/AI_ML';
+import Tech_Consulting from '../components/Tech_Consulting';
 import Logo from '../assets/flux_small_logo.svg';
 import ContactImage from '../assets/contact-image - Copy.png';
 import Gmail from '../assets/Gmail.png';
@@ -71,6 +74,9 @@ export default function ServicePage() {
             <Design />
             <Engineering />
             <Project_Management />
+            <IT_Infrastructure />
+            <AI_ML />
+            <Tech_Consulting />
             
             <div className="relative flex flex-col justify-center items-center lg:px-[350px] py-[300px] gap-3.5"
                                 style={{
