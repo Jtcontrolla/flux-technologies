@@ -140,7 +140,7 @@ export default function Engineering () {
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
                 <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
-                    Cloud & AI-Integrated Projects
+                    Cloud & AI-Integrations
                 </h2>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
