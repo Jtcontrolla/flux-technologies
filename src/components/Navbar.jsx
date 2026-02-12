@@ -60,7 +60,7 @@ export default function Navbar() {
             {/* Logo */}
             <div>
                 <Link to="/">
-                    <img src={FluxLogo} alt="Flux Logo" className='w-[156px] h-auto' />
+                    <img src={FluxLogo} alt="Flux Logo" className='w-[126px] h-auto' />
                 </Link>
             </div>
 

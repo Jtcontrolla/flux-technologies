@@ -1,8 +1,7 @@
 import Marquee from "react-fast-marquee";
 import { motion } from "framer-motion";
 import AboutImage from '../assets/About_image.svg';
-import CEOImage from '../assets/CEO.png';
-import Founder from '../assets/Founder1.png';   
+import CEOImage from '../assets/Tim_2.png';  
 
 
 export default function About() {
@@ -81,7 +80,7 @@ export default function About() {
                             </div>
                         </div>
                         <p className='font-barlow font-normal text-[18px] md:text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6] mt-4'>
-                            I started this company with a clear mission — to connect forward-thinking businesses with smart, scalable digital solutions.
+                            I started this company with a clear mission to connect forward-thinking businesses with smart, scalable digital solutions.
                             Our goal is to drive real impact through technology that evolves with the needs of modern enterprises.
                         </p>
                     </motion.div>
