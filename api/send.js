@@ -33,11 +33,11 @@ export default async function handler(req, res) {
 
     await resend.emails.send({
       from: "Admin <info@fluxcreativetech.com>",
-      to: "fluxcreativetech@gmail.com", // <-- replace with your receiving email
+      to: "info@fluxcreativetech.com", // <-- replace with your receiving email
       subject: `New Inquiry from ${full_name}`,
       html: htmlMessage,
     });
-
+ b 
     return res.status(200).json({ success: true });
   } catch (error) {
     console.error(error);
