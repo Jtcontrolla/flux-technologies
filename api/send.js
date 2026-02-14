@@ -32,7 +32,7 @@ export default async function handler(req, res) {
     `;
 
     await resend.emails.send({
-      from: "Flux Creative Tech <onboarding@resend.dev>",
+      from: "Admin <info@fluxcreativetech.com>",
       to: "fluxcreativetech@gmail.com", // <-- replace with your receiving email
       subject: `New Inquiry from ${full_name}`,
       html: htmlMessage,
