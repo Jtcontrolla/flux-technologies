@@ -37,7 +37,7 @@ export default async function handler(req, res) {
       subject: `New Inquiry from ${full_name}`,
       html: htmlMessage,
     });
- b 
+ 
     return res.status(200).json({ success: true });
   } catch (error) {
     console.error(error);
