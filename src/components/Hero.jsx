@@ -27,11 +27,11 @@ export default function Hero() {
         <div className='message-us'>
 
             <a href="mailto:fluxcreativetech.com">
-                <img src={Gmail} alt="Gmail"  className='w-[50px] ' id='Gm'/>
+                <img src={Gmail} alt="Gmail"  className='w-[30px] ' id='Gm'/>
             </a>
             <br />
             <a href="https://wa.me/message/VDO2BO6HJHOTC1" target="_blank" rel="noopener noreferrer">
-            <img src={WhatsApp} alt="WhatsApp" className='w-[50px]' id='wap'/>
+            <img src={WhatsApp} alt="WhatsApp" className='w-[30px] mb-40' id='wap'/>
             </a>  
         </div>
 
