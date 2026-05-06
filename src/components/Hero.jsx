@@ -25,6 +25,7 @@ export default function Hero() {
         <section id="home" className="bg-[#191919] px-6 pt-4 lg:px-[81px] lg:pt-[105px]">
 
         <div className='message-us'>
+
             <a href="mailto:fluxcreativetech.com">
                 <img src={Gmail} alt="Gmail"  className='w-[50px] ' id='Gm'/>
             </a>
@@ -52,8 +53,16 @@ export default function Hero() {
                     alt="abstract design"
                     className="absolute lg:top-[600px] xl:top-[480px] left-1/2 -translate-x-1/2 opacity-60 pointer-events-none select-none z-0" />
 
+
+                <div className="mt-[90px] z-10 flex flex-col items-center">
+                    <p className="font-barlow font-normal text-[12px] sm:text-[13px] leading-[100%] tracking-[0.5px] text-[#98989A] text-center">
+                        EST . 2025 . LAGOS . <span className="ml-10">REMOTE</span>
+                    </p>
+                </div>    
+
+
                 {/* Main Text */}
-                <div className="mt-[100px] z-10">
+                <div className="mt-[10px] z-10">
                     <motion.h1
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -179,7 +188,32 @@ export default function Hero() {
                         </a>
                     </div> */}
                 </motion.div>
+
             </div>
+
+            {/* Trusted Section */}
+                <div className="w-full">
+                    
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+                            viewport={{ once: false, amount: 0.3 }}
+                            className="ml-0 lg:ml-auto bg-[#262626]/40 backdrop-blur-md border border-[#333333] px-4 py-4"
+                        >
+                            <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.4px] text-[#98989A]">
+                                Trusted by teams across
+                            </p>
+                            <p className="mt-2 font-barlow font-semibold text-[16px] sm:text-[18px] leading-[100%] tracking-[0] text-white">
+                                52 projects · 19 clients · 4 countries . 4 states in Nigeria (Lagos, Abuja, PortHarcourt, Delta)
+                            </p>
+                            <div className="mt-3 h-[1px] w-[90%] bg-[#333333]" />
+                            <p className="mt-3 font-inter font-normal text-[12px] sm:text-[13px] leading-[140%] tracking-[0] text-[#cfcfd1]">
+                                Small, focused engagements. Clear deliverables.
+                            </p>
+                        </motion.div>
+                    
+                </div>
         </section>
     )
 }
