@@ -202,10 +202,10 @@ export default function Hero() {
                             className="ml-0 lg:ml-auto bg-[#262626]/40 backdrop-blur-md border border-[#333333] px-4 py-4"
                         >
                             <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.4px] text-[#98989A]">
-                                Trusted by teams across
+                                Trusted by teams across 5 industries
                             </p>
                             <p className="mt-2 font-barlow font-semibold text-[16px] sm:text-[18px] leading-[100%] tracking-[0] text-white">
-                                52 projects · 19 clients · We've shipped in 4 countries . 4 states in Nigeria (Lagos, Abuja, PortHarcourt, Delta)
+                                52 projects · 19 clients · 4 countries · 4 Nigerian states
                             </p>
                             <div className="mt-3 h-[1px] w-[90%] bg-[#333333]" />
                             <p className="mt-3 font-inter font-normal text-[12px] sm:text-[13px] leading-[140%] tracking-[0] text-[#cfcfd1]">
