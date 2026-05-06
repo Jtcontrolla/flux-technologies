@@ -94,28 +94,28 @@ export default function Hero() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: false, amount: 0.3 }}
-                    className="mt-5 flex flex-col lg:flex-row items-center rounded-xl border border-[#262626] 
-                        py-6 px-10 gap-1.5 bg-[#242424]/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] backdrop-blur-md font-barlow font-normal text-[#98989A] z-10">
+                    className="mt-5 flex flex-wrap items-center justify-center 
+                        gap-1.5 font-barlow font-normal text-[#98989A] z-10">
                     <motion.div
                         variants={tagVariants}
                         custom={0}
-                        className="font-barlow font-normal text-[22px] leading-[100%] tracking-[0] text-[#98989A]">
+                        className="font-barlow font-normal text-[15px] leading-[100%] tracking-[0] text-[#98989A]">
                         For
-                    </motion.div><span className="hidden lg:block">,</span>
+                    </motion.div><span className="block">,</span>
 
                     <motion.div
                         variants={tagVariants}
                         custom={1}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
                         Founders
-                    </motion.div><span className="hidden lg:block">,</span>
+                    </motion.div><span>,</span>
 
                     <motion.div
                         variants={tagVariants}
                         custom={2}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
                         Businesses
-                    </motion.div><span className="hidden lg:block">,</span>
+                    </motion.div><span className="block">,</span>
 
                     <motion.div
                         variants={tagVariants}
@@ -127,7 +127,7 @@ export default function Hero() {
                     <motion.div
                         variants={tagVariants}
                         custom={4}
-                        className="font-barlow font-normal text-[22px] leading-[100%] tracking-[0] text-[#98989A]">
+                        className="font-barlow font-normal text-[15px] leading-[100%] tracking-[0] text-[#98989A]">
                         and
                     </motion.div>
 
@@ -145,29 +145,29 @@ export default function Hero() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.6, ease: 'easeOut' }}
                     viewport={{ once: false, amount: 0.3 }}
-                    className="mt-[50px] mb-5 flex flex-col lg:flex-row items-center gap-[13px] z-10">
+                    className="mt-[50px] mb-15 flex flex-row flex-wrap justify-center items-center gap-[13px] z-10">
                     <div>
                         <a href="/work">
-                            <motion.button className="rounded-[10px] border border-[#333333] py-[12px] px-5 
+                            <motion.button className="rounded-[7px] border border-[#333333] py-3 px-4 
                                 bg-[#242424]/20 backdrop-blur-md 
-                                font-barlow font-medium text-[15px] leading-[100%] tracking-[0] text-white 
+                                font-barlow font-medium text-[13px] sm:text-[15px] leading-[100%] tracking-[0] text-white 
                                 cursor-pointer transition-all duration-300 ease-in-out"
                                 whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                                OUR WORK
+                                VIEW OUR WORK
                             </motion.button>
                         </a>
                     </div>
                     <div>
                         <a href="#contact">
-                            <motion.button className="rounded-lg border border-[#3B82F6] py-2 px-4 
-                                bg-[#3B82F6] hover:bg-[#2563EB] font-barlow font-medium hover:font-semibold text-[15px] 
+                            <motion.button className="rounded-[7px] border border-[#3B82F6] py-2 px-4 
+                                bg-[#3B82F6] hover:bg-[#2563EB] font-barlow font-medium hover:font-semibold text-[13px] sm:text-[15px] 
                                 leading-[150%] tracking-[0] text-[#f0efef] cursor-pointer transition-all duration-300 ease-in-out"
                                 whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
                                 START A PROJECT
                             </motion.button>
                         </a>
                     </div>
-                    <div>
+                    {/* <div>
                         <a href="https://flux-campus.vercel.app/" target="_blank">
                             <motion.button className="rounded-[10px] border border-[#333333] py-[12px] px-5 
                                 bg-[#242424]/20 backdrop-blur-md 
@@ -177,7 +177,7 @@ export default function Hero() {
                                 LEARN FROM US
                             </motion.button>
                         </a>
-                    </div>
+                    </div> */}
                 </motion.div>
             </div>
         </section>
