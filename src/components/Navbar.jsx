@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
-import FluxLogo from '../assets/flux_nav_logo.svg';
+import FluxLogo from '../assets/fluxlogo.png';
 import Bars from '../assets/bars-3.svg';
 import X_Mark from '../assets/x-mark.svg';
 
@@ -60,12 +60,16 @@ export default function Navbar() {
             {/* Logo */}
             <div>
                 <Link to="/">
-                    <img src={FluxLogo} alt="Flux Logo" className='w-[126px] h-auto' />
+                    <div className='flex items-center gap-2.5'>
+                        <img src={FluxLogo} alt="Flux Logo" className='w-[126px] h-auto' id="icon"/>
+                        <h1 className='text-white' id="Logo">FLUX CREATIVE TECHNOLOGIES</h1>
+                    </div>
+                    
                 </Link>
             </div>
 
             {/* Desktop Navigation Links */}
-            <div className='hidden gap-x-[30px] lg:flex items-center'>
+            <div className='hidden gap-x-[30px] lg:flex items-center' id="navLinks">
                 {navLinks.map((item, index) => {
                     const isHash = item.link.startsWith('#');
 
@@ -105,10 +109,10 @@ export default function Navbar() {
             </div>
 
             {/* Contact Button */}
-            <div className='hidden lg:block'>
+            <div className='hidden lg:block' id="contactBtn">
                 <a href="#contact">
                     <motion.button
-                        className='bg-[#3B82F6] px-6 py-4 rounded-lg font-barlow font-medium text-lg leading-[150%] tracking-[0%] text-[#262626]
+                        className='bg-[#3B82F6] px-4 py-2 rounded-lg font-barlow font-medium text-1 leading-[150%] tracking-[0%] text-[#f2f2f2]
                         hover:bg-[#2563EB] hover:font-semibold transition-all duration-300 ease-in-out cursor-pointer'
                         whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
                         Contact Us

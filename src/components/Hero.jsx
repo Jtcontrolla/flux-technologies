@@ -59,9 +59,9 @@ export default function Hero() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: 'easeOut' }}
                         viewport={{ once: false, amount: 0.3 }}
-                        className="font-barlow font-semibold text-5xl lg:text-[58px] leading-[100%] tracking-[0] text-center 
-                            bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent w-full max-w-[850px] xl:max-w-[1160px]">
-                        Flux Creative Technologies <span className="text-white"> - Reimagining Digital. One Pixel at a Time.</span>
+                        className="font-barlow font-semibold text-3xl lg:text-[48px] leading-[100%] tracking-[0] text-center 
+                            bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent w-full max-w-[850px] xl:max-w-[960px]">
+                        BUILT IN AFRICA<span className="text-white"> - BUILT FOR THE WORLD.</span>
                     </motion.h1>
                 </div>
 
@@ -72,11 +72,8 @@ export default function Hero() {
                     transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
                     viewport={{ once: false, amount: 0.3 }}
                     className="mt-5 z-10">
-                    <p className="font-barlow font-normal text-xl lg:text-2xl leading-[100%] tracking-[0] text-center text-white w-full max-w-[650px] xl:max-w-[990px]">
-                        At Flux Creative Technologies, we blend design, code, and strategy to craft bold digital experiences that move with the world.
-                        We deliver innovative software development services and custom digital solutions that help businesses streamline operations,
-                        enhance user experiences, and drive sustainable growth. Partner with us for agile development, seamless integration,
-                        and world-class support.
+                    <p className="font-barlow font-normal text-xl lg:text-[20px] leading-[100%] tracking-[0] text-center text-white w-full max-w-[550px] xl:max-w-[790px]">
+                        We design and build digital products that help African founders and businesses compete and win globally.
                     </p>
                 </motion.div>
 
@@ -110,21 +107,21 @@ export default function Hero() {
                         variants={tagVariants}
                         custom={1}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
-                        Startups
+                        Founders
                     </motion.div><span className="hidden lg:block">,</span>
 
                     <motion.div
                         variants={tagVariants}
                         custom={2}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
-                        Enterprise Leaders
+                        Businesses
                     </motion.div><span className="hidden lg:block">,</span>
 
                     <motion.div
                         variants={tagVariants}
                         custom={3}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
-                        Media & Publishers
+                        Creators
                     </motion.div>
 
                     <motion.div
@@ -138,7 +135,7 @@ export default function Hero() {
                         variants={tagVariants}
                         custom={5}
                         className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-white transition-all duration-300 ease-in-out">
-                        Social Good
+                        Changemakers
                     </motion.div>
                 </motion.div>
 
@@ -151,33 +148,33 @@ export default function Hero() {
                     className="mt-[50px] mb-5 flex flex-col lg:flex-row items-center gap-[13px] z-10">
                     <div>
                         <a href="/work">
-                            <motion.button className="rounded-[10px] border border-[#333333] py-[18px] px-7 
+                            <motion.button className="rounded-[10px] border border-[#333333] py-[12px] px-5 
                                 bg-[#242424]/20 backdrop-blur-md 
-                                font-barlow font-medium text-lg leading-[100%] tracking-[0] text-white 
+                                font-barlow font-medium text-[15px] leading-[100%] tracking-[0] text-white 
                                 cursor-pointer transition-all duration-300 ease-in-out"
                                 whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                                Our Work
+                                OUR WORK
                             </motion.button>
                         </a>
                     </div>
                     <div>
                         <a href="#contact">
-                            <motion.button className="rounded-lg border border-[#3B82F6] py-4 px-6 
-                                bg-[#3B82F6] hover:bg-[#2563EB] font-barlow font-medium hover:font-semibold text-lg 
-                                leading-[150%] tracking-[0] text-[#262626] cursor-pointer transition-all duration-300 ease-in-out"
+                            <motion.button className="rounded-lg border border-[#3B82F6] py-2 px-4 
+                                bg-[#3B82F6] hover:bg-[#2563EB] font-barlow font-medium hover:font-semibold text-[15px] 
+                                leading-[150%] tracking-[0] text-[#f0efef] cursor-pointer transition-all duration-300 ease-in-out"
                                 whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                                Contact Us
+                                START A PROJECT
                             </motion.button>
                         </a>
                     </div>
                     <div>
                         <a href="https://flux-campus.vercel.app/" target="_blank">
-                            <motion.button className="rounded-[10px] border border-[#333333] py-[18px] px-7 
+                            <motion.button className="rounded-[10px] border border-[#333333] py-[12px] px-5 
                                 bg-[#242424]/20 backdrop-blur-md 
-                                font-barlow font-medium text-lg leading-[100%] tracking-[0] text-white 
+                                font-barlow font-medium text-[15px] leading-[100%] tracking-[0] text-white 
                                 cursor-pointer transition-all duration-300 ease-in-out"
                                 whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                                Visit Flux Campus
+                                LEARN FROM US
                             </motion.button>
                         </a>
                     </div>

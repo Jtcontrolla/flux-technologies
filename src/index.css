@@ -33,6 +33,19 @@ html {
     --font-segoe: 'Segoe UI', sans-serif;
 }
 
+#Logo{
+  letter-spacing: 1px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+}
+#icon{
+  width: 18px;
+}
+#navLinks a{
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+}
+
 /* Custom class for gradient border and background */
 .gradient-border-wrapper {
     background: linear-gradient(#2E2E2E, #2E2E2E 0%);
