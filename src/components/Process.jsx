@@ -1,4 +1,7 @@
 import { motion } from 'framer-motion';
+
+const _motion = motion;
+
 import Squares from '../assets/Squares.png';
 import ProcessImage from '../assets/process-image.png';
 
@@ -46,10 +49,30 @@ export default function Process () {
         },
     ];
 
+    const services = [
+        'Web Apps',
+        'Custom Software',
+        'Branding & Identity',
+        'Mobile Apps',
+        'Nigerian',
+        'IT Consultancy',
+        'IT Infrastructure',
+        'Africa',
+        'Cloud Services',
+        'Web & Mobile Apps',
+        'Product Design',
+        'AI Integrations',
+        'UI/UX Design & AX Audits',
+        'Robotics',
+        'Security Systems',
+        'AI/ML Solutions',
+    ];
+
     return (
         <section id="process" className="bg-[#191919] px-6 lg:px-[81px]">
             <div className='border border-[#262626]'>
-                <div className="relative flex flex-col justify-center items-center lg:px-[300px] py-[120px] gap-3.5"
+                <div
+                    className="relative flex flex-col justify-center items-center lg:px-[300px] py-[120px] gap-3.5"
                     style={{
                         backgroundImage: `url(${Squares}), url(${ProcessImage})`,
                         backgroundRepeat: 'repeat, no-repeat',
@@ -74,7 +97,7 @@ export default function Process () {
                         </p>
                     </motion.div>
                 </div>
-                
+
                 <div
                     className="relative flex flex-col"
                     style={{
@@ -86,7 +109,7 @@ export default function Process () {
                         opacity: 1,
                     }}>
                     <div className="absolute inset-0 bg-black/40 z-0" />
-                    <div className='relative flex flex-col pt-[120px] pb-[50px] px-2.5 lg:px-[25px]'>
+                    <div className='relative flex flex-col pt-[20px] pb-[50px] px-2.5 lg:px-[25px]'>
                         <motion.div
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -97,7 +120,7 @@ export default function Process () {
                                 <p className='font-barlow font-normal text-[20px] leading-[100%] text-white'>
                                     Here's an overview of our typical process:
                                 </p>
-                                <br/>
+                                <br />
                                 <p className='text-[#98989A] mt-40px'>One thing before we start, every line of code we write belongs to you. 100%. No licensing. No strings. Just full ownership from day one.</p>
                             </div>
                         </motion.div>
@@ -127,6 +150,56 @@ export default function Process () {
                     </div>
                 </div>
             </div>
+
+            {/* Service Scroll Section */}
+            <div className="w-full overflow-hidden">
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+                    viewport={{ once: false, amount: 0.3 }}
+                    className="ml-0 lg:ml-auto bg-black/70 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6 overflow-hidden">
+                    {/* CSS for continuous marquee */}
+                    <style>{`
+                        @keyframes processServiceMarquee {
+                            0% { transform: translateX(0); }
+                            100% { transform: translateX(-50%); }
+                        }
+                    `}</style>
+
+                    <div className="relative overflow-hidden">
+                        {/* Gradient fade edges */}
+                        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#0b0b0b]/90 to-transparent" />
+                        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#0b0b0b]/90 to-transparent" />
+
+                        <div className="whitespace-nowrap">
+                            <motion.div
+                                className="flex items-center gap-0"
+                                style={{ width: 'max-content' }}
+                                initial={false}
+                                animate={false}
+                            >
+                                {/* We duplicate the list so animation can loop seamlessly */}
+                                <div
+                                    className="flex items-center gap-0"
+                                    style={{ animation: 'processServiceMarquee 22s linear infinite' }}>
+                                    {[...services, ...services].map((label, i) => (
+                                        <div key={`${label}-${i}`} className="flex items-center">
+                                            {i !== 0 && (
+                                                <span className="mx-5 w-[10px] h-[10px] rounded-full bg-[#3B82F6]/90 block" />
+                                            )}
+                                            <span className="font-barlow font-medium text-[18px] sm:text-[19px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                                {label}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </motion.div>
+                        </div>
+                    </div>
+                </motion.div>
+            </div>
         </section>
     );
 }
+
