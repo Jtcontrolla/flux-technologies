@@ -194,80 +194,78 @@ export default function Hero() {
             </div>
 
             {/* Trusted Section */}
-                <div className="w-full">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-                            viewport={{ once: false, amount: 0.3 }}
-                            className="ml-0 lg:ml-auto bg-[#262626]/55 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6"
-                        >
-                            <div className="flex flex-col gap-3">
-                                <p className="font-barlow font-semibold text-[13px] sm:text-[14px] leading-[100%] tracking-[0.6px] text-[#cfcfd1]">
-                                    TRUSTED DELIVERY • PROVEN OUTCOMES
-                                </p>
+            <div className="w-full">
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+                    viewport={{ once: false, amount: 0.3 }}
+                    className="ml-0 lg:ml-auto bg-[#262626]/55 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6">
+                    
+                    <div className="flex flex-col gap-3">
+                        <p className="font-barlow font-semibold text-[13px] sm:text-[14px] leading-[100%] tracking-[0.6px] text-[#cfcfd1]">
+                            TRUSTED DELIVERY • PROVEN OUTCOMES
+                        </p>
 
-                                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-                                    <div className="flex flex-col gap-1">
-                                        <span className="inline-flex items-baseline gap-2">
-                                            <AnimatedCounter target={52} suffix="+" />
-                                            <span className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                                project
-                                            </span>
-                                        </span>
-                                    </div>
-
-                                    <div className="flex flex-col gap-1">
-                                        <AnimatedCounter target={19} suffix="+" />
-                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                            clients
-                                        </p>
-                                    </div>
-
-                                    <div className="flex flex-col gap-1">
-                                        <AnimatedCounter target={4} suffix="+" />
-                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                            countries
-                                        </p>
-                                    </div>
-
-                                    <div className="flex flex-col gap-1">
-                                        <AnimatedCounter target={4} suffix="+" />
-                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                            Nigerian states
-                                        </p>
-                                    </div>
-
-                                    <div className="flex flex-col gap-1">
-                                        <AnimatedCounter target={100} suffix="%" />
-                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                            client satisfaction
-                                        </p>
-                                    </div>
-
-                                    <div className="flex flex-col gap-1">
-                                        <AnimatedCounter target={17} suffix="+" />
-                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                            team
-                                        </p>
-                                    </div>
-
-                                    <div className="flex flex-col gap-1 col-span-2">
-                                        <AnimatedCounter target={100} suffix="%" />
-                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                            your source code / ownership
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="h-[1px] w-full bg-[#333333]" />
-
-                                <p className="font-inter font-normal text-[12px] sm:text-[13px] leading-[140%] tracking-[0] text-[#cfcfd1]">
-                                    Small, focused engagements. Clear deliverables. Built for long-term impact.
+                        <div className="flex flex-row gap-20 justify-center">
+                            <div className="flex flex-col gap-1">                   
+                                <AnimatedCounter target={52} suffix="+" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Project
                                 </p>
                             </div>
-                        </motion.div>
-                </div>
+
+                            <div className="flex flex-col gap-1">
+                                <AnimatedCounter target={19} suffix="+" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Clients
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <AnimatedCounter target={4} suffix="+" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Countries
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <AnimatedCounter target={4} suffix="+" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Nigerian states
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <AnimatedCounter target={100} suffix="%" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Client satisfaction
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <AnimatedCounter target={17} suffix="+" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Team
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-1 col-span-2">
+                                <AnimatedCounter target={100} suffix="%" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Your source code / ownership
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="h-[1px] w-full bg-[#333333]" />
+
+                        <p className="font-inter font-normal text-[12px] sm:text-[13px] leading-[140%] tracking-[0] text-[#cfcfd1]">
+                            Small, focused engagements. Clear deliverables. Built for long-term impact.
+                        </p>
+                    </div>
+                </motion.div>
+            </div>
         </section>
     )
 }

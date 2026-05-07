@@ -48,7 +48,7 @@ export default function About() {
             transition={{ staggerChildren: 0.15 }}>
             <div className="flex flex-col-reverse lg:flex-row justify-between border-b border-r border-l border-[#262626] px-2.5 gap-10">
                 <motion.div 
-                    className='mt-[70px] lg:mt-[130px] lg:mr-[65px] w-full max-w-[300px]'
+                    className='mt-[70px] lg:mt-[130px] lg:ml-[25px] w-full max-w-[300px]'
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}>
