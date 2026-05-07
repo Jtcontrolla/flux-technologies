@@ -37,15 +37,15 @@ export default function Service() {
                     }}>
                     <div className="absolute inset-0 bg-black/40 z-0" />
                     <motion.div 
-                        className='absolute z-10 text-center'
+                        className='absolute text-center'
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                         viewport={{ once: false, amount: 0.2 }}>
-                        <h2 className='font-barlow font-semibold text-3xl lg:text-5xl leading-[100%] text-white'>
+                        <h2 className='font-barlow font-semibold text-[20px] lg:text-[24px] leading-[100%] text-white'>
                             Our Services
                         </h2>
-                        <p className='font-barlow font-normal text-lg leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-4'>
+                        <p className='font-barlow font-normal text-[16px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-4'>
                             Transform your brand with our innovative digital solutions that captivate and engage your audience.
                         </p>
                     </motion.div>

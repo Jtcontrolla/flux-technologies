@@ -47,7 +47,15 @@ export default function About() {
             viewport={{ once: false, amount: 0.2 }}
             transition={{ staggerChildren: 0.15 }}>
             <div className="flex flex-col-reverse lg:flex-row justify-between border-b border-r border-l border-[#262626] px-2.5 gap-10">
-                <div className="flex flex-col mt-[100px] mb-[50px] lg:ml-[36px] w-full max-w-[655px]">
+                <motion.div 
+                    className='mt-[70px] lg:mt-[130px] lg:mr-[65px] w-full max-w-[300px]'
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}>
+                    <img src={AboutImage} alt="About Image" className="w-full" />
+                </motion.div>
+                
+                <div className="flex flex-col mt-[70px] mb-[30px] lg:ml-[36px] w-full max-w-[655px]">
                     <motion.div 
                         className="flex flex-col"
                         initial={{ opacity: 0, y: 50 }}
@@ -56,7 +64,7 @@ export default function About() {
                         <h2 className="font-barlow font-semibold text-[16px] md:text-3xl leading-[150%] tracking-normal text-white text-left bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent">
                             About Us
                         </h2>
-                        <p className='mt-5 font-barlow font-normal text-[15px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A]'>
+                        <p className='mt-5 font-barlow font-normal text-[16px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A]'>
                             Flux is not an agency you hire and forget. We embed into your 
                             vision as designers, engineers, and strategic partners and 
                             we don't leave until the product is right. We bring senior-level 
@@ -89,19 +97,13 @@ export default function About() {
                                 </p>
                             </div>
                         </div>
-                        <p className='font-barlow font-normal text-[15px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A] mt-4'>
+                        <p className='font-barlow font-normal text-[16px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A] mt-4'>
                             I started this company with a clear mission to connect forward-thinking businesses with smart, scalable digital solutions.
                             Our goal is to drive real impact through technology that evolves with the needs of modern enterprises.
                         </p>
                     </motion.div>
                 </div>
-                <motion.div 
-                    className='mt-[70px] lg:mt-[130px] lg:mr-[65px] w-full max-w-[300px]'
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}>
-                    <img src={AboutImage} alt="About Image" className="w-full" />
-                </motion.div>
+                
             </div>
 
             <div className='border-b border-r border-l border-[#262626]'>
