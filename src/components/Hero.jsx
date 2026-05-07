@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+
 import AbstractDesign from '../assets/Abstract.svg';
 import Squares from '../assets/Squares.png';
 import Gmail from '../assets/Gmail.png';
@@ -58,7 +60,7 @@ export default function Hero() {
                     <p className="font-barlow font-normal text-[12px] sm:text-[13px] leading-[100%] tracking-[0.5px] text-[#98989A] text-center">
                         EST . 2025 . LAGOS . <span className="ml-10">REMOTE</span>
                     </p>
-                </div>    
+                </div>
 
 
                 {/* Main Text */}
@@ -193,27 +195,130 @@ export default function Hero() {
 
             {/* Trusted Section */}
                 <div className="w-full">
-                    
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
                             viewport={{ once: false, amount: 0.3 }}
-                            className="ml-0 lg:ml-auto bg-[#262626]/40 backdrop-blur-md border border-[#333333] px-4 py-4"
+                            className="ml-0 lg:ml-auto bg-[#262626]/55 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6"
                         >
-                            <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.4px] text-[#98989A]">
-                                Trusted by teams across 5 industries
-                            </p>
-                            <p className="mt-2 font-barlow font-semibold text-[16px] sm:text-[18px] leading-[100%] tracking-[0] text-white">
-                                52 projects · 19 clients · 4 countries · 4 Nigerian states
-                            </p>
-                            <div className="mt-3 h-[1px] w-[90%] bg-[#333333]" />
-                            <p className="mt-3 font-inter font-normal text-[12px] sm:text-[13px] leading-[140%] tracking-[0] text-[#cfcfd1]">
-                                Small, focused engagements. Clear deliverables.
-                            </p>
+                            <div className="flex flex-col gap-3">
+                                <p className="font-barlow font-semibold text-[13px] sm:text-[14px] leading-[100%] tracking-[0.6px] text-[#cfcfd1]">
+                                    TRUSTED DELIVERY • PROVEN OUTCOMES
+                                </p>
+
+                                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                                    <div className="flex flex-col gap-1">
+                                        <span className="inline-flex items-baseline gap-2">
+                                            <AnimatedCounter target={52} suffix="+" />
+                                            <span className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                                project
+                                            </span>
+                                        </span>
+                                    </div>
+
+                                    <div className="flex flex-col gap-1">
+                                        <AnimatedCounter target={19} suffix="+" />
+                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                            clients
+                                        </p>
+                                    </div>
+
+                                    <div className="flex flex-col gap-1">
+                                        <AnimatedCounter target={4} suffix="+" />
+                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                            countries
+                                        </p>
+                                    </div>
+
+                                    <div className="flex flex-col gap-1">
+                                        <AnimatedCounter target={4} suffix="+" />
+                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                            Nigerian states
+                                        </p>
+                                    </div>
+
+                                    <div className="flex flex-col gap-1">
+                                        <AnimatedCounter target={100} suffix="%" />
+                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                            client satisfaction
+                                        </p>
+                                    </div>
+
+                                    <div className="flex flex-col gap-1">
+                                        <AnimatedCounter target={17} suffix="+" />
+                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                            team
+                                        </p>
+                                    </div>
+
+                                    <div className="flex flex-col gap-1 col-span-2">
+                                        <AnimatedCounter target={100} suffix="%" />
+                                        <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                            your source code / ownership
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="h-[1px] w-full bg-[#333333]" />
+
+                                <p className="font-inter font-normal text-[12px] sm:text-[13px] leading-[140%] tracking-[0] text-[#cfcfd1]">
+                                    Small, focused engagements. Clear deliverables. Built for long-term impact.
+                                </p>
+                            </div>
                         </motion.div>
-                    
                 </div>
         </section>
     )
 }
+
+function AnimatedCounter({ target, suffix = '' }) {
+    const [value, setValue] = useState(0);
+    const nodeRef = useRef(null);
+    const startedRef = useRef(false);
+
+    useEffect(() => {
+        if (!nodeRef.current) return;
+
+        const el = nodeRef.current;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const entry = entries[0];
+                if (!entry?.isIntersecting) return;
+
+                if (startedRef.current) return;
+                startedRef.current = true;
+
+                const start = 0;
+                const end = target;
+                const durationMs = 1000;
+                const startTime = performance.now();
+
+                const step = (now) => {
+                    const elapsed = now - startTime;
+                    const t = Math.min(1, elapsed / durationMs);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const nextVal = Math.floor(start + (end - start) * eased);
+                    setValue(nextVal);
+
+                    if (t < 1) requestAnimationFrame(step);
+                };
+
+                requestAnimationFrame(step);
+            },
+            { threshold: 0.2 }
+        );
+
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [target]);
+
+    return (
+        <div ref={nodeRef} className="font-barlow font-bold text-[26px] sm:text-[32px] leading-[100%] tracking-[-0.02em] text-white">
+            {value}
+            {suffix}
+        </div>
+    );
+}
+
