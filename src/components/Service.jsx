@@ -37,7 +37,7 @@ export default function Service() {
                     }}>
                     <div className="absolute inset-0 bg-black/40 z-0" />
                     <motion.div 
-                        className='absolute text-center'
+                        className=' text-center'
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
