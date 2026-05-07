@@ -194,20 +194,20 @@ export default function Hero() {
             </div>
 
             {/* Trusted Section */}
-            <div className="w-full">
+            <div className="w-full overflow-hidden">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
                     viewport={{ once: false, amount: 0.3 }}
-                    className="ml-0 lg:ml-auto bg-[#262626]/55 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6">
-                    
+                    className="ml-0 lg:ml-auto bg-black/70 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6 overflow-hidden">
+
                     <div className="flex flex-col gap-3">
                         <p className="font-barlow font-semibold text-[13px] sm:text-[14px] leading-[100%] tracking-[0.6px] text-[#cfcfd1]">
                             TRUSTED DELIVERY • PROVEN OUTCOMES
                         </p>
 
-                        <div className="flex flex-row gap-20 justify-center">
+                        <div className="flex flex-row flex-wrap gap-6 lg:gap-20 md:gap-8 sm:gap-10">
                             <div className="flex flex-col gap-1">                   
                                 <AnimatedCounter target={52} suffix="+" />
                                 <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
