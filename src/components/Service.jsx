@@ -103,7 +103,7 @@ export default function Service() {
                                     <h3 className='font-barlow font-semibold text-[22px] leading-[150%] -tracking-[0.6%] text-white'>
                                         {card.title}
                                     </h3>
-                                    <p className='font-barlow font-normal text-[14px] leading-6 -tracking-[0.6%] text-[#E6E6E6] max-h-[150px]'>
+                                    <p className='font-barlow font-normal text-[14px] leading-6 -tracking-[0.6%] text-[#98989A] max-h-[150px]'>
                                         {card.desc}
                                     </p>
                                 </div>
