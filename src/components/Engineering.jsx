@@ -33,12 +33,12 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-5xl leading-[100%] text-white  p-2.5 lg:px-[50px]">Engineering</h2>
-                <p className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
+                <h2 className="font-barlow font-semibold text-[24px] leading-[100%] text-white  p-2.5 lg:px-[50px]">Engineering</h2>
+                <p className="font-barlow font-normal text-[18px] leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
                     Our engineering team combines technical expertise with a passion for innovation to build robust and scalable digital solutions. 
                     We leverage the latest technologies and best practices to deliver high-performance applications tailored to your specific needs. 
                 </p>
-                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[22px] 
+                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[18px] 
                     leading-[100%] text-white mt-[50px] max-w-[350px] m-2.5 lg:mx-[50px]">
                     Our engineering services include:
                 </p>
@@ -49,7 +49,7 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Web Development
                 </h2>
             </motion.div>
@@ -80,7 +80,7 @@ export default function Engineering () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -93,7 +93,7 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Mobile App Development
                 </h2>
             </motion.div>
@@ -112,7 +112,7 @@ export default function Engineering () {
                 },
                 {
                     image: Mob4,
-                    desc: 'App Testing, Deployment, and MainteSoft'
+                    desc: 'App Testing, Deployment, and Maintenance'
                 }].map((card, i) => (
                     <motion.div
                         key={card.desc}
@@ -124,7 +124,7 @@ export default function Engineering () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -137,7 +137,7 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Custom Software Development
                 </h2>
             </motion.div>
@@ -168,7 +168,7 @@ export default function Engineering () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>

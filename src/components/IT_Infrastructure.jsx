@@ -33,14 +33,14 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-5xl leading-[100%] text-white  p-2.5 lg:px-[50px]">IT Infrastructure</h2>
-                <p className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
+                <h2 className="font-barlow font-semibold text-[24px] leading-[100%] text-white  p-2.5 lg:px-[50px]">IT Infrastructure</h2>
+                <p className="font-barlow font-normal text-[18px] leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
                     At Flux Creative Technologies, our IT infrastructure team ensures your systems run smoothly, securely, and efficiently. 
                     We focus on building robust and scalable networks, managing servers and cloud environments, 
                     and providing enterprise-grade solutions that support your business operations. 
                     Great infrastructure is not just about hardware or software—it’s about creating reliable systems that empower your organization. 
                 </p>
-                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[22px] 
+                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[18px] 
                     leading-[100%] text-white mt-[50px] max-w-[431px] m-2.5 lg:mx-[50px]">
                     Our IT infrastructure services include:
                 </p>
@@ -51,7 +51,7 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Networking & Connectivity
                 </h2>
             </motion.div>
@@ -82,7 +82,7 @@ export default function Project_Management () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -95,7 +95,7 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Servers & Cloud Management
                 </h2>
             </motion.div>
@@ -126,7 +126,7 @@ export default function Project_Management () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -139,7 +139,7 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Security & Compliance
                 </h2>
             </motion.div>
@@ -170,7 +170,7 @@ export default function Project_Management () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -183,7 +183,7 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Support & Monitoring
                 </h2>
             </motion.div>
@@ -214,7 +214,7 @@ export default function Project_Management () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>

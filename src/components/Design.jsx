@@ -49,7 +49,7 @@ export default function Design () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     User Experience (UX) Design
                 </h2>
             </motion.div>
@@ -80,7 +80,7 @@ export default function Design () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -92,7 +92,7 @@ export default function Design () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     User Interface (UI) Design
                 </h2>
             </motion.div>
@@ -123,7 +123,7 @@ export default function Design () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -131,7 +131,7 @@ export default function Design () {
                 ))}
             </div>
             <motion.div className="p-2.5 lg:py-[50px] lg:px-[50px] border border-[#262626]">
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]"
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]"
                     initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
@@ -166,7 +166,7 @@ export default function Design () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>

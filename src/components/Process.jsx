@@ -55,6 +55,8 @@ export default function Process () {
         'Custom Software',
         'Branding & Identity',
         'Mobile Apps',
+        'SEO Optimization',
+        'Graphic Design',
         'Nigerian',
         'IT Consultancy',
         'IT Infrastructure',

@@ -23,6 +23,17 @@ export default function Contact () {
   const step = 100;
   const max = currencyMax[currency];
 
+  // Color Constants
+  const BG = '#191919';
+  const DIVIDER = 'rgba(255,255,255,0.10)';
+  const CARD_BG = 'rgba(255,255,255,0.03)';
+  const CARD_BORDER = 'rgba(255,255,255,0.08)';
+  const LABEL_TEXT = 'rgba(255,255,255,0.50)';
+  const BODY_TEXT = 'rgba(255,255,255,0.70)';
+  const SUBLINE_TEXT = 'rgba(255,255,255,0.60)';
+  const FEATURE_TEXT = 'rgba(255,255,255,0.70)';
+  const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
+
   // Currency conversion effect
   useEffect(() => {
     if (currency !== prevCurrency) {
@@ -252,37 +263,151 @@ export default function Contact () {
 
 
 
-                {/* Note Message */}
-                <div className="mt-6">
-                    <div className="rounded-lg border border-gray-700/60 bg-gray-50/60 dark:bg-gray-900/60 p-4 sm:p-5 flex gap-3 items-start">
-                        {/* Icon */}
-                        <svg
-                        className="w-6 h-6 text-blue-500 flex-shrink-0 mt-0.5"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        aria-hidden="true"
-                        >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M13 16h-1v-4h-1m1-4h.01M12 19.5A7.5 7.5 0 1 0 12 4.5a7.5 7.5 0 0 0 0 15z"
-                        />
-                        </svg>
+            {/* Note Message */}
+            <div className="mt-6">
+                <div className="rounded-lg border border-gray-700/60 bg-gray-50/60 dark:bg-gray-900/60 p-4 sm:p-5 flex gap-3 items-start">
+                    {/* Icon */}
+                    <svg
+                    className="w-6 h-6 text-blue-500 flex-shrink-0 mt-0.5"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                    >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M12 19.5A7.5 7.5 0 1 0 12 4.5a7.5 7.5 0 0 0 0 15z"
+                    />
+                    </svg>
 
-                        {/* Text */}
-                        <div>
-                          <p className="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                              Please{" "}
-                              you can also reach us directly — <span className="font-medium">simply tap the WhatsApp or Email icons</span> floating at the corner of your screen to chat with us <span className="font-medium">instantly or send a direct message.</span>
-                          </p>
-                        </div>
+                    {/* Text */}
+                    <div>
+                      <p className="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                          Please{" "}
+                          you can also reach us directly — <span className="font-medium">simply tap the WhatsApp or Email icons</span> floating at the corner of your screen to chat with us <span className="font-medium">instantly or send a direct message.</span>
+                      </p>
                     </div>
                 </div>
+            </div>
           </div>
         </div>
+
+
+        {/* SECTION 4 — CUSTOM PROJECTS BANNER */}
+        <div className="ml-[20px]"
+          style={{
+            marginTop: 56,
+            borderTop: `1px solid ${DIVIDER}`,
+            borderBottom: `1px solid ${DIVIDER}`,
+            paddingTop: 28,
+            paddingBottom: 28,
+          }}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <div style={{ fontSize: 11, letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'Barlow', fontWeight: 700 }}>
+                <span style={{ backgroundImage: GRADIENT, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>CUSTOM PROJECTS</span>
+              </div>
+              <div className="font-barlow font-bold uppercase" style={{ color: '#fff', fontSize: 'clamp(36px, 3.6vw, 40px)', lineHeight: 1.1, marginTop: 14 }}>
+                Need Something Beyond the Packages?
+              </div>
+            </div>
+
+            <div>
+              <p className="font-inter" style={{ fontSize: 14, color: BODY_TEXT, lineHeight: 1.8, maxWidth: 620 }}>
+                Enterprise software, complex integrations, IT infrastructure, AI systems — every custom project is scoped and quoted individually. Reach out and we'll turn around a detailed proposal within 48 hours.
+              </p>
+
+              <a href="https://wa.me/message/VDO2BO6HJHOTC1" className="inline-block mt-6">
+                <button
+                  style={{
+                    borderRadius: 0,
+                    background: 'transparent',
+                    border: `1px solid transparent`,
+                    paddingTop: 16,
+                    paddingBottom: 16,
+                    paddingLeft: 22,
+                    paddingRight: 22,
+                    fontFamily: 'Barlow',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    fontSize: 12,
+                    letterSpacing: '2px',
+                    color: 'transparent',
+                    backgroundImage: GRADIENT,
+                    WebkitBackgroundClip: 'text',
+                    backgroundClip: 'text',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Request a Custom Quote
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* SECTION 5 — QUESTIONS BANNER */}
+        <div className="ml-[20px] mb-[20px]" style={{ marginTop: 44 }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div className="font-barlow font-bold uppercase" style={{ color: '#fff', fontSize: 'clamp(28px, 3.2vw, 32px)', lineHeight: 1.1 }}>
+              Questions About a Package?
+            </div>
+
+            <div className="flex gap-4">
+              <a href="/contact" className="w-1/2">
+                <button
+                  style={{
+                    width: '100%',
+                    borderRadius: 0,
+                    border: 'none',
+                    background: GRADIENT,
+                    color: '#fff',
+                    paddingTop: 16,
+                    paddingBottom: 16,
+                    fontFamily: 'Barlow',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    fontSize: 12,
+                    letterSpacing: '2px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Contact Us
+                </button>
+              </a>
+
+              <a href="mailto:info@fluxcreativetech.com" className="w-1/2">
+                <button
+                  style={{
+                    width: '100%',
+                    borderRadius: 0,
+                    border: `1px solid transparent`,
+                    background: 'transparent',
+                    paddingTop: 16,
+                    paddingBottom: 16,
+                    fontFamily: 'Barlow',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    fontSize: 12,
+                    letterSpacing: '2px',
+                    color: 'transparent',
+                    backgroundImage: GRADIENT,
+                    WebkitBackgroundClip: 'text',
+                    backgroundClip: 'text',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Email Directly
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );

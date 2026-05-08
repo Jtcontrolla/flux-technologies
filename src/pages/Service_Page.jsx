@@ -20,6 +20,8 @@ export default function ServicePage() {
         'Custom Software',
         'Branding & Identity',
         'Mobile Apps',
+        'SEO Optimization',
+        'Graphic Design',
         'Nigerian',
         'IT Consultancy',
         'IT Infrastructure',

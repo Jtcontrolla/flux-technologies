@@ -33,14 +33,14 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-5xl leading-[100%] text-white  p-2.5 lg:px-[50px]">AI and Machine Learning Projects</h2>
-                <p className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
+                <h2 className="font-barlow font-semibold text-[24px] leading-[100%] text-white  p-2.5 lg:px-[50px]">AI and Machine Learning Projects</h2>
+                <p className="font-barlow font-normal text-[18px] leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
                     At Flux Creative Technologies, we bring AI and machine learning ideas to life through real-world projects. 
                     From robotics and automation to smart detection systems and cloud-integrated solutions, we create functional, innovative, 
                     and ready-to-deploy projects that solve real problems. Whether it’s building a robot, a drone, a smart car, 
                     or integrating AI features into your systems, we make your technology projects a reality. 
                 </p>
-                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[22px] 
+                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[18px] 
                     leading-[100%] text-white mt-[50px] max-w-[350px] m-2.5 lg:mx-[50px]">
                     Our AI and ML projects include:
                 </p>
@@ -51,7 +51,7 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Robotics & Automation
                 </h2>
             </motion.div>
@@ -82,7 +82,7 @@ export default function Engineering () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -95,7 +95,7 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Smart Detection & Monitoring
                 </h2>
             </motion.div>
@@ -126,7 +126,7 @@ export default function Engineering () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -139,7 +139,7 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Cloud & AI-Integrations
                 </h2>
             </motion.div>
@@ -170,7 +170,7 @@ export default function Engineering () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -183,7 +183,7 @@ export default function Engineering () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Custom Technology Solutions
                 </h2>
             </motion.div>
@@ -214,7 +214,7 @@ export default function Engineering () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>

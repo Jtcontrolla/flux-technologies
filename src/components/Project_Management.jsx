@@ -33,13 +33,13 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-5xl leading-[100%] text-white  p-2.5 lg:px-[50px]">Project Management</h2>
-                <p className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
+                <h2 className="font-barlow font-semibold text-[24px] leading-[100%] text-white  p-2.5 lg:px-[50px]">Project Management</h2>
+                <p className="font-barlow font-normal text-[18px] leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
                     Our experienced project management team ensures that your projects are delivered on time, within budget, 
                     and according to your specifications. We follow industry-standard methodologies and employ effective 
                     communication and collaboration tools to keep you informed throughout the development process. 
                 </p>
-                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[22px] 
+                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[18px] 
                     leading-[100%] text-white mt-[50px] max-w-[431px] m-2.5 lg:mx-[50px]">
                     Our project management services include:
                 </p>
@@ -50,7 +50,7 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Project Planning and Scoping
                 </h2>
             </motion.div>
@@ -81,7 +81,7 @@ export default function Project_Management () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -94,7 +94,7 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Agile Development
                 </h2>
             </motion.div>
@@ -125,7 +125,7 @@ export default function Project_Management () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
@@ -138,7 +138,7 @@ export default function Project_Management () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-[28px] leading-[100%] text-[#98989A]">
+                <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
                     Quality Assurance and Testing
                 </h2>
             </motion.div>
@@ -169,7 +169,7 @@ export default function Project_Management () {
                         variants={cardVariants}>
                         <div className='flex flex-col gap-y-5'>
                             <img src={card.image} alt={`${card.desc} Icon`} width={88} />
-                            <p className='font-barlow font-medium text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
+                            <p className='font-barlow font-medium text-[18px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6]'>
                                 {card.desc}
                             </p>
                         </div>
