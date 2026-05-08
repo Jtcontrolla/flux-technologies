@@ -27,11 +27,17 @@ html {
 }
 
 @theme {
-    --font-barlow: 'Barlow', sans-serif;
-    --font-inter: 'Inter', sans-serif;
-    --font-archivo: 'Archivo', sans-serif;
-    --font-segoe: 'Segoe UI', sans-serif;
+  --font-barlow: 'Barlow', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-archivo: 'Archivo', sans-serif;
+  --font-segoe: 'Segoe UI', sans-serif;
 }
+
+/* Home Loader */
+.home-loader-sage {
+  color: #C8D5C8;
+}
+
 
 #Logo{
   letter-spacing: 1px;
