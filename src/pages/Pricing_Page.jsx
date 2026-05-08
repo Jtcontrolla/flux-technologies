@@ -7,7 +7,7 @@ const Pricing_Page = () => {
   return (
     <div>
       <div className='message-us'>
-            <a href="mailto:fluxcreativetech.com">
+            <a href="mailto:info@fluxcreativetech.com">
                 <img src={Gmail} alt="Gmail"  className='w-[35px] ' id='Gm'/>
             </a>
             <br />

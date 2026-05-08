@@ -102,7 +102,7 @@ function PricingCard({ delay, title, price, desc, features, badge, ctaLabel = 'G
           ))}
         </ul>
 
-        <a href="#contact" className="mt-8 block">
+        <a href="/contact" className="mt-8 block">
           <button
             className="w-full font-barlow font-bold uppercase"
             style={{
@@ -114,6 +114,7 @@ function PricingCard({ delay, title, price, desc, features, badge, ctaLabel = 'G
               color: '#fff',
               borderRadius: 0,
               border: 'none',
+              cursor: 'pointer',
             }}
           >
             {ctaLabel}
@@ -263,7 +264,7 @@ export default function Pricing() {
                 Enterprise software, complex integrations, IT infrastructure, AI systems — every custom project is scoped and quoted individually. Reach out and we'll turn around a detailed proposal within 48 hours.
               </p>
 
-              <a href="#contact" className="inline-block mt-6">
+              <a href="https://wa.me/message/VDO2BO6HJHOTC1" className="inline-block mt-6">
                 <button
                   style={{
                     borderRadius: 0,
@@ -282,6 +283,7 @@ export default function Pricing() {
                     backgroundImage: GRADIENT,
                     WebkitBackgroundClip: 'text',
                     backgroundClip: 'text',
+                    cursor: 'pointer',
                   }}
                 >
                   Request a Custom Quote
@@ -299,7 +301,7 @@ export default function Pricing() {
             </div>
 
             <div className="flex gap-4">
-              <a href="#contact" className="w-1/2">
+              <a href="/contact" className="w-1/2">
                 <button
                   style={{
                     width: '100%',
@@ -314,13 +316,14 @@ export default function Pricing() {
                     textTransform: 'uppercase',
                     fontSize: 12,
                     letterSpacing: '2px',
+                    cursor: 'pointer',
                   }}
                 >
                   Contact Us
                 </button>
               </a>
 
-              <a href="mailto:hello@fluxcreative.technologies" className="w-1/2">
+              <a href="mailto:info@fluxcreativetech.com" className="w-1/2">
                 <button
                   style={{
                     width: '100%',
@@ -338,6 +341,7 @@ export default function Pricing() {
                     backgroundImage: GRADIENT,
                     WebkitBackgroundClip: 'text',
                     backgroundClip: 'text',
+                    cursor: 'pointer',
                   }}
                 >
                   Email Directly

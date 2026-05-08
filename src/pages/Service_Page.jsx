@@ -53,7 +53,7 @@ export default function ServicePage() {
         <section id='services' className='bg-[#191919] px-6 lg:px-[81px] pt-4 lg:pt-[105px]'>
             
             <div className='message-us'>
-                <a href="mailto:fluxcreativetech.com">
+                <a href="mailto:info@fluxcreativetech.com">
                     <img src={Gmail} alt="Gmail"  className='w-[35px] ' id='Gm'/>
                 </a>
                 <br />
