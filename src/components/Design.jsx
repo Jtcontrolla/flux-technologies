@@ -33,13 +33,13 @@ export default function Design () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <h2 className="font-barlow font-semibold text-5xl leading-[100%] text-white  p-2.5 lg:px-[50px]">Design</h2>
-                <p className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
+                <h2 className="font-barlow font-semibold text-[24px] leading-[100%] text-white  p-2.5 lg:px-[50px]">Design</h2>
+                <p className="font-barlow font-normal text-[18px] leading-[150%] -tracking-[0.6%] text-white mt-3.5  p-2.5 lg:px-[50px]">
                     At Flux Creative Technologies, our design team is passionate about creating stunning, 
                     user-centric designs that captivate your audience and elevate your brand. 
                     We believe that great design is not just about aesthetics; it's about creating seamless and intuitive user experiences. 
                 </p>
-                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[22px] 
+                <p className="rounded-lg py-3 px-3.5 bg-[#262626] font-barlow font-normal text-[18px] 
                     leading-[100%] text-white mt-[50px] max-w-[300px] m-2.5 lg:mx-[50px]">
                     Our design services include:
                 </p>

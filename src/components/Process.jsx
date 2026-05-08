@@ -6,6 +6,7 @@ import Squares from '../assets/Squares.png';
 import ProcessImage from '../assets/process-image.png';
 
 export default function Process () {
+    const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
     const process = [
         {
             id: 1,
@@ -135,10 +136,22 @@ export default function Process () {
                                 viewport={{ once: false, amount: 0.2 }}
                                 className='flex flex-col border border-[#262626] p-2.5 lg:p-[25px]'>
                                 <div className='flex flex-col lg:flex-row gap-3.5 items-center'>
-                                    <p className='font-barlow font-semibold text-[30px] leading-[100%] text-[#3B82F6]/80'>
+                                    <p className='font-barlow font-semibold text-[30px] leading-[100%] text-[#3B82F6]/80'
+                                    style={{
+                                        backgroundImage: GRADIENT,
+                                        WebkitBackgroundClip: 'text',
+                                        backgroundClip: 'text',
+                                        color: 'transparent',
+                                    }}>
                                         0{item.id}
                                     </p>
-                                    <p className='font-barlow font-medium text-[20px] leading-[100%] text-[#3B82F6] border-b border-[#262626] pb-[26px] text-center lg:text-left'>
+                                    <p className='font-barlow font-medium text-[20px] leading-[100%] text-[#3B82F6] border-b border-[#262626] pb-[26px] text-center lg:text-left'
+                                    style={{
+                                        backgroundImage: GRADIENT,
+                                        WebkitBackgroundClip: 'text',
+                                        backgroundClip: 'text',
+                                        color: 'transparent',
+                                    }}>
                                         {item.title}
                                     </p>
                                 </div>

@@ -5,6 +5,8 @@ import CEOImage from '../assets/Tim_2.png';
 
 
 export default function About() {
+
+    const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
     const services = [
         {
             id: 1,
@@ -124,10 +126,22 @@ export default function About() {
                             viewport={{ once: false, amount: 0.2 }}
                             className='flex flex-col'>
                             <div className='flex flex-col lg:flex-row gap-3.5 items-center'>
-                                <p className='font-barlow font-semibold text-[30px] leading-[100%] text-[#3B82F6]/60'>
+                                <p className='font-barlow font-semibold text-[30px] leading-[100%] text-[#3B82F6]/60' 
+                                style={{
+                                    backgroundImage: GRADIENT,
+                                    WebkitBackgroundClip: 'text',
+                                    backgroundClip: 'text',
+                                    color: 'transparent',
+                                }}>
                                     0{item.id}
                                 </p>
-                                <p className='font-barlow font-semibold text-[20px] leading-[150%] text-[#3B82F6]/60 border-b border-[#262626] pb-[26px] text-center lg:text-left'>
+                                <p className='font-barlow font-semibold text-[20px] leading-[150%] text-[#3B82F6]/60 border-b border-[#262626] pb-[26px] text-center lg:text-left' 
+                                style={{
+                                    backgroundImage: GRADIENT,
+                                    WebkitBackgroundClip: 'text',
+                                    backgroundClip: 'text',
+                                    color: 'transparent',
+                                }}>
                                     {item.title}
                                 </p>
                             </div>

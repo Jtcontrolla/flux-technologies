@@ -3,10 +3,10 @@ import Hero from "../components/Hero"
 import About from "../components/About"
 import Service from "../components/Service"
 import Process from "../components/Process"
-import Pricing from "../components/Pricing"
 import FAQ from "../components/FAQ"
 import Contact from "../components/Contact"
 import Clients from '../components/Clients'
+import CTA from "../components/CTA"
 
 export default function LandingPage() {
 
@@ -27,8 +27,8 @@ export default function LandingPage() {
             <About />
             <Service />
             <Process />
-            <Pricing />
             <FAQ />
+            <CTA />
             <Contact />
             <Clients />
         </>

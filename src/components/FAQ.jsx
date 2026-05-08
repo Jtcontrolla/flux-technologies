@@ -77,11 +77,11 @@ export default function FAQ () {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: false, amount: 0.3 }}
                         transition={{ duration: 0.8 }}
-                        className="absolute z-10 flex flex-col items-center text-center w-full max-w-[800px] p-3.5">
-                        <h2 className='font-barlow font-semibold text-3xl lg:text-5xl leading-[100%] text-white'>
+                        className="z-10 flex flex-col items-center text-center w-full max-w-[800px] p-3.5">
+                        <h2 className='font-barlow font-semibold text-[20px] lg:text-[24px] leading-[100%] text-white'>
                             Frequently Asked Question
                         </h2>
-                        <p className='font-barlow font-normal text-[14px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
+                        <p className='font-barlow font-normal text-[16px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
                             Still you have any questions? Contact our Team via any of Our Platform
                         </p>
                     </motion.div>
@@ -100,12 +100,12 @@ export default function FAQ () {
                                 onClick={() => toggleFAQ(index)}>
                                 <div className='relative group p-[1px] rounded-lg bg-gradient-to-b from-[#2E2E2E] to-transparent'>
                                     <div className="rounded-lg p-5 bg-gradient-to-b from-[#242424] to-transparent">
-                                        <h3 className="font-barlow font-semibold text-[28px] leading-[150%] text-inherit">
+                                        <h3 className="font-barlow font-semibold text-[18px] leading-[150%] text-inherit">
                                             0<span>{index + 1}</span>
                                         </h3>
                                     </div>
                                 </div>
-                                <h3 className="font-barlow font-medium text-[22px] leading-[100%] text-inherit">
+                                <h3 className="font-barlow font-medium text-[18px] leading-[100%] text-inherit">
                                     {faq.question}
                                 </h3>
                                 <img
@@ -121,7 +121,7 @@ export default function FAQ () {
                                         animate={{ opacity: 1, height: 'auto' }}
                                         exit={{ opacity: 0, height: 0 }}
                                         transition={{ duration: 0.5, ease: 'easeInOut' }}
-                                        className="font-barlow font-normal text-[18px] leading-6 text-[#E6E6E6] mt-5">
+                                        className="font-barlow font-normal text-[16px] leading-6 text-[#E6E6E6] mt-5">
                                         {faq.answer}
                                     </motion.p>
                                 )}

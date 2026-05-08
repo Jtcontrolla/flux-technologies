@@ -22,6 +22,7 @@ const tagVariants = {
 
 export default function Hero() {
     const ref = useRef(null);
+    const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
 
     return (
         <section id="home" className="bg-[#191919] px-6 pt-4 lg:px-[81px] lg:pt-[105px]">
@@ -29,11 +30,11 @@ export default function Hero() {
         <div className='message-us'>
 
             <a href="mailto:fluxcreativetech.com">
-                <img src={Gmail} alt="Gmail"  className='w-[30px] ' id='Gm'/>
+                <img src={Gmail} alt="Gmail"  className='w-[35px] ' id='Gm'/>
             </a>
             <br />
             <a href="https://wa.me/message/VDO2BO6HJHOTC1" target="_blank" rel="noopener noreferrer">
-            <img src={WhatsApp} alt="WhatsApp" className='w-[30px] mb-40' id='wap'/>
+            <img src={WhatsApp} alt="WhatsApp" className='w-[35px] mb-40' id='wap'/>
             </a>  
         </div>
 
@@ -71,7 +72,12 @@ export default function Hero() {
                         transition={{ duration: 0.8, ease: 'easeOut' }}
                         viewport={{ once: false, amount: 0.3 }}
                         className="font-barlow font-semibold text-3xl lg:text-[48px] leading-[100%] tracking-[0] text-center 
-                            bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent w-full max-w-[850px] xl:max-w-[960px]">
+                             bg-clip-text text-transparent w-full max-w-[850px] xl:max-w-[960px]" style={{
+                            backgroundImage: GRADIENT,
+                            WebkitBackgroundClip: 'text',
+                            backgroundClip: 'text',
+                            color: 'transparent',
+                        }}>
                         BUILT IN AFRICA<span className="text-white"> - BUILT FOR THE WORLD.</span>
                     </motion.h1>
                 </div>
@@ -159,7 +165,7 @@ export default function Hero() {
                     className="mt-[50px] mb-15 flex flex-row flex-wrap justify-center items-center gap-[13px] z-10">
                     <div>
                         <a href="/work">
-                            <motion.button className="rounded-[7px] border border-[#333333] py-3 px-4 
+                            <motion.button className="border border-[#333333] py-3 px-4 
                                 bg-[#242424]/20 backdrop-blur-md 
                                 font-barlow font-medium text-[13px] sm:text-[15px] leading-[100%] tracking-[0] text-white 
                                 cursor-pointer transition-all duration-300 ease-in-out"
@@ -170,9 +176,11 @@ export default function Hero() {
                     </div>
                     <div>
                         <a href="#contact">
-                            <motion.button className="rounded-[7px] border border-[#3B82F6] py-2 px-4 
-                                bg-[#3B82F6] hover:bg-[#2563EB] font-barlow font-medium hover:font-semibold text-[13px] sm:text-[15px] 
-                                leading-[150%] tracking-[0] text-[#f0efef] cursor-pointer transition-all duration-300 ease-in-out"
+                            <motion.button className='px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out'
+                                style={{
+                                    background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
+                                    borderRadius: 0,
+                                }}
                                 whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
                                 START A PROJECT
                             </motion.button>

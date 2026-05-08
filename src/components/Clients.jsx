@@ -9,9 +9,15 @@ import Controlla from '../assets/Controlla.png';
 import FutureFish from '../assets/FutureFish Agro.svg';
 
 export default function clients () {
+    const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
     return (
         <section id="clients" className="lg:px-[130px] py-8 bg-[#191919]">
-            <h2 className="font-segoe font-normal text-xl leading-7 text-center text-[#3B82F6]">Clients/Partners</h2>
+            <h2 className="font-segoe font-normal text-xl leading-7 text-center text-[#3B82F6]" style={{
+                        backgroundImage: GRADIENT,
+                        WebkitBackgroundClip: 'text',
+                        backgroundClip: 'text',
+                        color: 'transparent',
+                    }}>Clients/Partners</h2>
             <motion.div 
                 className="pt-[35px] flex flex-col lg:flex-row items-center justify-center gap-8"
                 initial={{ opacity: 0, y: 40 }}

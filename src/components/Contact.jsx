@@ -94,43 +94,6 @@ export default function Contact () {
   return (
     <section id="contact" className="bg-[#191919] px-6 lg:px-[81px]">
       <div className="border border-[#262626]">
-        {/* Hero Section */}
-        <div
-          className="relative flex flex-col justify-center items-center lg:px-[350px] py-[300px] gap-3.5"
-          style={{
-            backgroundImage: `url(${Squares}), url(${ContactImage})`,
-            backgroundRepeat: 'repeat, no-repeat',
-            backgroundPosition: 'top left, center',
-            backgroundSize: '32px, cover',
-            backgroundAttachment: 'fixed, fixed',
-            backgroundBlendMode: 'normal',
-            opacity: 1,
-          }}>
-          <div className="absolute inset-0 bg-black/40 z-0" />
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            className="absolute z-10 flex flex-col items-center text-center w-full max-w-[900px] p-3.5">
-            <img src={Logo} alt="Flux Logo" />
-            <h2 className='font-barlow font-semibold text-3xl lg:text-5xl leading-[100%] text-white mt-[50px]'>
-              Thank you for your interest in Flux Creative Technologies.
-            </h2>
-            <p className='font-barlow font-normal text-[14px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
-              We would love to hear from you and discuss how we can help bring your digital ideas to life. Here are the different ways you can get in touch with us.
-            </p>
-            <div onClick={() => window.scrollBy({ top: 350, behavior: 'smooth' })}>
-              <motion.button className='bg-[#3B82F6] border-[1.12px] border-[#3B82F6] rounded-[15px] px-[34px] py-[18px] mt-[50px]
-                font-archivo font-medium text-lg leading-[150%] text-[#1A1A1A] cursor-pointer transition-all
-                ease-in-out duration-100'
-                whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                Start Project
-              </motion.button>
-            </div>
-          </motion.div>
-        </div>
-
         {/* Contact Form */}
         <div className="lg:px-[134px]">
           <div className="lg:p-20 p-1.5 border border-[#262626]">
@@ -264,7 +227,12 @@ export default function Contact () {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
-                <button type="submit" disabled={isLoading} className="rounded-lg py-[18px] px-11 bg-[#3B82F6] font-barlow font-medium text-lg leading-[150%] text-[#1A1A1A] cursor-pointer" whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
+                <button type="submit" disabled={isLoading} className='px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out'
+                                style={{
+                                    background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
+                                    borderRadius: 0,
+                                }}
+                                whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
                   {isLoading ? "Sending..." : "Send Message"}
                 </button>
                 {error && <p className="text-red-500 mt-2">{error}</p>}

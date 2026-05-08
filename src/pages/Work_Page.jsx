@@ -10,6 +10,8 @@ import NurtureHope from '../assets/NurtureHope.png';
 import ITnext from '../assets/ITNext.png';
 import Atypical from '../assets/Atypical.png';
 import Travel from '../assets/Travel.png';
+import Gmail from '../assets/Gmail.png';
+import WhatsApp from '../assets/WapImage.jpg';
 
 const ProjectCard = ({ title, image, company, website, description }) => {
   return (
@@ -51,6 +53,29 @@ const WorkPage = () => {
       }
     }
     }, []);
+
+    const services = [
+        'Web Apps',
+        'Custom Software',
+        'Branding & Identity',
+        'Mobile Apps',
+        'Nigerian',
+        'IT Consultancy',
+        'IT Infrastructure',
+        'Africa',
+        'Cloud Services',
+        'Web & Mobile Apps',
+        'Product Design',
+        'AI Integrations',
+        'UI/UX Design & AX Audits',
+        'Robotics',
+        'Security Systems',
+        'AI/ML Solutions',
+    ];
+
+    const DIVIDER = 'rgba(255,255,255,0.10)';
+    const SUBLINE_TEXT = 'rgba(255,255,255,0.60)';
+
 
   const projects = [
     {
@@ -114,37 +139,40 @@ const WorkPage = () => {
   return (
     <section id='work' className='bg-[#191919] px-6 lg:px-[81px] pt-4 lg:pt-[105px]'>
       <div className="max-w-[1920px] mx-auto border-b border-r border-l border-[#262626]">
- 
-        <div className='border-b border-r border-l border-[#262626]'>
-          {/* Header Section with Parallax Background */}
-          <div
-            className="relative flex flex-col justify-center items-center px-2.5 lg:px-[300px] py-[120px] gap-3.5"
-            style={{
-              backgroundImage: `url(${Squares}), url(${ServiceImage})`,
-              backgroundRepeat: 'repeat, no-repeat',
-              backgroundPosition: 'top left, center',
-              backgroundSize: '32px, cover',
-              backgroundAttachment: 'fixed, fixed',
-              backgroundBlendMode: 'normal',
-              opacity: 1,
-            }}>
-            <div className="absolute inset-0 bg-black/40 z-0" />
-            <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#3B82F6', opacity: 0.8 }} />
-            <motion.div 
-              className='absolute z-10 text-center'
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: false, amount: 0.2 }}>
-              <h2 className='font-barlow font-semibold text-3xl lg:text-5xl leading-[100%] text-white'>
-                Our Work
-              </h2>
-              <p className='font-barlow font-normal text-lg leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-4'>
-                Discover a portfolio of visually stunning and strategically crafted digital projects that showcase our creativity and expertise.
-              </p>
-            </motion.div>
-          </div>
+
+        <div className='message-us'>
+            <a href="mailto:fluxcreativetech.com">
+                <img src={Gmail} alt="Gmail"  className='w-[35px] ' id='Gm'/>
+            </a>
+            <br />
+            <a href="https://wa.me/message/VDO2BO6HJHOTC1" target="_blank" rel="noopener noreferrer">
+            <img src={WhatsApp} alt="WhatsApp" className='w-[35px]' id='wap'/>
+            </a>  
         </div>
+ 
+         {/* SECTION 1 — PAGE HEADER */}
+          <div className="max-w-[720px] mt-[60px]">
+              <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              >
+  
+              <h1
+                  className="font-barlow font-bold uppercase"
+                  style={{ marginTop: 18, color: '#fff', lineHeight: 0.9, fontSize: 'clamp(30px, 5vw, 70px)' }}
+              >
+                  Work We're Proud Of.
+              </h1>
+  
+              <p className="font-inter" style={{ marginTop: 18, fontSize: 14, color: SUBLINE_TEXT, maxWidth: 600, lineHeight: 1.8 }}>
+                  Every project here started with a founder or business that had an idea and needed the right team to bring it to life. This is what we built together.
+              </p>
+  
+              <div style={{ height: 1, background: DIVIDER, width: '100%', marginTop: 26 }} />
+              </motion.div>
+          </div>
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -179,41 +207,91 @@ const WorkPage = () => {
           ))}
         </div>
 
+        {/* Service Scroll Section */}
+        <div className="w-full overflow-hidden">
+            <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+                viewport={{ once: false, amount: 0.3 }}
+                className="ml-0 lg:ml-auto bg-black/70 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6 overflow-hidden">
+                {/* CSS for continuous marquee */}
+                <style>{`
+                    @keyframes processServiceMarquee {
+                        0% { transform: translateX(0); }
+                        100% { transform: translateX(-50%); }
+                    }
+                `}</style>
+
+                <div className="relative overflow-hidden">
+                    {/* Gradient fade edges */}
+                    <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#0b0b0b]/90 to-transparent" />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#0b0b0b]/90 to-transparent" />
+
+                    <div className="whitespace-nowrap">
+                        <motion.div
+                            className="flex items-center gap-0"
+                            style={{ width: 'max-content' }}
+                            initial={false}
+                            animate={false}
+                        >
+                            {/* We duplicate the list so animation can loop seamlessly */}
+                            <div
+                                className="flex items-center gap-0"
+                                style={{ animation: 'processServiceMarquee 22s linear infinite' }}>
+                                {[...services, ...services].map((label, i) => (
+                                    <div key={`${label}-${i}`} className="flex items-center">
+                                        {i !== 0 && (
+                                            <span className="mx-5 w-[10px] h-[10px] rounded-full bg-[#3B82F6]/90 block" />
+                                        )}
+                                        <span className="font-barlow font-medium text-[18px] sm:text-[19px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                            {label}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </div>
+                </div>
+            </motion.div>
+        </div>
+
         <div className="relative flex flex-col justify-center items-center lg:px-[350px] py-[300px] gap-3.5"
-          style={{
-            backgroundImage: `url(${Squares}), url(${ContactImage})`,
-            backgroundRepeat: 'repeat, no-repeat',
-            backgroundPosition: 'top left, center',
-            backgroundSize: '32px, cover',
-            backgroundAttachment: 'fixed, fixed',
-            backgroundBlendMode: 'normal',
-            opacity: 1,
-          }}>
-          <div className="absolute inset-0 bg-black/40 z-0" />
-          <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#3B82F6', opacity: 0.8 }} />
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            className="absolute z-10 flex flex-col items-center text-center w-full max-w-[900px] p-3.5">
-            <img src={Logo} alt="Flux Logo" />
-            <h2 className='font-barlow font-semibold text-3xl lg:text-[38px] leading-[100%] text-white mt-[50px]'>
-              Let us Bring your Ideas to Life in the Digital World.
-            </h2>
-            <p className='font-barlow font-normal text-[14px] lg:text-lg leading-[150%] -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
-              No matter which services you choose, we are committed to delivering exceptional results that exceed your expectations. 
-              Our multidisciplinary team works closely together to ensure seamless collaboration and a unified vision for your digital product.
-            </p>
-            <a href="/#contact">
-              <motion.button className='bg-[#3B82F6] border-[1.12px] border-[#3B82F6] rounded-[15px] px-[34px] py-[18px] mt-[50px]
-                      font-archivo font-medium text-lg leading-[150%] text-[#1A1A1A] cursor-pointer transition-all
-                      ease-in-out duration-100'
-                      whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                Start Project
-              </motion.button>
-            </a>
-          </motion.div>
+            style={{
+                backgroundImage: `url(${Squares}), url(${ContactImage})`,
+                backgroundRepeat: 'repeat, no-repeat',
+                backgroundPosition: 'top left, center',
+                backgroundSize: '32px, cover',
+                backgroundAttachment: 'fixed, fixed',
+                backgroundBlendMode: 'normal',
+                opacity: 1,
+            }}>
+            <div className="absolute inset-0 bg-black/40 z-0" />
+            {/* Green tint overlay (ACFF24 with 80% opacity) */}
+            <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#3B82F6', opacity: 0.8 }} />
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.3 }}
+                transition={{ duration: 0.8 }}
+                className="absolute z-10 flex flex-col items-center text-center w-full max-w-[900px] p-3.5">
+                <h2 className='font-barlow font-semibold text-[20px] lg:text-[24px] leading-[100%] text-white mt-[50px]'>
+                    Every Service. One Standard.
+                </h2>
+                <p className='font-barlow font-normal text-[16px] lg:text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
+                    Whatever you're building, we bring design, engineering, and strategy together to deliver it properly. No silos. No handoffs. One team, fully committed to your product from start to finish.
+                </p>
+                <a href="/#contact">
+                    <motion.button className='px-4 py-2 mt-[40px] rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out'
+                            style={{
+                                background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
+                                borderRadius: 0,
+                            }}
+                            whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
+                        Start Project
+                    </motion.button>
+                </a>
+            </motion.div>
         </div>
       </div>
     </section>
