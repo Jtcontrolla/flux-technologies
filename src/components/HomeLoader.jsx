@@ -109,17 +109,8 @@ export default function HomeLoader({ onDone }) {
 
           {/* Center Content */}
           <div
-            style={{
-              position: 'relative',
-              zIndex: 2,
-              width: '100%',
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              paddingTop: 20,
-            }}
+            className="fixed inset-0 flex flex-col items-center justify-center mt-[180px]"
+            style={{ zIndex: 2 }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               {/* Phase 2 */}
@@ -202,7 +193,7 @@ export default function HomeLoader({ onDone }) {
                     fontFamily: 'Barlow, sans-serif',
                     fontWeight: 400,
                     textTransform: 'uppercase',
-                    fontSize: 14,
+                    fontSize: 12,
                     letterSpacing: 12,
                     color: COLORS.sage,
                     overflow: 'hidden',
@@ -234,44 +225,53 @@ export default function HomeLoader({ onDone }) {
                 pointerEvents: 'none',
               }}
             >
+              {/* Bottom Left */}
               <motion.div
-                style={{ position: 'absolute', left: 32, bottom: 32 }}
+                style={{
+                  position: 'absolute',
+                  left: 32,
+                  bottom: 32,
+                }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.6 }}
                 transition={{ duration: 0.4, delay: 1.2 }}
               >
-                <div
+                <p
+                  className="fixed bottom-8 left-8 text-[11px] tracking-[3px] uppercase"
                   style={{
+                    margin: 0,
                     fontFamily: 'Barlow, sans-serif',
                     fontWeight: 400,
-                    textTransform: 'uppercase',
-                    fontSize: 11,
-                    letterSpacing: 3,
                     color: COLORS.bottom,
                   }}
                 >
                   EST . 2025 . LAGOS
-                </div>
+                </p>
               </motion.div>
 
+              {/* Bottom Center */}
               <motion.div
-                style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: 32 }}
+                style={{
+                  position: 'absolute',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  bottom: 32,
+                }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.6 }}
                 transition={{ duration: 0.4, delay: 1.2 }}
               >
-                <div
+                <p
+                  className="fixed bottom-8 left-1/2 -translate-x-1/2 text-[11px] tracking-[3px] uppercase"
                   style={{
+                    margin: 0,
                     fontFamily: 'Barlow, sans-serif',
                     fontWeight: 400,
-                    textTransform: 'uppercase',
-                    fontSize: 11,
-                    letterSpacing: 3,
                     color: COLORS.bottom,
                   }}
                 >
                   REMOTE
-                </div>
+                </p>
               </motion.div>
 
               <motion.div
