@@ -1,6 +1,8 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async'
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+
 import ServiceImage from '../assets/service_image - Copy.png';
 import Squares from '../assets/Squares.png';
 import ContactImage from '../assets/contact-image - Copy.png';
@@ -139,8 +141,53 @@ const WorkPage = () => {
   ];
     
   return (
+    <>
+      <Helmet>
+  <title>Our Work | Flux Creative Technologies — Projects & Portfolio</title>
+  <meta name="description" content="Explore the portfolio of Flux Creative Technologies. 52 projects delivered. 19 clients served. 4 countries reached. Websites, mobile apps, brand identities, and digital products built for African founders and businesses." />
+  <meta name="keywords" content="
+    Flux Creative Technologies portfolio,
+    Flux Creative Tech work,
+    web design portfolio Lagos,
+    app development portfolio Nigeria,
+    UI UX portfolio Africa,
+    digital product portfolio Lagos,
+    Nigerian tech company portfolio,
+    African design studio work,
+    website projects Lagos,
+    mobile app projects Nigeria,
+    brand identity portfolio Lagos,
+    startup projects Africa,
+    software development portfolio Nigeria,
+    React projects Lagos,
+    product design portfolio Africa,
+    best websites Nigeria,
+    best apps Nigeria,
+    digital products Africa,
+    case studies Lagos agency,
+    Nigerian startup products,
+    African founders portfolio,
+    design work Nigeria,
+    tech projects Lagos,
+    e-commerce projects Nigeria,
+    SaaS products Africa
+  " />
+  <meta property="og:title" content="Our Work | Flux Creative Technologies" />
+  <meta property="og:description" content="52 projects. 19 clients. 4 countries. See the digital products we've designed and built for African founders and businesses." />
+  <meta property="og:url" content="https://fluxcreativetech.com/work" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://fluxcreativetech.com/social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Our Work | Flux Creative Technologies" />
+  <meta name="twitter:description" content="52 projects. 19 clients. 4 countries. Work we're proud of." />
+  <meta name="twitter:image" content="https://fluxcreativetech.com/social-preview.png" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Flux Creative Technologies" />
+  <link rel="canonical" href="https://fluxcreativetech.com/work" />
+</Helmet>
     <section id='work' className='bg-[#191919] px-6 lg:px-[81px] pt-4 lg:pt-[105px]'>
       <div className="max-w-[1920px] mx-auto border-b border-r border-l border-[#262626]">
+
 
         <div className='message-us'>
             <a href="mailto:info@fluxcreativetech.com">
@@ -297,7 +344,9 @@ const WorkPage = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 
 export default WorkPage;
+

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion';
 import ServiceImage from '../assets/service_image - Copy.png';
+
 import Squares from '../assets/Squares.png';
 import Design from '../components/Design';
 import Engineering from '../components/Engineering';
@@ -52,7 +54,53 @@ export default function ServicePage() {
     }, []);
 
     return (
-        <section id='services' className='bg-[#191919] px-6 lg:px-[81px] pt-4 lg:pt-[105px]'>
+        <>
+            <Helmet>
+  <title>Our Services | Flux Creative Technologies — Design, Engineering & More</title>
+  <meta name="description" content="Flux Creative Technologies offers UI/UX design, web and mobile app development, software engineering, IT infrastructure, AI and machine learning, project management, and tech consulting — all under one roof in Lagos, Nigeria." />
+  <meta name="keywords" content="
+    Flux Creative Technologies services,
+    UI UX design services Lagos,
+    web development services Nigeria,
+    mobile app development services Lagos,
+    software engineering Nigeria,
+    IT infrastructure Lagos,
+    AI machine learning Nigeria,
+    tech consulting Lagos,
+    project management Nigeria,
+    digital product design Africa,
+    product design services Lagos,
+    branding design Nigeria,
+    cloud solutions Nigeria,
+    enterprise software Lagos,
+    custom software development Nigeria,
+    app design and development Lagos,
+    website redesign Nigeria,
+    e-commerce development Lagos,
+    React development Nigeria,
+    full stack development Lagos,
+    startup tech services Africa,
+    digital transformation services Nigeria,
+    technology consulting Lagos,
+    software solutions Nigeria,
+    African software company
+  " />
+  <meta property="og:title" content="Our Services | Flux Creative Technologies" />
+  <meta property="og:description" content="Design, engineering, IT infrastructure, AI, project management and consulting — everything your product needs under one roof." />
+  <meta property="og:url" content="https://fluxcreativetech.com/services" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://fluxcreativetech.com/social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Services | Flux Creative Technologies" />
+  <meta name="twitter:description" content="Everything your digital product needs — under one roof." />
+  <meta name="twitter:image" content="https://fluxcreativetech.com/social-preview.png" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Flux Creative Technologies" />
+  <link rel="canonical" href="https://fluxcreativetech.com/services" />
+</Helmet>
+            <section id='services' className='bg-[#191919] px-6 lg:px-[81px] pt-4 lg:pt-[105px]'>
+            
+
             
             <div className='message-us'>
                 <a href="mailto:info@fluxcreativetech.com">
@@ -181,5 +229,6 @@ export default function ServicePage() {
                 </motion.div>
             </div>
         </section>
+        </>
     )
 }
