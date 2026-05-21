@@ -14,6 +14,7 @@ import Logo from '../assets/flux_small_logo.svg';
 import ContactImage from '../assets/contact-image - Copy.png';
 import Gmail from '../assets/Gmail.png';
 import WhatsApp from '../assets/WapImage.jpg';
+import NewsletterBand from '../components/NewsletterBand';
 
 export default function ServicePage() {
 
@@ -228,6 +229,7 @@ export default function ServicePage() {
                     </a>
                 </motion.div>
             </div>
+            
         </section>
         </>
     )

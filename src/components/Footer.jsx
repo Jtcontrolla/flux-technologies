@@ -7,10 +7,12 @@ import Instagram from '../assets/instagram.svg'
 import Mail from '../assets/mail.svg';
 import Phone from '../assets/phone.svg';
 import Location from '../assets/location.svg';
+import NewsletterBand from './NewsletterBand';
 
 export default function Footer () {
     return (
-        <footer id='footer' className='py-[50px] px-6 lg:px-[81px] bg-[#191919] border-t border-[#262626]'>
+        <footer id='footer' className='px-6 lg:px-[81px] bg-[#191919] border-t border-[#262626]'>
+            <NewsletterBand className="mb-[30px]" />
             <div className='flex flex-col border-b border-[#262626]'>
                 <div className='flex flex-col lg:flex-row justify-between items-center pb-[50px] gap-y-5'>
                     <div className='py-4'>
@@ -18,15 +20,6 @@ export default function Footer () {
                             <img src={FluxLogo} alt="Flux Logo" width={110} />
                         </Link>
                     </div>
-                    <ul className='flex flex-col lg:flex-row gap-[30px] list-none'>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#home">Home</a></li>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#about">About</a></li>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><Link to="/services">Services</Link></li>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><Link to="/work">Work</Link></li>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#process">Our Process</a></li>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#pricing">Pricing</a></li>
-                        <li className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6] hover:text-[#3B82F6]'><a href="#contact">Contact</a></li>
-                    </ul>
                     <div className='py-3.5 px-3.5 border border-[#262626] rounded-xl flex flex-col lg:flex-row items-center gap-5'>
                         <p className='font-barlow font-medium text-[14px] leading-[150%] text-[#E6E6E6]'>Stay Connected</p>
                         <div className='flex gap-3.5'>
