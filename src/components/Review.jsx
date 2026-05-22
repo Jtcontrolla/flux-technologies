@@ -105,8 +105,20 @@ function StarRating({ rating }) {
 export default function Review() {
   const [page, setPage] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const cardsPerView = 2;
-  const totalPages = useMemo(() => Math.ceil(reviews.length / cardsPerView), []);
+  const [cardsPerView, setCardsPerView] = useState(
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : 2
+  );
+
+  useEffect(() => {
+    const handleResize = () => {
+      setCardsPerView(window.innerWidth < 768 ? 1 : 2);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const totalPages = useMemo(() => Math.ceil(reviews.length / cardsPerView), [cardsPerView]);
 
   const goPrev = () => {
     if (isAnimating || page === 0) return;
@@ -181,11 +193,11 @@ export default function Review() {
                       {pageReviews.map((r, idx) => (
                         <article
                           key={`${r.name}-${idx}`}
-                          className="flex-1 min-w-0"
+                          className={`${cardsPerView === 1 ? 'w-full' : 'flex-1'} min-w-0`}
                         >
-                          <div className="bg-[#121212] border border-[#262626] rounded-[16px] p-6 h-full min-h-[180px] flex items-stretch">
+                          <div className="bg-[#121212] border border-[#262626] rounded-[16px] p-6 h-full min-h-[180px] flex flex-col md:flex-row items-stretch">
                             {/* Profile Image - Left Side */}
-                            <div className="flex-shrink-0 flex items-center justify-center mr-6">
+                            <div className="flex-shrink-0 flex items-center justify-center mb-4 md:mb-0 md:mr-6">
                               <img
                                 src={r.image}
                                 alt={`${r.name} profile`}
@@ -210,11 +222,7 @@ export default function Review() {
                         </article>
                       ))}
 
-                      {/* Fill empty slot if on last page with single review */}
-                      {pageReviews.length === 1 && (
-                        <div className="flex-1 min-w-0" />
-                      )}
-                    </div>
+                                          </div>
                   );
                 })}
               </div>

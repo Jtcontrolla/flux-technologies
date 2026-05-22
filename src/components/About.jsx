@@ -67,20 +67,15 @@ export default function About() {
                             About Us
                         </h2>
                         <p className='mt-5 font-barlow font-normal text-[16px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A]'>
-                            Flux is not an agency you hire and forget. We embed into your 
-                            vision as designers, engineers, and strategic partners and 
-                            we don't leave until the product is right. We bring senior-level 
-                            thinking, sharp design instincts, and full accountability to every 
-                            project we touch.
+                            Flux Creative Technologies is a product and engineering company building digital products with founders, businesses, and teams shaping meaningful solutions.
 
-                            From Lagos to Accra, Nairobi to London, we partner with Nigerian 
-                            businesses, African founders, and global teams building things 
-                            that matter on the continent and beyond.
+                            We embed into your vision as designers, engineers, and strategic partners and we stay until the product is right.
 
-                            We work with a small number of clients at a time. Intentionally. 
-                            Because great work requires attention, and attention requires focus.
+                           We bring senior-level thinking, sharp design instincts, and full accountability to every engagement. We work with Nigerian businesses, African founders, and global teams building products that matter across emerging and global markets.
 
-                            If you're building something that matters, we want in.
+                            We are a remote-first company, currently building from Delta State, Nigeria, with a strategic focus and growing presence within Lagos’ tech ecosystem.
+
+                            We intentionally take on a small number of clients at a time. Great work requires attention. Attention requires focus.
                         </p>
                     </motion.div>
                     <motion.div 

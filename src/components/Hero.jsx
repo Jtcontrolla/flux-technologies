@@ -59,7 +59,7 @@ export default function Hero() {
 
                 <div className="mt-[90px] z-10 flex flex-col items-center">
                     <p className="font-barlow font-normal text-[12px] sm:text-[13px] leading-[100%] tracking-[0.5px] text-[#98989A] text-center">
-                        EST . 2025 . LAGOS . <span className="ml-10">REMOTE</span>
+                        ESTABLISHED . 2025 <span className="ml-10">REMOTE-FIRST COMPANY</span>
                     </p>
                 </div>
 
