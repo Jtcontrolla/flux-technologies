@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import Navbar from "./components/Navbar";
 import LandingPage from "./pages/Landing_Page";
 import ServicePage from "./pages/Service_Page";
+import AboutPage from "./pages/About_Page";
 import WorkPage from "./pages/Work_Page";
 import PricingPage from "./pages/Pricing_Page";
 import ContactPage from "./pages/Contact_Page";
@@ -19,6 +20,7 @@ function AppRoutes() {
       {location.pathname === '/' && !loaderDone && <HomeLoader onDone={() => setLoaderDone(true)} />}
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/services" element={<ServicePage />} />
         <Route path="/work" element={<WorkPage />} />
         <Route path="/pricing" element={<PricingPage />} />
