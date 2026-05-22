@@ -2,7 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import GoogleLogo from '../assets/review/google.png';
 import TrustpilotLogo from '../assets/review/Trustpilot.png';
-import FluxLogoPlaceholder from '../assets/fluxlogo.png';
+import MrAdamz from '../assets/review/Mr Adamz.png';
+import Daisy from '../assets/review/Daisy.png';
+import David from '../assets/review/David.png';
+import Bukunmi from '../assets/review/Bukunmi.png';
+import Obioma from '../assets/review/Obioma.png';
+import Titilayo from '../assets/review/Titilayo.png';
+import Veenect from '../assets/review/Veenect.png';
+import Happiness from '../assets/review/Happiness.png';
 
 const reviews = [
   {
@@ -10,47 +17,55 @@ const reviews = [
     rating: 5,
     review:
       'Working with Flux is one of the best choice I ever made in 2026. They are very responsive. Deliver on time + the quality of work is amazing. I highly recommend Flux, You will never regret working with them.',
+    image: MrAdamz,
   },
   {
     name: 'Daisy Omoruyi',
     rating: 5,
     review:
       'Flux Creative Technologies is a very professional organization that values integrity, collaboration, and growth. Working with them is so easy.',
+    image: Daisy,
   },
   {
     name: 'David Effiong',
     rating: 4,
     review:
       'The communication flow with the company was totally unhinged. I got to discuss and share my problems with them without fear of confidentiality or anything. The team is great and I love them.',
+    image: David,
   },
   {
     name: 'Bukunmi Oyeyipo',
     rating: 5,
     review:
       'My internship program with Flux has been extremely great, I learnt how to conduct proper research without rushing to design screens. Its been awesome so far 🤗',
+    image: Bukunmi,
   },
   {
     name: 'Obioma Obinna',
     rating: 5,
     review: 'The future of tech innovations is here. Great job team.',
+    image: Obioma,
   },
   {
     name: 'Titilayo Bamisile',
     rating: 4,
     review:
       'It has been phenomenal. I highly recommend FLUX for brands and startups seeking a reliable and a forward-thinking tech partner.',
+    image: Titilayo,
   },
   {
     name: 'VEENECT GROUP',
     rating: 5,
     review:
       'Incredible service from start to finish. The team at Flux Creative Technologies is highly professional and truly knows their craft. They delivered high-quality work on time and were very easy to communicate with throughout the process. Highly recommended for anyone looking for top-tier tech solutions.',
+    image: Veenect,
   },
   {
     name: 'Happiness Zibobra',
     rating: 4.6,
     review:
       'Working with Flux Creative Technologies was a great experience. They understood our vision and delivered beyond expectations. Highly recommend.',
+    image: Happiness,
   },
 ];
 
@@ -169,10 +184,10 @@ export default function Review() {
                           className="flex-1 min-w-0"
                         >
                           <div className="bg-[#121212] border border-[#262626] rounded-[16px] p-6 h-full min-h-[180px] flex items-stretch">
-                            {/* Flux Icon - Left Side */}
+                            {/* Profile Image - Left Side */}
                             <div className="flex-shrink-0 flex items-center justify-center mr-6">
                               <img
-                                src={FluxLogoPlaceholder}
+                                src={r.image}
                                 alt={`${r.name} profile`}
                                 className="w-20 h-20 rounded-lg object-cover bg-[#1a1a1a]"
                                 loading="lazy"
