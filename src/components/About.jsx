@@ -1,7 +1,8 @@
-import Marquee from "react-fast-marquee";
 import { motion } from "framer-motion";
-import AboutImage from '../assets/About_image.svg';
-import CEOImage from '../assets/Tim_2.png';  
+
+import CEOImage from '../assets/Tim_2.png';
+
+
 
 
 export default function About() {
@@ -48,22 +49,14 @@ export default function About() {
             whileInView="visible"
             viewport={{ once: false, amount: 0.2 }}
             transition={{ staggerChildren: 0.15 }}>
-            <div className="flex flex-col-reverse lg:flex-row justify-between border-b border-r border-l border-[#262626] px-2.5 gap-10">
-                <motion.div 
-                    className='mt-[70px] lg:mt-[130px] lg:ml-[25px] w-full max-w-[300px]'
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}>
-                    <img src={AboutImage} alt="About Image" className="w-full" />
-                </motion.div>
-                
-                <div className="flex flex-col mt-[70px] mb-[30px] lg:ml-[36px] w-full max-w-[655px]">
+            <div className="flex flex-col lg:flex-row justify-between border-b border-r border-l border-[#262626] px-2.5 gap-10">
+
                     <motion.div 
-                        className="flex flex-col"
+                        className="flex flex-col lg:w-[100%]"
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}>
-                        <h2 className="font-barlow font-semibold text-[16px] md:text-3xl leading-[150%] tracking-normal text-white text-left bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent">
+                        <h2 className="font-barlow font-semibold text-[16px] mt-[70px] md:text-3xl leading-[150%] tracking-normal text-white text-left bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent">
                             About Us
                         </h2>
                         <p className='mt-5 font-barlow font-normal text-[16px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A]'>
@@ -77,9 +70,22 @@ export default function About() {
 
                             We intentionally take on a small number of clients at a time. Great work requires attention. Attention requires focus.
                         </p>
+
+                        <div className="mt-6">
+                            <a
+                                href="/about"
+                                className="inline-flex items-center justify-center lg:mb-[30px] px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out"
+                                style={{
+                                    background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
+                                    borderRadius: 0,
+                                }}
+                            >
+                                Read More
+                            </a>
+                        </div>
                     </motion.div>
                     <motion.div 
-                        className='flex flex-col mt-10'
+                        className='flex flex-col lg:mt-30 lg:w-[80%] sm:mt-20 mt-10'
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}>
@@ -98,8 +104,22 @@ export default function About() {
                             I started this company with a clear mission to connect forward-thinking businesses with smart, scalable digital solutions.
                             Our goal is to drive real impact through technology that evolves with the needs of modern enterprises.
                         </p>
+
+                        <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+                            <a
+                                href="/founders-note"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center mb-[30px] md:mb-[30px] justify-center px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out"
+                                style={{
+                                    background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
+                                    borderRadius: 0,
+                                }}
+                            >
+                                Read/download Founders Note
+                            </a>
+                        </div>
                     </motion.div>
-                </div>
                 
             </div>
 
