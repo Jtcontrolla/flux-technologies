@@ -5,9 +5,11 @@ import About from "../components/About"
 import Service from "../components/Service"
 import Process from "../components/Process"
 import FAQ from "../components/FAQ"
+import Review from "../components/Review"
 import Contact from "../components/Contact"
 import Clients from '../components/Clients'
 import CTA from "../components/CTA"
+
 
 export default function LandingPage() {
 
@@ -88,6 +90,7 @@ export default function LandingPage() {
             <Service />
             <Process />
             <FAQ />
+            <Review />
             <CTA />
             <Contact />
             <Clients />
