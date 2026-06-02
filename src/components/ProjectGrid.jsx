@@ -3,9 +3,9 @@ import React, { useMemo, useState } from 'react';
 import Img1 from '../assets/MCampus.png';
 import Img2 from '../assets/NurtureHope.png';
 import Img3 from '../assets/ITNext.png';
-import Img4 from '../assets/Atypical.png';
-import Img5 from '../assets/Travel.png';
-import Img6 from '../assets/Famous.png';
+import Img4 from '../assets/work/Tedx.png';
+import Img5 from '../assets/work/FLYNN.png';
+import Img6 from '../assets/work/SANA.png';
 import Img7 from '../assets/Unicus.png';
 import Img8 from '../assets/FluxCampus.png';
 import Img9 from '../assets/Controlla.png';
@@ -13,16 +13,21 @@ import Img10 from '../assets/Jeel.svg';
 import Img11 from '../assets/Tega_Gadgets.svg';
 import Img12 from '../assets/Brand_1.svg';
 
-const FILTERS = ['All Projects', 'Business', 'Design', 'Agency', 'Management'];
+const FILTERS = ['All Projects', 'Business', 'Design','Construction','Health','Entertainment','Ecommerce', 'Technology', 'Management'];
 
 const brandGradient = 'linear-gradient(135deg, #2979FF, #7B2FFF)';
 
-function ProjectCard({ title, category, subtitle, image, index }) {
+function ProjectCard({ title, url, category, subtitle, image, index }) {
+  const displaySubtitle = url || subtitle || category;
+
   return (
-    <div
+    <a
       className="pg-card"
       style={{ animationDelay: `${index * 60}ms` }}
       aria-label={`${title} project card`}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
     >
       <div className="pg-card-image">
         <img src={image} alt={title} />
@@ -30,29 +35,29 @@ function ProjectCard({ title, category, subtitle, image, index }) {
 
       <div className="pg-card-text">
         <div className="pg-card-title">{title}</div>
-        <div className="pg-card-subtitle" title={subtitle || category}>
-          {subtitle || category}
+        <div className="pg-card-subtitle" title={displaySubtitle || category}>
+          {displaySubtitle || category}
         </div>
       </div>
-    </div>
+    </a>
   );
 }
 
 export default function ProjectGrid() {
   const projects = useMemo(
     () => [
-      { id: 1, title: 'Digital Frontier', subtitle: 'HyperLink', category: 'Business', image: Img1 },
-      { id: 2, title: 'EchoTech Enterprises', subtitle: 'SmartShift', category: 'Agency', image: Img2 },
-      { id: 3, title: 'FusionEdge Technologies', subtitle: 'Quantum Leap', category: 'Business', image: Img3 },
-      { id: 4, title: 'Digital Pioneers', subtitle: 'Pioneering Tech Ventures', category: 'Design', image: Img4 },
-      { id: 5, title: 'FuturePulse', subtitle: 'Future Tech Insights', category: 'Design', image: Img5 },
-      { id: 6, title: 'Product Design', subtitle: 'Creative Work', category: 'Design', image: Img6 },
-      { id: 7, title: 'NexGen Solutions', subtitle: 'Digital Pioneers', category: 'Management', image: Img7 },
-      { id: 8, title: 'Historical Book Design', subtitle: 'UI/UX Design', category: 'Design', image: Img8 },
-      { id: 9, title: 'Tector-Innovations', subtitle: 'Project Innovate', category: 'Agency', image: Img9 },
-      { id: 10, title: 'Task Management', subtitle: 'Creative Work', category: 'Management', image: Img10 },
-      { id: 11, title: 'Mobile Application', subtitle: 'Digital Product', category: 'Business', image: Img11 },
-      { id: 12, title: 'Marketing Agency', subtitle: 'Creative Work', category: 'Agency', image: Img12 },
+      { id: 1, title: 'Campus Market- Mobile App', subtitle: 'See Preview', category: 'Business', image: Img1 },
+      { id: 2, title: 'NurtureHope Charity- UI Design', subtitle: 'See Preview', category: 'Agency', image: Img2 },
+      { id: 3, title: 'IT.Next- Website', subtitle: 'See Preview', category: 'Business', image: Img3 },
+      { id: 4, title: 'TEDx Okumagba Official Website', subtitle: 'See Preview', category: 'Design', image: Img4 },
+      { id: 5, title: 'FLYNN Machinery Official Website', subtitle: 'See Preview', category: 'Design', image: Img5 },
+      { id: 6, title: 'SANA- Mobile App', subtitle: 'See Preview', category: 'Design', image: Img6 },
+      { id: 7, title: 'NexGen Solutions', subtitle: 'See Preview', category: 'Management', image: Img7 },
+      { id: 8, title: 'Historical Book Design', subtitle: 'See Preview', category: 'Design', image: Img8 },
+      { id: 9, title: 'Tector-Innovations', subtitle: 'See Preview', category: 'Agency', image: Img9 },
+      { id: 10, title: 'Task Management', subtitle: 'See Preview', category: 'Management', image: Img10 },
+      { id: 11, title: 'Mobile Application', subtitle: 'See Preview', category: 'Business', image: Img11 },
+      { id: 12, title: 'Marketing Agency', subtitle: 'See Preview', category: 'Agency', image: Img12 },
     ],
     []
   );
@@ -68,7 +73,7 @@ export default function ProjectGrid() {
   return (
     <section className="pg-section" aria-label="Project Grid">
       <div className="pg-inner">
-        <div className="pg-title">Project Grid</div>
+        <div className="pg-title">Work</div>
 
         <div className="pg-filters" role="tablist" aria-label="Project category filters">
           {FILTERS.map((pill) => {
@@ -107,6 +112,7 @@ export default function ProjectGrid() {
               key={p.id}
               index={idx}
               title={p.title}
+              url={p.url}
               subtitle={p.subtitle}
               category={p.category}
               image={p.image}
