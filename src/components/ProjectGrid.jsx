@@ -6,26 +6,29 @@ import Img3 from '../assets/ITNext.png';
 import Img4 from '../assets/work/Tedx.png';
 import Img5 from '../assets/work/FLYNN.png';
 import Img6 from '../assets/work/SANA.png';
-import Img7 from '../assets/Unicus.png';
-import Img8 from '../assets/FluxCampus.png';
-import Img9 from '../assets/Controlla.png';
-import Img10 from '../assets/Jeel.svg';
+import Img7 from '../assets/work/HOMY.png';
+import Img8 from '../assets/work/Fluxcampus.png';
+import Img9 from '../assets/work/Urbankey.png';
+import Img10 from '../assets/work/Nairo.png';
 import Img11 from '../assets/Tega_Gadgets.svg';
 import Img12 from '../assets/Brand_1.svg';
 
-const FILTERS = ['All Projects', 'Business', 'Design','Construction','Health','Entertainment','Ecommerce', 'Technology', 'Management'];
+const FILTERS = ['All Projects', 'Business','Education','Fintech', 'Design','Construction','Health','Entertainment/Event','Ecommerce', 'Technology', 'Management',];
 
 const brandGradient = 'linear-gradient(135deg, #2979FF, #7B2FFF)';
 
 function ProjectCard({ title, url, category, subtitle, image, index }) {
-  const displaySubtitle = url || subtitle || category;
+  const displaySubtitle = subtitle || category;
+
+
+  const safeUrl = (url && String(url).trim()) || '#';
 
   return (
     <a
       className="pg-card"
       style={{ animationDelay: `${index * 60}ms` }}
       aria-label={`${title} project card`}
-      href={url}
+      href={safeUrl}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -46,16 +49,16 @@ function ProjectCard({ title, url, category, subtitle, image, index }) {
 export default function ProjectGrid() {
   const projects = useMemo(
     () => [
-      { id: 1, title: 'Campus Market- Mobile App', subtitle: 'See Preview', category: 'Business', image: Img1 },
-      { id: 2, title: 'NurtureHope Charity- UI Design', subtitle: 'See Preview', category: 'Agency', image: Img2 },
-      { id: 3, title: 'IT.Next- Website', subtitle: 'See Preview', category: 'Business', image: Img3 },
-      { id: 4, title: 'TEDx Okumagba Official Website', subtitle: 'See Preview', category: 'Design', image: Img4 },
-      { id: 5, title: 'FLYNN Machinery Official Website', subtitle: 'See Preview', category: 'Design', image: Img5 },
-      { id: 6, title: 'SANA- Mobile App', subtitle: 'See Preview', category: 'Design', image: Img6 },
-      { id: 7, title: 'NexGen Solutions', subtitle: 'See Preview', category: 'Management', image: Img7 },
-      { id: 8, title: 'Historical Book Design', subtitle: 'See Preview', category: 'Design', image: Img8 },
-      { id: 9, title: 'Tector-Innovations', subtitle: 'See Preview', category: 'Agency', image: Img9 },
-      { id: 10, title: 'Task Management', subtitle: 'See Preview', category: 'Management', image: Img10 },
+      { id: 1, title: 'Campus Market- Mobile App', subtitle: 'See Preview', category: 'Ecommerce', image: Img1, url: 'https://studentsmarket.com.ng' },
+      { id: 2, title: 'TEDx Okumagba Official Website', subtitle: 'See Preview', category: 'Entertainment/Event', image: Img4, url: 'https://www.tedxokumagba.com/' },
+      { id: 3, title: 'IT.Next- Website', subtitle: 'See Preview', category: 'Technology', image: Img3, url: 'https://jtcontrolla.github.io/ITNext.com/' },
+      { id: 4, title: 'NurtureHope Charity- UI Design', subtitle: 'See Preview', category: 'Design', image: Img2, url: 'https://www.behance.net/gallery/220240223/NurtureHope-Charity-Website-UI-Design' },
+      { id: 5, title: 'FLYNN Machinery Official Website', subtitle: 'See Preview', category: 'Construction', image: Img5, url: 'https://www.flynnmachinery.com/' },
+      { id: 6, title: 'SANA- Mobile App', subtitle: 'See Preview', category: 'Health', image: Img6, url: 'https://www.mysana.space' },
+      { id: 7, title: 'HOMY- Hotel Management(SaaS)', subtitle: 'See Preview', category: 'Management', image: Img7, url: 'https://homy-hotel-management-made-easy.fluxcreativetech.workers.dev' },
+      { id: 8, title: 'Flux Campus MVP', subtitle: 'See Preview', category: 'Education', image: Img8, url: 'https://learn-live-flourish.timothyjacobmarvelous.workers.dev/' },
+      { id: 9, title: 'UrbanKey', subtitle: 'See Preview', category: 'Agency', image: Img9, url: 'https://urbankey-nigeria.fluxcreativetech.workers.dev' },
+      { id: 10, title: 'Nairo Dashboard', subtitle: 'See Preview', category: 'Fintech', image: Img10, url: 'https://nairo-fintech-dashboard.fluxcreativetech.workers.dev' },
       { id: 11, title: 'Mobile Application', subtitle: 'See Preview', category: 'Business', image: Img11 },
       { id: 12, title: 'Marketing Agency', subtitle: 'See Preview', category: 'Agency', image: Img12 },
     ],
@@ -106,19 +109,22 @@ export default function ProjectGrid() {
           })}
         </div>
 
+
         <div className="pg-grid" key={gridKey}>
           {filtered.map((p, idx) => (
             <ProjectCard
               key={p.id}
               index={idx}
               title={p.title}
-              url={p.url}
               subtitle={p.subtitle}
+              url={p.url}
               category={p.category}
               image={p.image}
             />
           ))}
         </div>
+        
+        
       </div>
 
       <style>{`

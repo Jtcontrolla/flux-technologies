@@ -61,7 +61,10 @@ export default function Footer () {
                 </div>
                 <p className='font-barlow font-normal text-[14px] leading-[150%] text-[#98989A]'>
                     &copy; {new Date().getFullYear()} Flux Creative Technologies LTD | Developed by <span className='text-[#3B82F6]'>Flux Team</span>
+                    <span className='text-[#98989A]'> · </span>
+                    <Link to="/privacy-policy" className='text-[#98989A] hover:text-[#E6E6E6]'>Privacy Policy</Link>
                 </p>
+
             </div>
         </footer>
     )

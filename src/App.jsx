@@ -10,6 +10,8 @@ import ContactPage from "./pages/Contact_Page";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import HomeLoader from "./components/HomeLoader";
+import PrivacyPolicyPage from "./pages/Privacy_Policy_Page";
+
 
 function AppRoutes() {
   const location = useLocation();
@@ -25,6 +27,8 @@ function AppRoutes() {
         <Route path="/work" element={<WorkPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+
       </Routes>
     </>
   );

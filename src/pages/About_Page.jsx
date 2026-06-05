@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import ContactImage from '../assets/contact-image - Copy.png';
+import Team from '../components/Team';
 
 
 
@@ -252,6 +253,8 @@ export default function About_Page() {
           </motion.div>
         </section>
 
+
+        <Team />  
       
       {/* Service Scroll Section */}
         <div className="w-full overflow-hidden">
@@ -300,8 +303,7 @@ export default function About_Page() {
                     </div>
                 </div>
             </motion.div>
-        </div>     
-
+        </div> 
 
         <div className="relative flex flex-col justify-center items-center lg:px-[350px] py-[300px] gap-3.5"
           style={{
