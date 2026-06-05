@@ -19,30 +19,38 @@ function getTeamMetaFromFilename(filename) {
   };
 
   const map = {
-    amara: {
-      role: "Product Designer",
-      bio: "Designs interfaces that balance clarity, accessibility, and brand presence.",
-    },
-    daisy: {
-      role: "Frontend Engineer",
-      bio: "Builds fast, accessible UI with an engineering mindset and clean code standards.",
-    },
-    david: {
-      role: "Software Engineer",
-      bio: "Develops scalable systems for modern platforms and reliable digital experiences.",
-    },
-    emmanuella: {
-      role: "Strategist & Educator",
-      bio: "Translates ideas into actionable roadmaps and supports the next generation of talent.",
-    },
-    founderceo: {
+     Timothy: {
       name: "Founder & CEO",
       role: "Vision & Leadership",
       bio: "Leads Flux Creative Technologies with a technical, outcome-driven approach.",
     },
+    emmanuella: {
+      role: "Head of Marketing",
+      bio: "Translates ideas into actionable roadmaps and supports the next generation of talent.",
+    },
+    daisy: {
+      role: "Admin | Head of HR",
+      bio: "Builds fast, accessible UI with an engineering mindset and clean code standards.",
+    },
+    amara: {
+      role: "Intern Cordinator",
+      bio: "Designs interfaces that balance clarity, accessibility, and brand presence.",
+    },
+    david: {
+      role: "Design Lead",
+      bio: "Develops scalable systems for modern platforms and reliable digital experiences.",
+    },
     john: {
-      role: "Full-Stack Engineer",
+      role: "Full-Stack Engineer | Mobile Developer",
       bio: "Ships production-ready features end-to-end, from architecture to deployment.",
+    },
+    Dominic: {
+      role: "Mobile App Developer",
+      bio: "Ships production-ready features end-to-end, from architecture to deployment.",
+    },
+    Fejiro: {
+      role: "Full-Stack Web Developer | Hardware Engineer",
+      bio: "Builds fast, accessible UI with an engineering mindset and clean code standards.",
     },
   };
 
@@ -95,7 +103,6 @@ export default function Team() {
           social: {
             linkedin: "https://www.linkedin.com/",
             twitter: "https://twitter.com/",
-            github: "https://github.com/",
           },
         };
       });
@@ -196,17 +203,13 @@ export default function Team() {
                       {member.bio}
                     </p>
 
-                    <div className="mt-5 flex items-center gap-3">
+                    <div className="mt-5 mr-13 flex items-center gap-3">
                       <div className="flex-1" />
                       <SocialIcon href={member.social.linkedin} label={`${member.name} on LinkedIn`}>
                         <span aria-hidden="true" className="text-white/80 group-hover:text-transparent">in</span>
                       </SocialIcon>
                       <SocialIcon href={member.social.twitter} label={`${member.name} on X (Twitter)`}>
                         <span aria-hidden="true" className="text-white/80 group-hover:text-transparent">x</span>
-                      </SocialIcon>
-
-                      <SocialIcon href={member.social.github} label={`${member.name} on GitHub`}>
-                        <span aria-hidden="true" className="text-white/80 group-hover:text-transparent">gh</span>
                       </SocialIcon>
 
                     </div>

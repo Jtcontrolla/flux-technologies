@@ -217,37 +217,30 @@ export default function Hero() {
 
                         <div className="flex flex-row flex-wrap gap-6 lg:gap-20 md:gap-8 sm:gap-10">
                             <div className="flex flex-col gap-1">                   
-                                <AnimatedCounter target={52} suffix="+" />
+                                <AnimatedCounter target={12} suffix="+" />
                                 <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
                                     Project
                                 </p>
                             </div>
 
                             <div className="flex flex-col gap-1">
-                                <AnimatedCounter target={19} suffix="+" />
-                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                    Clients
-                                </p>
-                            </div>
-
-                            <div className="flex flex-col gap-1">
-                                <AnimatedCounter target={4} suffix="+" />
-                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                    Countries
-                                </p>
-                            </div>
-
-                            <div className="flex flex-col gap-1">
-                                <AnimatedCounter target={4} suffix="+" />
-                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                    Nigerian states
-                                </p>
-                            </div>
-
-                            <div className="flex flex-col gap-1">
                                 <AnimatedCounter target={100} suffix="%" />
                                 <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                    Client satisfaction
+                                    Client Satisfaction
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <AnimatedCounter target={0} suffix="+" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Missed Project Deadlines
+                                </p>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <AnimatedCounter target={8} suffix="+" />
+                                <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
+                                    Industries Served
                                 </p>
                             </div>
 
@@ -261,7 +254,7 @@ export default function Hero() {
                             <div className="flex flex-col gap-1 col-span-2">
                                 <AnimatedCounter target={100} suffix="%" />
                                 <p className="font-barlow font-medium text-[12px] sm:text-[13px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                    Your source code / ownership
+                                    ownership
                                 </p>
                             </div>
                         </div>
