@@ -50,17 +50,17 @@ export default function Engineering () {
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8 }}>
                 <h2 className="font-barlow font-semibold text-[20px] leading-[100%] text-[#98989A]">
-                    Web Development
+                    Website Development
                 </h2>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
                 {[{
                     image: Web1,
-                    desc: 'Front-End Development (HTML, CSS, JavaScript , React.js & more... )'
+                    desc: 'Front-End Development (React.js,Next.js,Typscript,Tailwindcss & more... )'
                 },
                 {
                     image: Web2,
-                    desc: 'Back-End Development (PHP, Python, Ruby)'
+                    desc: 'Back-End Development (Node.js,Python,RestAPI,Supabase,MongoDB & more...)'
                 },
                 {
                     image: Web3,
