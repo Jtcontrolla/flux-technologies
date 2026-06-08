@@ -45,7 +45,7 @@ export default function Footer () {
                 </div>
             </div>
             <div className='pt-[50px] flex flex-col lg:flex-row justify-between items-center gap-y-5'>
-                <div className='flex flex-col lg:flex-row gap-[30px]'>
+                <div className='flex flex-col lg:flex-row gap-[30px] mb-[20px]'>
                     <div className='flex gap-2.5'>
                         <img src={Mail} alt="Mail Icon" width={21} />
                         <a href="mailto:info@fluxtechnologies.com" className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>info@fluxcreativetech.com<br />fluxcreativetech@gmail.com </a>
@@ -59,7 +59,7 @@ export default function Footer () {
                         <p className='font-barlow font-normal text-[14px] leading-[150%] text-[#E6E6E6]'>Lagos, Nigeria.</p>
                     </div>
                 </div>
-                <p className='font-barlow font-normal text-[14px] leading-[150%] text-[#98989A]'>
+                <p className='font-barlow font-normal text-[14px] leading-[150%] text-[#98989A] mb-[20px] text-center'>
                     &copy; {new Date().getFullYear()} Flux Creative Technologies LTD | Developed by <span className='text-[#3B82F6]'>Flux Team</span>
                     <span className='text-[#98989A]'> · </span>
                     <Link to="/privacy-policy" className='text-[#98989A] hover:text-[#E6E6E6]'>Privacy Policy</Link>

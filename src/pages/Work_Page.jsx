@@ -12,8 +12,6 @@ import Logo from '../assets/flux_small_logo.svg';
 import Campus from '../assets/MCampus.png';
 import NurtureHope from '../assets/NurtureHope.png';
 import ITnext from '../assets/ITNext.png';
-import Atypical from '../assets/Atypical.png';
-import Travel from '../assets/Travel.png';
 import Gmail from '../assets/Gmail.png';
 import WhatsApp from '../assets/WapImage.jpg';
 import WorkGallery from '../components/WorkGallery';

@@ -28,7 +28,6 @@ export default function clients () {
                     
                         <div className='flex gap-1 items-center'>
                             <img src={Unicus} alt="Unicus" width={64}/>
-                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>Unicus</p>
                         </div>
                     
                 </div>
@@ -36,7 +35,6 @@ export default function clients () {
                     
                         <div className='flex gap-1 items-center'>
                             <img src={Seiya} alt="Seiya" width={64}/>
-                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>Seiya Fashion Academy</p>
                         </div>
                     
                 </div>
@@ -44,7 +42,6 @@ export default function clients () {
                     
                         <div className='flex gap-1 items-center'>
                             <img src={Famous} alt="Famous" width={64}/>
-                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>Famous Foundation</p>
                         </div>
                     
                 </div>
@@ -52,7 +49,6 @@ export default function clients () {
                     
                         <div className='flex gap-1 items-center'>
                             <img src={Campus} alt="Campus" width={64}/>
-                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>TheCampusMarket</p>
                         </div>
                     
                 </div>
@@ -60,7 +56,6 @@ export default function clients () {
                     
                         <div className='flex gap-1 items-center'>
                             <img src={Jeropay} alt="Jeropay" width={64}/>
-                            <p className='font-segoe font-normal text-[14px] leading-7 text-[#71717A]/60'>Jeropay</p>
                         </div>
                     
                 </div>

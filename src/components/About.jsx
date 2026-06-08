@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import CEOImage from '../assets/Tim_2.png';
+import CEO from "../assets/team/CEO.jpg";
 
 
 
@@ -90,7 +90,7 @@ export default function About() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}>
                         <div className='flex items-center gap-5'>
-                            <img src={CEOImage} alt="CEO Image" className="w-[42px] h-[42px] md:w-24 md:h-24 object-cover rounded-full" />
+                            <img src={CEO} alt="CEO Image" className="w-[42px] h-[42px] md:w-24 md:h-24 object-cover rounded-full" />
                             <div className='flex flex-col'>
                                 <h3 className='font-barlow font-semibold text-[18px] md:text-[20px] text-white leading-[150%]'>
                                     Timothy-J M. Miyenseigha
@@ -107,9 +107,10 @@ export default function About() {
 
                         <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
                             <a
-                                href="/founders-note"
+                                href="../assets/docs/Founder’s Note.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                download
                                 className="inline-flex items-center mb-[30px] md:mb-[30px] justify-center px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out"
                                 style={{
                                     background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',

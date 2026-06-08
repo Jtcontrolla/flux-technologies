@@ -10,7 +10,7 @@ import Img7 from '../assets/work/HOMY.png';
 import Img8 from '../assets/work/Fluxcampus.png';
 import Img9 from '../assets/work/Urbankey.png';
 import Img10 from '../assets/work/Nairo.png';
-import Img11 from '../assets/Tega_Gadgets.svg';
+import Img11 from '../assets/work/Travel.webp';
 import Img12 from '../assets/Brand_1.svg';
 
 const FILTERS = ['All Projects', 'Business','Education','Fintech', 'Design','Construction','Health','Entertainment/Event','Ecommerce', 'Technology', 'Management',];
@@ -59,7 +59,7 @@ export default function ProjectGrid() {
       { id: 8, title: 'Flux Campus MVP', subtitle: 'See Preview', category: 'Education', image: Img8, url: 'https://learn-live-flourish.timothyjacobmarvelous.workers.dev/' },
       { id: 9, title: 'UrbanKey', subtitle: 'See Preview', category: 'Agency', image: Img9, url: 'https://urbankey-nigeria.fluxcreativetech.workers.dev' },
       { id: 10, title: 'Nairo Dashboard', subtitle: 'See Preview', category: 'Fintech', image: Img10, url: 'https://nairo-fintech-dashboard.fluxcreativetech.workers.dev' },
-      { id: 11, title: 'Mobile Application', subtitle: 'See Preview', category: 'Business', image: Img11 },
+      { id: 11, title: 'TravelPride Web&App Design', subtitle: 'See Preview', category: 'Design', image: Img11, url: '' },
       { id: 12, title: 'Marketing Agency', subtitle: 'See Preview', category: 'Agency', image: Img12 },
     ],
     []
