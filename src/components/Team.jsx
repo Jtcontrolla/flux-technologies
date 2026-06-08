@@ -111,7 +111,7 @@ export default function Team() {
       {
         id: "ai-1",
         image: Team11,
-        name: "Ifeanyi Nnegi",
+        name: "Ifeanyi Nneji",
         role: "AI, Machine Learning & Backend Engineer",
         bio: "Developing intelligent systems and robust backend architectures that power next-generation products.",
         social: {
