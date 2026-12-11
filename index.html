@@ -1,32 +1,81 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/fluxlogo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Apply the saved / OS colour theme before first paint (no flash). -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('flux-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#070A14" />
+
+    <!-- Type: Archivo variable (weight + width axes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
 
     <!-- Primary SEO Meta Tags -->
     <meta name="description" content="Flux Creative Technologies is a product and engineering company building websites, mobile apps, and digital products for startups, founders, and businesses with scalable, user-centered design and development." />
     <meta name="keywords" content="Flux Creative Technologies, UI/UX, web development, product design, app development, tech agency, flux, technologies, flux technologies,flux campus" />
 
     <title>Flux Creative Technologies</title>
+    <link rel="canonical" href="https://fluxcreativetech.com/" />
 
-    
     <!-- Open Graph (Facebook/LinkedIn) -->
     <meta property="og:title" content="Flux Creative Technologies" />
     <meta property="og:description" content="We build digital products, websites, apps, and provide UX/UI design." />
-    <meta property="og:image" content="/social-preview.png" />
+    <meta property="og:image" content="https://fluxcreativetech.com/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content="https://fluxcreativetech.com" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flux Creative Technologies" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Flux Creative Technologies" />
     <meta name="twitter:description" content="We design and build digital products that scale." />
-    <meta name="twitter:image" content="/social-preview.png" />
-    
+    <meta name="twitter:image" content="https://fluxcreativetech.com/social-preview.png" />
+
+    <!-- Structured data: only facts already published on the site -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Flux Creative Technologies",
+        "legalName": "Flux Creative Technologies LTD",
+        "url": "https://fluxcreativetech.com",
+        "logo": "https://fluxcreativetech.com/icon-512.png",
+        "foundingDate": "2025",
+        "description": "A product and engineering company building digital products with founders, businesses, and teams shaping meaningful solutions.",
+        "email": "info@fluxcreativetech.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+        "sameAs": [
+          "https://www.linkedin.com/company/flux-creative-technologies/",
+          "https://www.instagram.com/fluxcreativetechnologies",
+          "https://www.facebook.com/share/16KmHysipC/"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      <p style="padding:24px;font-family:sans-serif">Flux Creative Technologies — we design and build digital products that help African founders and businesses compete and win globally. Email info@fluxcreativetech.com.</p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

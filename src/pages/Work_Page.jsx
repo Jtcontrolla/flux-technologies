@@ -1,51 +1,16 @@
-import React from 'react';
-import { Helmet } from 'react-helmet-async'
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
-
-
-
-import ServiceImage from '../assets/service_image - Copy.png';
-import Squares from '../assets/Squares.png';
-import ContactImage from '../assets/contact-image.png';
-import Logo from '../assets/flux_small_logo.svg';
-import Campus from '../assets/MCampus.png';
-import NurtureHope from '../assets/NurtureHope.png';
-import ITnext from '../assets/ITNext.png';
-import Gmail from '../assets/Gmail.png';
-import WhatsApp from '../assets/WapImage.jpg';
+import { useEffect, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import WorkGallery from '../components/WorkGallery';
 import ProjectGrid from '../components/ProjectGrid';
-
-
-const ProjectCard = ({ title, image, company, website, description }) => {
-  return (
-    <div className="project-card">
-      <div className="card-header">
-        <h3 className="card-title">{title}</h3>
-      </div>
-      <div className="card-content">
-        <img src={image} alt={company} className="card-image" />
-        <div className="card-info">
-          <div className="card-details">
-            <h4 className="company-name">{company}</h4>
-            <div className="website-badge">
-              <span>{website}</span>
-            </div>
-          </div>
-          <button className="arrow-button" aria-label="View project">
-            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fillRule="evenodd" clipRule="evenodd" d="M8.87344 25.1266C9.37136 25.6245 10.1786 25.6245 10.6766 25.1266L22.95 12.8531V22.525C22.95 23.2292 23.5208 23.8 24.225 23.8C24.9292 23.8 25.5 23.2292 25.5 22.525V9.775C25.5 9.07084 24.9292 8.5 24.225 8.5H11.475C10.7708 8.5 10.2 9.07084 10.2 9.775C10.2 10.4792 10.7708 11.05 11.475 11.05H21.1469L8.87344 23.3234C8.37552 23.8214 8.37552 24.6286 8.87344 25.1266Z" fill="#3B82F6"/>
-            </svg>
-          </button>
-        </div>
-        <p className="card-description">{description}</p>
-      </div>
-    </div>
-  );
-};
+import PageHeader from '../components/ui/PageHeader';
+import Marquee from '../components/ui/Marquee';
+import CTABand from '../components/ui/CTABand';
+import FloatingContact from '../components/ui/FloatingContact';
+import { useScrollReveals } from '../lib/gsap';
 
 const WorkPage = () => {
+  const ref = useRef(null);
+  useScrollReveals(ref);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -57,34 +22,8 @@ const WorkPage = () => {
         }, 100);
       }
     }
-    }, []);
+  }, []);
 
-    const services = [
-        'Web Apps',
-        'Custom Software',
-        'Branding & Identity',
-        'Mobile Apps',
-        'SEO Optimization',
-        'Graphic Design',
-        'Nigerian',
-        'IT Consultancy',
-        'IT Infrastructure',
-        'Africa',
-        'Cloud Services',
-        'Web & Mobile Apps',
-        'Product Design',
-        'AI Integrations',
-        'UI/UX Design & AX Audits',
-        'Robotics',
-        'Security Systems',
-        'AI/ML Solutions',
-    ];
-
-    const DIVIDER = 'rgba(255,255,255,0.10)';
-    const SUBLINE_TEXT = 'rgba(255,255,255,0.60)';
-
-
-    
   return (
     <>
       <Helmet>
@@ -130,148 +69,32 @@ const WorkPage = () => {
   <meta name="author" content="Flux Creative Technologies" />
   <link rel="canonical" href="https://fluxcreativetech.com/work" />
 </Helmet>
-    <section id='work' className='bg-[#191919] px-6 lg:px-[81px] pt-4 lg:pt-[105px]'>
-      <div className="max-w-[1920px] mx-auto border-b border-r border-l border-[#262626]">
 
+      <div id="work" ref={ref}>
+        <FloatingContact />
 
-        <div className='message-us'>
-            <a href="mailto:info@fluxcreativetech.com">
-                <img src={Gmail} alt="Gmail"  className='w-[35px] ' id='Gm'/>
-            </a>
-            <br />
-            <a href="https://wa.me/message/VDO2BO6HJHOTC1" target="_blank" rel="noopener noreferrer">
-            <img src={WhatsApp} alt="WhatsApp" className='w-[35px]' id='wap'/>
-            </a>  
-        </div>
- 
-         {/* SECTION 1 — PAGE HEADER */}
-          <div className="max-w-[720px] mt-[60px]">
-              <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              >
-  
-              <h1
-                  className="font-barlow font-bold uppercase"
-                  style={{ marginTop: 18, color: '#fff', lineHeight: 0.9, fontSize: 'clamp(30px, 5vw, 70px)' }}
-              >
-                  Work We're Proud Of.
-              </h1>
-  
-              <p className="font-inter" style={{ marginTop: 18, fontSize: 14, color: SUBLINE_TEXT, maxWidth: 600, lineHeight: 1.8 }}>
-                  Every project here started with a founder or business that had an idea and needed the right team to bring it to life. This is what we built together.
-              </p>
-  
-              <div style={{ height: 1, background: DIVIDER, width: '100%', marginTop: 26 }} />
-              </motion.div>
-          </div>
+        <PageHeader
+          title="Work We're Proud Of."
+          intro="Every project here started with a founder or business that had an idea and needed the right team to bring it to life. This is what we built together."
+        />
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.8 }}>
-          <p className="font-barlow font-normal text-[18px] leading-[150%] -tracking-[0.6%] text-white mt-3.5 p-2.5 lg:px-[30px]">
+        <div className="shell pb-12 md:pb-16">
+          <p data-reveal className="max-w-[46ch] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.35] font-[550] tracking-[-0.01em] text-[var(--fg)]">
             We have had the privilege of working with a diverse range of clients and delivering exceptional digital products that drive success.
           </p>
-        </motion.div>
+        </div>
 
         <WorkGallery />
         <ProjectGrid />
 
-        {/* Service Scroll Section */}
-        <div className="w-full overflow-hidden">
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-                viewport={{ once: false, amount: 0.3 }}
-                className="ml-0 lg:ml-auto bg-black/70 backdrop-blur-md border border-[#3B82F6]/35 px-5 py-6 overflow-hidden">
-                {/* CSS for continuous marquee */}
-                <style>{`
-                    @keyframes processServiceMarquee {
-                        0% { transform: translateX(0); }
-                        100% { transform: translateX(-50%); }
-                    }
-                `}</style>
-
-                <div className="relative overflow-hidden">
-                    {/* Gradient fade edges */}
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#0b0b0b]/90 to-transparent" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#0b0b0b]/90 to-transparent" />
-
-                    <div className="whitespace-nowrap">
-                        <motion.div
-                            className="flex items-center gap-0"
-                            style={{ width: 'max-content' }}
-                            initial={false}
-                            animate={false}
-                        >
-                            {/* We duplicate the list so animation can loop seamlessly */}
-                            <div
-                                className="flex items-center gap-0"
-                                style={{ animation: 'processServiceMarquee 22s linear infinite' }}>
-                                {[...services, ...services].map((label, i) => (
-                                    <div key={`${label}-${i}`} className="flex items-center">
-                                        {i !== 0 && (
-                                            <span className="mx-5 w-[10px] h-[10px] rounded-full bg-[#3B82F6]/90 block" />
-                                        )}
-                                        <span className="font-barlow font-medium text-[18px] sm:text-[19px] leading-[100%] tracking-[0.2px] text-[#98989A]">
-                                            {label}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    </div>
-                </div>
-            </motion.div>
-        </div>
-
-        <div className="relative flex flex-col justify-center items-center lg:px-[350px] py-[300px] gap-3.5"
-            style={{
-                backgroundImage: `url(${Squares}), url(${ContactImage})`,
-                backgroundRepeat: 'repeat, no-repeat',
-                backgroundPosition: 'top left, center',
-                backgroundSize: '32px, cover',
-                backgroundAttachment: 'fixed, fixed',
-                backgroundBlendMode: 'normal',
-                opacity: 1,
-            }}>
-            <div className="absolute inset-0 bg-black/40 z-0" />
-            {/* Green tint overlay (ACFF24 with 80% opacity) */}
-            <div className="absolute inset-0 z-0 mix-blend-multiply" style={{ backgroundColor: '#3B82F6', opacity: 0.8 }} />
-            <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.8 }}
-                className="absolute z-10 flex flex-col items-center text-center w-full max-w-[900px] p-3.5">
-                <h2 className='font-barlow font-semibold text-[20px] lg:text-[24px] leading-[100%] text-white mt-[50px]'>
-                    Every Service. One Standard.
-                </h2>
-                <p className='font-barlow font-normal text-[16px] lg:text-[20px] leading-[150%] -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
-                    Whatever you're building, we bring design, engineering, and strategy together to deliver it properly. No silos. No handoffs. One team, fully committed to your product from start to finish.
-                </p>
-                <a href="/#contact">
-                    <motion.button className='px-4 py-2 mt-[40px] rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out'
-                            style={{
-                                background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
-                                borderRadius: 0,
-                            }}
-                            whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                        Start Project
-                    </motion.button>
-                </a>
-            </motion.div>
-        </div>
+        <Marquee />
+        <CTABand
+          title="Every Service. One Standard."
+          body="Whatever you're building, we bring design, engineering, and strategy together to deliver it properly. No silos. No handoffs. One team, fully committed to your product from start to finish."
+        />
       </div>
-    </section>
     </>
   );
 };
 
 export default WorkPage;
-

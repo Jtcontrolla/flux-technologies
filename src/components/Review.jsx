@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import GoogleLogo from '../assets/review/google.png';
-import TrustpilotLogo from '../assets/review/Trustpilot.png';
-import MrAdamz from '../assets/review/Mr Adamz.png';
-import Daisy from '../assets/review/Daisy.png';
-import David from '../assets/review/David.png';
-import Bukunmi from '../assets/review/Bukunmi.png';
-import Obioma from '../assets/review/Obioma.png';
-import Titilayo from '../assets/review/Titilayo.png';
-import Veenect from '../assets/review/Veenect.png';
-import Happiness from '../assets/review/Happiness.png';
+import GoogleLogo from '../assets/optimized/logo-google.webp';
+import TrustpilotLogo from '../assets/optimized/logo-Trustpilot.webp';
+import MrAdamz from '../assets/optimized/review/Mr_Adamz.webp';
+import Daisy from '../assets/optimized/review/Daisy.webp';
+import David from '../assets/optimized/review/David.webp';
+import Bukunmi from '../assets/optimized/review/Bukunmi.webp';
+import Obioma from '../assets/optimized/review/Obioma.webp';
+import Titilayo from '../assets/optimized/review/Titilayo.webp';
+import Veenect from '../assets/optimized/review/Veenect.webp';
+import Happiness from '../assets/optimized/review/Happiness.webp';
+import { Star, ArrowLeft, ArrowRight } from './ui/Icons';
+import { useScrollReveals } from '../lib/gsap';
 
 const reviews = [
   {
@@ -71,54 +73,38 @@ const reviews = [
 
 function StarRating({ rating }) {
   const normalized = Math.max(0, Math.min(5, rating));
-
   return (
-    <div className="flex items-start gap-0.5" aria-label={`Rated ${normalized} out of 5`}>
-      {Array.from({ length: 5 }).map((_, i) => {
-        const starIndex = i + 1;
-        const fill = Math.max(0, Math.min(1, normalized - i));
-        const percent = fill * 100;
-
-        return (
-          <span
-            key={starIndex}
-            className="relative inline-block w-4 h-4"
-            aria-hidden="true"
-          >
-            <span className="absolute inset-0">
-              <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#262626]" fill="currentColor">
-                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-              </svg>
-            </span>
-            <span className="absolute inset-0 overflow-hidden" style={{ width: `${percent}%` }}>
-              <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#FBBF24]" fill="currentColor">
-                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-              </svg>
-            </span>
-          </span>
-        );
-      })}
+    <div className="flex items-center gap-1" role="img" aria-label={`Rated ${normalized} out of 5`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} fill={normalized - i} size={15} />
+      ))}
     </div>
   );
 }
 
 export default function Review() {
+  const ref = useRef(null);
   const [page, setPage] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [cardsPerView, setCardsPerView] = useState(
     typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : 2
   );
+  useScrollReveals(ref);
 
   useEffect(() => {
     const handleResize = () => {
       setCardsPerView(window.innerWidth < 768 ? 1 : 2);
     };
-
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const totalPages = useMemo(() => Math.ceil(reviews.length / cardsPerView), [cardsPerView]);
+
+  // Keep the page in range when the layout switches between 1 and 2 per view.
+  useEffect(() => {
+    setPage((p) => Math.min(p, totalPages - 1));
+  }, [totalPages]);
 
   const goPrev = () => {
     if (isAnimating || page === 0) return;
@@ -134,158 +120,91 @@ export default function Review() {
     setTimeout(() => setIsAnimating(false), 500);
   };
 
-  const currentReviews = useMemo(() => {
-    const start = page * cardsPerView;
-    return reviews.slice(start, start + cardsPerView);
-  }, [page]);
-
   return (
-    <section
-      id="reviews"
-      className="bg-[#191919] px-6 lg:px-[81px] py-[80px]"
-      aria-label="Customer reviews"
-    >
-      <div className="max-w-[1320px] mx-auto">
-        <div className="relative">
-          {/* thin lines + brand logos */}
-          <div className="flex items-center gap-6">
-            <div className="h-[1px] flex-1 bg-[#262626]" />
-            <div className="flex items-center gap-6">
-              <img
-                src={GoogleLogo}
-                alt="Google Reviews"
-                className="h-[36px] w-auto object-contain"
-              />
-              <img
-                src={TrustpilotLogo}
-                alt="Trustpilot"
-                className="h-[36px] w-auto object-contain"
-              />
-            </div>
-            <div className="h-[1px] flex-1 bg-[#262626]" />
+    <section id="reviews" ref={ref} className="section bg-[var(--bg-2)] border-y border-[var(--line)] overflow-hidden" aria-labelledby="reviews-title">
+      <div className="shell">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+          <div>
+            <h2 id="reviews-title" data-split className="t-h2">Our Customer Feedback</h2>
+            <p data-reveal className="t-lead mt-5">Don't take our word for it. Trust our customers</p>
           </div>
-
-          <div className="mt-[35px] text-center">
-            <h2 className="font-barlow font-semibold text-[24px] lg:text-[20px] leading-[110%] tracking-[-0.02em] text-white">
-              Our Customer Feedback
-            </h2>
-            <p className="font-barlow font-normal text-[16px] lg:text-[18px] leading-[150%] tracking-[0.2px] text-[#E6E6E6] mt-4">
-              Don't take our word for it. Trust our customers
-            </p>
+          <div data-reveal className="flex items-center gap-3">
+            <span className="grid place-items-center h-14 px-5 bg-[#0D1222] border border-[var(--line)]">
+              <img src={GoogleLogo} alt="Google Reviews" className="h-7 w-auto object-contain" loading="lazy" />
+            </span>
+            <span className="grid place-items-center h-14 px-5 bg-[#0D1222] border border-[var(--line)]">
+              <img src={TrustpilotLogo} alt="Trustpilot" className="h-7 w-auto object-contain" loading="lazy" />
+            </span>
           </div>
+        </div>
 
-          {/* Review Cards Container */}
-          <div className="relative mt-[55px]">
-            <div className="overflow-hidden">
-              <div
-                className="flex gap-6 transition-transform duration-500 ease-in-out"
-                style={{ transform: `translateX(calc(-${page * 100}% - ${page * 24}px))` }}
-              >
-                {Array.from({ length: totalPages }).map((_, pageIndex) => {
-                  const start = pageIndex * cardsPerView;
-                  const pageReviews = reviews.slice(start, start + cardsPerView);
-
-                  return (
-                    <div
-                      key={pageIndex}
-                      className="flex gap-6 w-full flex-shrink-0"
-                    >
-                      {pageReviews.map((r, idx) => (
-                        <article
-                          key={`${r.name}-${idx}`}
-                          className={`${cardsPerView === 1 ? 'w-full' : 'flex-1'} min-w-0`}
-                        >
-                          <div className="bg-[#121212] border border-[#262626] rounded-[16px] p-6 h-full min-h-[180px] flex flex-col md:flex-row items-stretch">
-                            {/* Profile Image - Left Side */}
-                            <div className="flex-shrink-0 flex items-center justify-center mb-4 md:mb-0 md:mr-6">
-                              <img
-                                src={r.image}
-                                alt={`${r.name} profile`}
-                                className="w-20 h-20 rounded-lg object-cover bg-[#1a1a1a]"
-                                loading="lazy"
-                              />
-                            </div>
-
-                            {/* Content - Right Side */}
-                            <div className="flex flex-col justify-between flex-1 min-w-0">
-                              <div>
-                                <StarRating rating={r.rating} />
-                                <h3 className="font-barlow font-semibold text-[18px] leading-[120%] text-white mt-3">
-                                  {r.name}
-                                </h3>
-                              </div>
-                              <p className="font-inter font-normal text-[14px] leading-[180%] text-[#E6E6E6] mt-3 line-clamp-3">
-                                {r.review}
-                              </p>
-                            </div>
+        {/* Cards */}
+        <div className="relative mt-16" aria-roledescription="carousel" aria-label="Customer reviews">
+          <div className="overflow-hidden">
+            <div
+              className="flex gap-6 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
+              style={{ transform: `translateX(calc(-${page * 100}% - ${page * 24}px))` }}
+            >
+              {Array.from({ length: totalPages }).map((_, pageIndex) => {
+                const start = pageIndex * cardsPerView;
+                const pageReviews = reviews.slice(start, start + cardsPerView);
+                return (
+                  <div
+                    key={pageIndex}
+                    className="flex gap-6 w-full flex-shrink-0"
+                    aria-hidden={pageIndex !== page || undefined}
+                    inert={pageIndex !== page || undefined}
+                    role="group"
+                    aria-label={`${pageIndex + 1} of ${totalPages}`}
+                  >
+                    {pageReviews.map((r, idx) => (
+                      <article key={`${r.name}-${idx}`} className={`${cardsPerView === 1 ? 'w-full' : 'flex-1'} min-w-0`}>
+                        <figure className="relative h-full m-0 flex flex-col justify-between gap-10 p-8 md:p-10 bg-[var(--bg)] border border-[var(--line)] cut-corner">
+                          <span aria-hidden="true" className="absolute top-0 right-0 w-[40px] h-[40px] bg-[var(--brand)]" style={{ clipPath: 'polygon(0 0,100% 100%,100% 0)' }} />
+                          <div>
+                            <StarRating rating={r.rating} />
+                            <blockquote className="m-0 mt-6 text-[clamp(1.1rem,1.5vw,1.35rem)] leading-[1.5] font-[450] text-[var(--fg)]">
+                              {r.review}
+                            </blockquote>
                           </div>
-                        </article>
-                      ))}
-
-                                          </div>
-                  );
-                })}
-              </div>
+                          <figcaption className="flex items-center gap-4">
+                            <img src={r.image} alt={`${r.name} profile`} className="w-14 h-14 object-cover bg-[var(--bg-3)] slant-img" loading="lazy" width="56" height="56" />
+                            <span className="font-[700] text-[var(--fg)]" style={{ fontVariationSettings: "'wdth' 108" }}>{r.name}</span>
+                          </figcaption>
+                        </figure>
+                      </article>
+                    ))}
+                  </div>
+                );
+              })}
             </div>
           </div>
+        </div>
 
-          {/* Navigation Buttons - Below Cards */}
-          <div className="flex items-center justify-center gap-4 mt-10">
+        {/* Controls */}
+        <div className="flex items-center justify-between gap-6 mt-10">
+          <div className="flex-1 h-[2px] bg-[var(--line)] relative max-w-[420px]" aria-hidden="true">
+            <span className="absolute inset-y-0 left-0 bg-[var(--brand)] transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]" style={{ width: `${((page + 1) / totalPages) * 100}%` }} />
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="t-sm tabular-nums text-[var(--fg)]" aria-live="polite">{page + 1} / {totalPages}</span>
             <button
               type="button"
               onClick={goPrev}
               disabled={page === 0 || isAnimating}
-              className="flex items-center gap-2 px-6 py-3 bg-[#262626] hover:bg-[#363636] disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors duration-300"
               aria-label="Previous reviews"
+              className="grid place-items-center w-12 h-12 border border-[var(--line-2)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] disabled:opacity-35 disabled:pointer-events-none transition-colors"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M15 18L9 12L15 6"
-                  stroke="#fff"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span className="font-barlow font-medium text-[14px] text-white">Previous</span>
+              <ArrowLeft />
             </button>
-
-            {/* Page Indicator */}
-            <span className="font-barlow font-medium text-[14px] text-[#E6E6E6]">
-              {page + 1} / {totalPages}
-            </span>
-
             <button
               type="button"
               onClick={goNext}
               disabled={page >= totalPages - 1 || isAnimating}
-              className="flex items-center gap-2 px-6 py-3 bg-[#3B82F6] hover:bg-[#2563EB] disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors duration-300"
               aria-label="Next reviews"
+              className="grid place-items-center w-12 h-12 bg-[var(--brand)] text-white hover:bg-[var(--brand-deep)] disabled:opacity-35 disabled:pointer-events-none transition-colors"
             >
-              <span className="font-barlow font-medium text-[14px] text-white">Next</span>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M9 18L15 12L9 6"
-                  stroke="#fff"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ArrowRight />
             </button>
           </div>
         </div>

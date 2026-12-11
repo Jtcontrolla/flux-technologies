@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check } from './ui/Icons';
 
 export default function NewsletterBand() {
   const [email, setEmail] = useState('');
@@ -10,73 +12,44 @@ export default function NewsletterBand() {
   };
 
   return (
-    <section className="nb-band" aria-label="Newsletter band">
-      <div className="nb-inner">
-        <div className="nb-left">
-          <div className="nb-label">Newsletter</div>
-          <div className="nb-head">Subscribe For The Exclusive Updates</div>
+    <section className="py-[clamp(64px,8vw,112px)] border-b border-[var(--line)]" aria-labelledby="newsletter-title">
+      <div className="grid gap-10 lg:grid-cols-12 items-end">
+        <div className="lg:col-span-6">
+          <p className="t-meta">Newsletter</p>
+          <h2 id="newsletter-title" className="t-h2 mt-3 text-[clamp(1.9rem,3.4vw,3rem)] max-w-[16ch]">Subscribe For The Exclusive Updates</h2>
         </div>
 
-        <form className="nb-right" onSubmit={onSubmit}>
-          <div className="nb-form-row">
+        <form className="lg:col-span-5 lg:col-start-8" onSubmit={onSubmit}>
+          <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+          <div className="field-wrap flex items-end gap-4">
             <input
-              className="nb-input"
+              id="newsletter-email"
+              className="field flex-1"
               placeholder="Enter Your Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               type="email"
+              autoComplete="email"
               required
             />
-
-            <button className="nb-subscribe" type="submit" aria-label="Subscribe">
-              <span className="nb-subscribe-text">Subscribe</span>
-              <span className="nb-arrow" aria-hidden>
-                →
-              </span>
+            <button className="group shrink-0 flex items-center gap-2 pb-3.5 font-[700] text-[var(--fg)] hover:text-[var(--brand-text)] transition-colors" type="submit" aria-label="Subscribe">
+              <span>Subscribe</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" />
             </button>
           </div>
 
-          <label className="nb-agree">
-            <input
-              type="checkbox"
-              checked={agree}
-              onChange={(e) => setAgree(e.target.checked)}
-            />
-            <span className="nb-agree-text">
-              I agree to the{' '}
-              <a href="#privacy" className="nb-privacy">
-                Privacy Policy
-              </a>
-            </span>
-          </label>
+          <div className="relative mt-5">
+            <input id="newsletter-agree" type="checkbox" className="chip-input" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+            <label htmlFor="newsletter-agree" className="flex items-center gap-3 cursor-pointer t-sm text-[var(--fg-3)]">
+              <span className="chip-box"><Check /></span>
+              <span>
+                I agree to the{' '}
+                <Link to="/privacy-policy" className="underline underline-offset-4 hover:text-[var(--fg)]">Privacy Policy</Link>
+              </span>
+            </label>
+          </div>
         </form>
       </div>
-
-      <style>{`
-        .nb-band{ border-top:1px solid rgba(255,255,255,0.06);}
-        .nb-inner{max-width:1200px; margin:0 auto; padding:80px 80px; display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center;}
-        @media (max-width:900px){.nb-inner{padding:60px 24px; grid-template-columns:1fr;}}
-
-        .nb-left{display:flex; flex-direction:column; gap:10px;}
-        .nb-label{font-family:'Barlow',sans-serif; font-weight:500; font-size:13px; color:#fff; text-transform:uppercase;}
-        .nb-head{font-family:'Barlow',sans-serif; font-weight:700; font-size:40px; line-height:1.2; color:#fff;}
-        @media (max-width:560px){.nb-head{font-size:32px;}}
-
-        .nb-right{display:flex; flex-direction:column; justify-content:center;}
-        .nb-form-row{display:flex; align-items:flex-end; gap:18px;}
-        @media (max-width:560px){.nb-form-row{flex-direction:column; align-items:stretch;}}
-
-        .nb-input{flex:1; background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,0.25); padding:10px 0; color:#fff; font-family:'Barlow',sans-serif; outline:none;}
-        .nb-input::placeholder{color:rgba(255,255,255,0.45);}
-
-        .nb-subscribe{background:transparent; border:none; color:#fff; cursor:pointer; font-family:'Barlow',sans-serif; font-weight:600; font-size:14px; display:flex; align-items:center; gap:10px; white-space:nowrap; padding:0;}
-        .nb-arrow{font-size:18px;}
-
-        .nb-agree{margin-top:16px; display:flex; align-items:flex-start; gap:10px; font-family:'Barlow',sans-serif; color:rgba(255,255,255,0.45); font-size:13px;}
-        .nb-agree input{margin-top:3px; accent-color:#2979FF;}
-        .nb-privacy{color:rgba(255,255,255,0.45); text-decoration:underline;}
-      `}</style>
     </section>
   );
 }
-
