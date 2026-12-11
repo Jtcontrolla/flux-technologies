@@ -1,86 +1,40 @@
-import { motion } from 'framer-motion';
-import Unicus from '../assets/Unicus.png';
-import Seiya from '../assets/SFAclient.png';
-import Famous from '../assets/Famous.png';
-import Campus from '../assets/CampusMarket.png';
-import Jeropay from '../assets/Jeropay.png';
-import Flux from '../assets/partner/fluxx.png';
-import Flynn from '../assets/partner/flynnp.png';
-import TED from '../assets/partner/TEDx.png';
+import Unicus from '../assets/optimized/logo-Unicus.webp';
+import Seiya from '../assets/optimized/logo-SFAclient.webp';
+import Famous from '../assets/optimized/logo-Famous.webp';
+import Campus from '../assets/optimized/logo-CampusMarket.webp';
+import Jeropay from '../assets/optimized/logo-Jeropay.webp';
+import Flux from '../assets/optimized/logo-fluxx.webp';
+import Flynn from '../assets/optimized/logo-flynnp.webp';
+import TED from '../assets/optimized/logo-TEDx.webp';
+
+const LOGOS = [
+    { src: Unicus, alt: 'Unicus' },
+    { src: Seiya, alt: 'Seiya' },
+    { src: Famous, alt: 'Famous' },
+    { src: Campus, alt: 'Campus' },
+    { src: Jeropay, alt: 'Jeropay' },
+    { src: Flux, alt: 'Flux' },
+    { src: Flynn, alt: 'Flynn' },
+    { src: TED, alt: 'TED' },
+];
 
 export default function clients () {
-    const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
     return (
-        <section id="clients" className="lg:px-[130px] py-8 bg-[#191919]">
-            <h2 className="font-segoe font-normal text-xl leading-7 text-center text-[#3B82F6]" style={{
-                        backgroundImage: GRADIENT,
-                        WebkitBackgroundClip: 'text',
-                        backgroundClip: 'text',
-                        color: 'transparent',
-                    }}>Clients/Partners</h2>
-            <motion.div 
-                className="pt-[35px] flex flex-col lg:flex-row items-center justify-center gap-8"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.8 }}>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={Unicus} alt="Unicus" width={64}/>
-                        </div>
-                    
-                </div>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={Seiya} alt="Seiya" width={64}/>
-                        </div>
-                    
-                </div>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={Famous} alt="Famous" width={64}/>
-                        </div>
-                    
-                </div>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={Campus} alt="Campus" width={64}/>
-                        </div>
-                    
-                </div>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={Jeropay} alt="Jeropay" width={64}/>
-                        </div>
-                    
-                </div>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={Flux} alt="Flux" width={64}/>
-                        </div>
-                    
-                </div>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={Flynn} alt="TED" width={64}/>
-                        </div>
-                    
-                </div>
-                <div>
-                    
-                        <div className='flex gap-1 items-center'>
-                            <img src={TED} alt="TED" width={64}/>
-                        </div>
-                    
-                </div>
-            </motion.div>
+        <section id="clients" className="border-t border-[var(--line)] py-16 md:py-20" aria-labelledby="clients-title">
+            <div className="shell grid gap-10 lg:grid-cols-12 items-center">
+                <h2 id="clients-title" className="lg:col-span-2 t-meta text-[var(--fg)] flex items-center gap-3">
+                    <span aria-hidden="true" className="bar w-6" style={{ '--bar-h': '7px' }} />
+                    Clients/Partners
+                </h2>
+                <ul className="lg:col-span-10 grid grid-cols-4 sm:grid-cols-8 gap-px bg-[var(--line)] border border-[var(--line)]">
+                    {LOGOS.map((l) => (
+                        <li key={l.alt} className="group grid place-items-center aspect-square bg-white">
+                            <img src={l.src} alt={l.alt} width={64} height={64} loading="lazy" decoding="async"
+                                 className="w-[56%] h-auto object-contain grayscale opacity-70 transition duration-500 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110" />
+                        </li>
+                    ))}
+                </ul>
+            </div>
         </section>
     )
 }

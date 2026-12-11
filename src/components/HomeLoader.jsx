@@ -1,108 +1,81 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import FluxMark from '../assets/fluxlogo.png';
+import { useRef, useState } from 'react';
+import FluxMark from './ui/FluxMark';
+import { gsap, useGsap } from '../lib/gsap';
 
-const COLORS = {
-  bg: '#000000',
-  glow: 'rgba(155, 89, 255, 0.08)',
-};
+export const LOADER_EXIT_EVENT = 'flux:loader-exit';
 
+/**
+ * Home intro: the three pieces of the mark assemble along their own axes,
+ * a counter runs, then a slanted curtain lifts to reveal the page.
+ * Fires LOADER_EXIT_EVENT as the curtain starts so the hero can chain on it.
+ */
 export default function HomeLoader({ onDone }) {
+  const ref = useRef(null);
   const [visible, setVisible] = useState(true);
-  const [showExitCurtain, setShowExitCurtain] = useState(false);
 
-  useEffect(() => {
-    const prev = document.body.style.overflow;
+  useGsap(() => {
+    const el = ref.current;
+    const root = document.documentElement;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    root.dataset.loading = 'true';
 
-    const tExit = setTimeout(() => {
-      setShowExitCurtain(true);
-    }, 2800);
-
-    const tFinish = setTimeout(() => {
+    const finish = () => {
+      document.body.style.overflow = prevOverflow || '';
+      delete root.dataset.loading;
       setVisible(false);
-      document.body.style.overflow = prev || '';
       onDone?.();
-    }, 3200);
+    };
+    const exit = () => window.dispatchEvent(new Event(LOADER_EXIT_EVENT));
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      const tl = gsap.timeline({ onComplete: finish });
+      tl.to(el, { autoAlpha: 0, duration: 0.4, delay: 0.5, onStart: exit });
+      return () => { tl.kill(); document.body.style.overflow = prevOverflow || ''; delete root.dataset.loading; };
+    }
+
+    const top = el.querySelector('[data-mark="top"]');
+    const stem = el.querySelector('[data-mark="stem"]');
+    const fold = el.querySelector('[data-mark="fold"]');
+    const counter = el.querySelector('[data-counter]');
+    const count = { v: 0 };
+
+    const tl = gsap.timeline({ onComplete: finish });
+    tl.set([top, stem, fold], { transformOrigin: '50% 50%' })
+      .from(top, { x: -520, y: 300, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 0.15)
+      .from(stem, { x: -300, y: 520, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 0.3)
+      .from(fold, { x: 600, autoAlpha: 0, duration: 1.0, ease: 'expo.out' }, 0.5)
+      .to(count, { v: 100, duration: 1.5, ease: 'power2.inOut', onUpdate: () => { counter.textContent = String(Math.round(count.v)).padStart(3, '0'); } }, 0.1)
+      .from(el.querySelectorAll('[data-word]'), { yPercent: 110, duration: 0.9, stagger: 0.06, ease: 'expo.out' }, 0.55)
+      .to(el.querySelector('[data-stage]'), { scale: 0.9, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 2.0)
+      .add(exit, 2.15)
+      .to(el, { clipPath: 'polygon(0 0, 100% 0, 100% 0%, 0 0%)', duration: 0.85, ease: 'expo.inOut' }, 2.15);
 
     return () => {
-      clearTimeout(tExit);
-      clearTimeout(tFinish);
-      document.body.style.overflow = prev || '';
+      tl.kill();
+      document.body.style.overflow = prevOverflow || '';
+      delete root.dataset.loading;
     };
-  }, [onDone]);
+  }, ref);
+
+  if (!visible) return null;
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          key="home-loader"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.2 } }}
-          transition={{ duration: 0.1 }}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 9999,
-            background: COLORS.bg,
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: `radial-gradient(circle at 50% 50%, ${COLORS.glow} 0%, rgba(155,89,255,0) 60%)`,
-              zIndex: 0,
-            }}
-          />
-
-          <motion.div
-            style={{
-              zIndex: 1,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            initial={{ scale: 0.92, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
-          >
-            <motion.img
-              src={FluxMark}
-              alt="Flux"
-              style={{ width: 'clamp(72px, 12vw, 116px)', height: 'auto', objectFit: 'contain' }}
-              initial={{ rotate: 0 }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, ease: 'easeOut', delay: 0.35 }}
-            />
-          </motion.div>
-
-          {/* Exit curtain */}
-          <AnimatePresence>
-            {showExitCurtain && (
-              <motion.div
-                key="curtain"
-                initial={{ y: '100%' }}
-                animate={{ y: '-100%' }}
-                exit={{ y: '-100%' }}
-                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: COLORS.bg,
-                  zIndex: 3,
-                }}
-              />
-            )}
-          </AnimatePresence>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      ref={ref}
+      role="status"
+      aria-label="Loading Flux Creative Technologies"
+      className="fixed inset-0 z-[9999] grid place-items-center bg-[#070A14] text-white"
+      style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' }}
+    >
+      <div data-stage className="flex flex-col items-center">
+        <FluxMark variant="mono" className="w-[clamp(88px,12vw,132px)] h-auto overflow-visible" title="" aria-hidden="true" />
+        <div className="mt-8 overflow-hidden flex gap-[0.4em] text-[13px] font-semibold tracking-[0.18em]" style={{ fontVariationSettings: "'wdth' 120" }}>
+          {['FLUX', 'CREATIVE', 'TECHNOLOGIES'].map((w) => <span key={w} data-word className="inline-block">{w}</span>)}
+        </div>
+      </div>
+      <span data-counter className="absolute bottom-6 right-6 md:bottom-10 md:right-10 text-[clamp(2.5rem,6vw,5rem)] font-[800] leading-none tabular-nums text-white/15" style={{ fontVariationSettings: "'wdth' 125" }} aria-hidden="true">000</span>
+    </div>
   );
 }
-

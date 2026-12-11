@@ -1,9 +1,6 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
-import FAQImage from '../assets/process-image.png';
-import Squares from '../assets/Squares.png';
-import PlusIcon from '../assets/plus-icon.svg';
-import XIcon from '../assets/x-mark.svg';
+import { useRef, useState } from 'react';
+import { Plus } from './ui/Icons';
+import { useScrollReveals } from '../lib/gsap';
 
 const faqs = [
     {
@@ -49,85 +46,62 @@ const faqs = [
 ]
 
 export default function FAQ () {
-
+    const ref = useRef(null);
     const [openIndex, setOpenIndex] = useState(null);
+    useScrollReveals(ref);
 
     const toggleFAQ = (index) => {
         setOpenIndex(openIndex === index ? null : index);
     };
 
-
     return (
-        <section id="faq" className="bg-[#191919] px-6 lg:px-[81px]">
-            <div className="border border-[#262626]">
-                <div
-                    className="relative flex flex-col justify-center items-center lg:px-[300px] py-[120px] gap-3.5"
-                    style={{
-                        backgroundImage: `url(${Squares}), url(${FAQImage})`,
-                        backgroundRepeat: 'repeat, no-repeat',
-                        backgroundPosition: 'top left, center',
-                        backgroundSize: '32px, cover',
-                        backgroundAttachment: 'fixed, fixed',
-                        backgroundBlendMode: 'normal',
-                        opacity: 1,
-                    }}>
-                    <div className="absolute inset-0 bg-black/40 z-0" />
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: false, amount: 0.3 }}
-                        transition={{ duration: 0.8 }}
-                        className="z-10 flex flex-col items-center text-center w-full max-w-[800px] p-3.5">
-                        <h2 className='font-barlow font-semibold text-[20px] lg:text-[24px] leading-[100%] text-white'>
-                            Frequently Asked Question
-                        </h2>
-                        <p className='font-barlow font-normal text-[16px] lg:text-[20px] leading-6 -tracking-[0.6%] text-[#E6E6E6] mt-3.5'>
-                            Still you have any questions? Contact our Team via any of Our Platform
-                        </p>
-                    </motion.div>
-                </div>1
-                <div className="columns-1 lg:columns-2 gap-x-0 py-[80px]">
-                    {faqs.map((faq, index) => (
-                        <motion.div
-                            key={faq.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="break-inside-avoid border border-[#262626] py-[30px] px-[50px]">
-                            <div
-                            className={`flex gap-[20px] justify-between items-center cursor-pointer
-                                ${openIndex === index ? 'text-[#3B82F6]' : 'text-white hover:text-[#3B82F6]'}`}
-                                onClick={() => toggleFAQ(index)}>
-                                <div className='relative group p-[1px] rounded-lg bg-gradient-to-b from-[#2E2E2E] to-transparent'>
-                                    <div className="rounded-lg p-5 bg-gradient-to-b from-[#242424] to-transparent">
-                                        <h3 className="font-barlow font-semibold text-[18px] leading-[150%] text-inherit">
-                                            0<span>{index + 1}</span>
-                                        </h3>
+        <section id="faq" ref={ref} className="section" aria-labelledby="faq-title">
+            <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
+                <div className="lg:col-span-4">
+                    <div className="lg:sticky lg:top-[calc(var(--nav-h)+40px)]">
+                        <h2 id="faq-title" data-split className="t-h2">Frequently Asked Question</h2>
+                        <p data-reveal className="t-body mt-6 max-w-[34ch]">Still you have any questions? Contact our Team via any of Our Platform</p>
+                    </div>
+                </div>
+
+                <div data-reveal-group className="lg:col-span-8 border-t border-[var(--line-2)]">
+                    {faqs.map((faq, index) => {
+                        const open = openIndex === index;
+                        return (
+                            <div key={faq.id} className="border-b border-[var(--line-2)]">
+                                <h3 className="m-0">
+                                    <button
+                                        type="button"
+                                        id={`faq-q-${faq.id}`}
+                                        aria-expanded={open}
+                                        aria-controls={`faq-a-${faq.id}`}
+                                        onClick={() => toggleFAQ(index)}
+                                        className="group w-full flex items-start justify-between gap-8 py-7 text-left cursor-pointer"
+                                    >
+                                        <span className={`text-[clamp(1.1rem,1.6vw,1.4rem)] font-[600] leading-[1.3] tracking-[-0.01em] transition-colors duration-300 ${open ? 't-brand' : 'text-[var(--fg)] group-hover:text-[var(--brand-text)]'}`} style={{ fontVariationSettings: "'wdth' 104" }}>
+                                            {faq.question}
+                                        </span>
+                                        <span className={`shrink-0 grid place-items-center w-10 h-10 border transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${open ? 'bg-[var(--brand)] border-[var(--brand)] text-white rotate-[135deg]' : 'border-[var(--line-2)] text-[var(--fg)] group-hover:border-[var(--brand-text)]'}`}>
+                                            <Plus className="w-4 h-4" />
+                                        </span>
+                                    </button>
+                                </h3>
+                                <div
+                                    id={`faq-a-${faq.id}`}
+                                    role="region"
+                                    aria-labelledby={`faq-q-${faq.id}`}
+                                    className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)]"
+                                    style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
+                                >
+                                    <div className="overflow-hidden" inert={!open || undefined}>
+                                        <p className={`t-body pb-8 pr-16 transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'}`}>
+                                            {faq.answer}
+                                        </p>
                                     </div>
                                 </div>
-                                <h3 className="font-barlow font-medium text-[18px] leading-[100%] text-inherit">
-                                    {faq.question}
-                                </h3>
-                                <img
-                                src={openIndex === index ? XIcon : PlusIcon}
-                                alt="Toggle Icon"
-                                className="w-6 h-6" />
                             </div>
-                            <AnimatePresence mode='wait'>
-                                {openIndex === index && (
-                                    <motion.p 
-                                        key="answer"
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: 'auto' }}
-                                        exit={{ opacity: 0, height: 0 }}
-                                        transition={{ duration: 0.5, ease: 'easeInOut' }}
-                                        className="font-barlow font-normal text-[16px] leading-6 text-[#E6E6E6] mt-5">
-                                        {faq.answer}
-                                    </motion.p>
-                                )}
-                            </AnimatePresence>
-                        </motion.div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </section>

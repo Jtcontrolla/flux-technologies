@@ -1,179 +1,140 @@
-import { motion } from "framer-motion";
+import { useRef } from 'react';
+import CEO from '../assets/optimized/team/CEO.webp';
+import FoundersNote from '../assets/docs/Founder’s Note.pdf?url';
+import Button from './ui/Button';
+import { ArrowUpRight } from './ui/Icons';
+import { gsap, useGsap, useScrollReveals, MOTION_OK, SplitText } from '../lib/gsap';
 
-import CEO from "../assets/team/CEO.jpg";
-
-
-
+const services = [
+  {
+    id: 1,
+    title: "Design",
+    desc: "We design digital experiences that feel effortless to use and impossible to ignore. Every interface we craft is built around one question, what does the user actually need? The answer drives everything.",
+  },
+  {
+    id: 2,
+    title: "Engineering",
+    desc: "We build what we design and we build it properly. Scalable, clean, and resilient code that performs under pressure and grows with your business. No shortcuts. No technical debt passed on to you.",
+  },
+  {
+    id: 3,
+    title: "Project Management",
+    desc: "Every project at Flux has a clear owner, a clear timeline, and clear communication. You always know where things stand. No chasing updates. No surprises at the end.",
+  },
+  {
+    id: 4,
+    title: "Collaboration",
+    desc: "We don't disappear after the brief. We work alongside you, sharing progress, taking feedback, and adjusting as the product evolves. Your input isn't a formality. It shapes the final product.",
+  },
+  {
+    id: 5,
+    title: "Client-Centric Approach",
+    desc: "We take on a small number of clients at a time because every business we work with deserves our full attention. We learn your industry, understand your users, and build with your growth in mind.",
+  },
+  {
+    id: 6,
+    title: "Driving Success",
+    desc: "From early-stage startups to growing enterprises across Nigeria, Africa, and beyond we measure our success by one thing only. Did it work for you? That question keeps our standards exactly where they need to be.",
+  },
+];
 
 export default function About() {
+  const ref = useRef(null);
+  useScrollReveals(ref);
 
-    const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
-    const services = [
-        {
-            id: 1,
-            title: "Design",
-            desc: "We design digital experiences that feel effortless to use and impossible to ignore. Every interface we craft is built around one question, what does the user actually need? The answer drives everything.",
-        },
-        {
-            id: 2,
-            title: "Engineering",
-            desc: "We build what we design and we build it properly. Scalable, clean, and resilient code that performs under pressure and grows with your business. No shortcuts. No technical debt passed on to you.",
-        },
-        {
-            id: 3,
-            title: "Project Management",
-            desc: "Every project at Flux has a clear owner, a clear timeline, and clear communication. You always know where things stand. No chasing updates. No surprises at the end.",
-        },
-        {
-            id: 4,
-            title: "Collaboration",
-            desc: "We don't disappear after the brief. We work alongside you, sharing progress, taking feedback, and adjusting as the product evolves. Your input isn't a formality. It shapes the final product.",
-        },
-        {
-            id: 5,
-            title: "Client-Centric Approach",
-            desc: "We take on a small number of clients at a time because every business we work with deserves our full attention. We learn your industry, understand your users, and build with your growth in mind.",
-        },
-        {
-            id: 6,
-            title: "Driving Success",
-            desc: "From early-stage startups to growing enterprises across Nigeria, Africa, and beyond we measure our success by one thing only. Did it work for you? That question keeps our standards exactly where they need to be.",
-        },
-    ];
+  // The opening statement fills in word by word as it scrolls through.
+  useGsap((_, mm) => {
+    mm.add(MOTION_OK, () => {
+      const el = ref.current.querySelector('[data-scrub-text]');
+      const split = SplitText.create(el, { type: 'words' });
+      gsap.fromTo(split.words, { opacity: 0.16 }, {
+        opacity: 1,
+        stagger: 0.1,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true },
+      });
+    });
+  }, ref);
 
-    return (
-        <motion.section 
-            id="about" 
-            className="bg-[#191919] px-6 md:px-10 lg:px-[81px]"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ staggerChildren: 0.15 }}>
-            <div className="flex flex-col lg:flex-row justify-between border-b border-r border-l border-[#262626] px-2.5 gap-10">
+  return (
+    <section id="about" ref={ref} className="section" aria-labelledby="about-title">
+      <div className="shell">
+        <div className="grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
+          <h2 id="about-title" data-reveal className="lg:col-span-3 self-start t-meta text-[var(--fg)] text-[var(--fs-sm)] pt-4 flex items-center gap-3">
+            <span aria-hidden="true" className="bar w-7" style={{ '--bar-h': '8px' }} />
+            About Us
+          </h2>
 
-                    <motion.div 
-                        className="flex flex-col lg:w-[100%]"
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}>
-                        <h2 className="font-barlow font-semibold text-[16px] mt-[70px] md:text-3xl leading-[150%] tracking-normal text-white text-left bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent">
-                            About Us
-                        </h2>
-                        <p className='mt-5 font-barlow font-normal text-[16px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A]'>
-                            Flux Creative Technologies is a product and engineering company building digital products with founders, businesses, and teams shaping meaningful solutions.
+          <div className="lg:col-span-9">
+            <p data-scrub-text className="text-[clamp(1.75rem,3.6vw,3.4rem)] leading-[1.08] font-[650] tracking-[-0.025em] text-[var(--fg)]" style={{ fontVariationSettings: "'wdth' 106" }}>
+              Flux Creative Technologies is a product and engineering company building digital products with founders, businesses, and teams shaping meaningful solutions.
+            </p>
 
-                            We embed into your vision as designers, engineers, and strategic partners and we stay until the product is right.
-
-                           We bring senior-level thinking, sharp design instincts, and full accountability to every engagement. We work with Nigerian businesses, African founders, and global teams building products that matter across emerging and global markets.
-
-                            We are a remote-first company, currently building from Delta State, Nigeria, with a strategic focus and growing presence within Lagos’ tech ecosystem.
-
-                            We intentionally take on a small number of clients at a time. Great work requires attention. Attention requires focus.
-                        </p>
-
-                        <div className="mt-6">
-                            <a
-                                href="/about"
-                                className="inline-flex items-center justify-center lg:mb-[30px] px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out"
-                                style={{
-                                    background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
-                                    borderRadius: 0,
-                                }}
-                            >
-                                Read More
-                            </a>
-                        </div>
-                    </motion.div>
-                    <motion.div 
-                        className='flex flex-col lg:mt-30 lg:w-[80%] sm:mt-20 mt-10'
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}>
-                        <div className='flex items-center gap-5'>
-                            <img src={CEO} alt="CEO Image" className="w-[42px] h-[42px] md:w-24 md:h-24 object-cover rounded-full" />
-                            <div className='flex flex-col'>
-                                <h3 className='font-barlow font-semibold text-[18px] md:text-[20px] text-white leading-[150%]'>
-                                    Timothy-J M. Miyenseigha
-                                </h3>
-                                <p className='font-barlow font-semibold text-[13px] md:text-[18px] text-[#A2A0A0] mt-2'>
-                                    Founder & CEO
-                                </p>
-                            </div>
-                        </div>
-                        <p className='font-barlow font-normal text-[16px] md:text-[18px] leading-[150%] -tracking-[0.6%] text-[#98989A] mt-4'>
-                            I started this company with a clear mission to connect forward-thinking businesses with smart, scalable digital solutions.
-                            Our goal is to drive real impact through technology that evolves with the needs of modern enterprises.
-                        </p>
-
-                        <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
-                            <a
-                                href="../assets/docs/Founder’s Note.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                download
-                                className="inline-flex items-center mb-[30px] md:mb-[30px] justify-center px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out"
-                                style={{
-                                    background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
-                                    borderRadius: 0,
-                                }}
-                            >
-                                Read/download Founders Note
-                            </a>
-                        </div>
-                    </motion.div>
-                
-            </div>
-
-            <div className='border-b border-r border-l border-[#262626]'>
-                <motion.h2 
-                    className='font-barlow mt-[40px] font-semibold text-[20px] lg:text-[20px] leading-[100%] text-white px-2.5 lg:ml-[35px] pt-2  bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] bg-clip-text text-transparent'
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}>
-                    What We Do
-                </motion.h2>
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 border-t border-[#262626] my-20 px-2.5 lg:px-[35px]'>
-                    {services.map((item, index) => (
-                        <motion.div
-                            key={item.id}
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: index * 0.15, duration: 0.6, ease: "easeOut" }}
-                            viewport={{ once: false, amount: 0.2 }}
-                            className='flex flex-col'>
-                            <div className='flex flex-col lg:flex-row gap-3.5 items-center'>
-                                <p className='font-barlow font-semibold text-[30px] leading-[100%] text-[#3B82F6]/60' 
-                                style={{
-                                    backgroundImage: GRADIENT,
-                                    WebkitBackgroundClip: 'text',
-                                    backgroundClip: 'text',
-                                    color: 'transparent',
-                                }}>
-                                    0{item.id}
-                                </p>
-                                <p className='font-barlow font-semibold text-[20px] leading-[150%] text-[#3B82F6]/60 border-b border-[#262626] pb-[26px] text-center lg:text-left' 
-                                style={{
-                                    backgroundImage: GRADIENT,
-                                    WebkitBackgroundClip: 'text',
-                                    backgroundClip: 'text',
-                                    color: 'transparent',
-                                }}>
-                                    {item.title}
-                                </p>
-                            </div>
-                            <p className='font-inter font-normal text-[16px] leading-[150%] text-[#98989A] mt-[50px]'>
-                                {item.desc}
-                            </p>
-                        </motion.div>
-                    ))}
+            <div className="mt-14 grid gap-10 md:grid-cols-2">
+              <p data-reveal className="t-body">
+                We embed into your vision as designers, engineers, and strategic partners and we stay until the product is right.
+                {' '}We bring senior-level thinking, sharp design instincts, and full accountability to every engagement. We work with Nigerian businesses, African founders, and global teams building products that matter across emerging and global markets.
+              </p>
+              <div data-reveal="0.1">
+                <p className="t-body">
+                  We are a remote-first company, currently building from Delta State, Nigeria, with a strategic focus and growing presence within Lagos’ tech ecosystem.
+                </p>
+                <p className="t-body mt-4 text-[var(--fg)] font-[600]">
+                  We intentionally take on a small number of clients at a time. Great work requires attention. Attention requires focus.
+                </p>
+                <div className="mt-8">
+                  <Button to="/about" variant="ghost">Read More</Button>
                 </div>
-                <motion.div 
-                    className="relative"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.6 }}>
-                </motion.div>
+              </div>
             </div>
-        </motion.section>
-    );
+          </div>
+        </div>
+
+        {/* Founder */}
+        <div className="mt-[clamp(80px,10vw,150px)] grid gap-10 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-5">
+            <div data-clip className="max-w-[520px]">
+              <div className="media-frame aspect-[4/5] slant-img">
+                <img src={CEO} alt="Timothy-J M. Miyenseigha, Founder & CEO of Flux Creative Technologies" loading="lazy" decoding="async" width="760" height="760" data-parallax="10" className="scale-[1.12]" />
+              </div>
+            </div>
+          </div>
+          <figure className="lg:col-span-6 lg:col-start-7 m-0">
+            <svg aria-hidden="true" viewBox="0 0 60 40" className="w-14 h-auto text-[var(--brand)] mb-8"><path fill="currentColor" d="M10 0h18L18 40H0zM42 0h18L50 40H32z" /></svg>
+            <blockquote data-reveal className="m-0 text-[clamp(1.35rem,2.3vw,2rem)] leading-[1.3] font-[500] tracking-[-0.012em] text-[var(--fg)]">
+              I started this company with a clear mission to connect forward-thinking businesses with smart, scalable digital solutions.
+              Our goal is to drive real impact through technology that evolves with the needs of modern enterprises.
+            </blockquote>
+            <figcaption data-reveal className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--line-2)] pt-6">
+              <span>
+                <span className="block text-[1.15rem] font-[700] text-[var(--fg)]" style={{ fontVariationSettings: "'wdth' 110" }}>Timothy-J M. Miyenseigha</span>
+                <span className="block t-sm text-[var(--fg-3)] mt-1">Founder & CEO</span>
+              </span>
+              <a href={FoundersNote} target="_blank" rel="noopener noreferrer" download className="link-u t-sm">
+                Read/download Founders Note <ArrowUpRight />
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+
+        {/* What we do */}
+        <div className="mt-[clamp(96px,12vw,180px)]">
+          <h2 data-split className="t-h2 max-w-[12ch]">What We Do</h2>
+          <ul className="mt-14 border-t border-[var(--line-2)]">
+            {services.map((item) => (
+              <li key={item.id} data-reveal className="group relative border-b border-[var(--line-2)] overflow-hidden">
+                <span aria-hidden="true" className="absolute inset-0 bg-[var(--brand)] origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" style={{ clipPath: 'polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%)' }} />
+                <div className="relative grid gap-4 md:grid-cols-12 md:gap-10 py-8 md:py-10 transition-colors duration-500 group-hover:text-white">
+                  <h3 className="md:col-span-5 t-h3 text-inherit group-hover:text-white transition-[font-variation-settings,color] duration-700" style={{ color: 'inherit' }}>
+                    <span className="inline-block group-hover:translate-x-3 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]">{item.title}</span>
+                  </h3>
+                  <p className="md:col-span-7 t-body text-[var(--fg-2)] group-hover:text-white/85 transition-colors duration-500 max-w-[60ch]">{item.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
 }

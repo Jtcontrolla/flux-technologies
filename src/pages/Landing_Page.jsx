@@ -85,7 +85,6 @@ export default function LandingPage() {
   <link rel="canonical" href="https://fluxcreativetech.com" />
 </Helmet>
             <Hero />
-
             <About />
             <Service />
             <Process />

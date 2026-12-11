@@ -1,38 +1,48 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
+import { FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import Team1 from "../assets/optimized/team/David1.webp";
+import Team2 from "../assets/optimized/team/Daisy1.webp";
+import Team3 from "../assets/optimized/team/Ella1.webp";
+import Team4 from "../assets/optimized/team/John1.webp";
+import Team5 from "../assets/optimized/team/Melody1.webp";
+import Team6 from "../assets/optimized/team/Amarachi1.webp";
+import Team7 from "../assets/optimized/team/Aminat1.webp";
+import Team8 from "../assets/optimized/team/CEO.webp";
+import Team9 from "../assets/optimized/team/DavidClev.webp";
+import Team10 from "../assets/optimized/team/Dominic1.webp";
+import Team11 from "../assets/optimized/team/Ifeanyi.webp";
+import { useScrollReveals } from "../lib/gsap";
 
-import { motion } from "framer-motion";
-import Team1 from "../assets/team/David1.png";
-import Team2 from "../assets/team/Daisy1.png";
-import Team3 from "../assets/team/Ella1.png";
-import Team4 from "../assets/team/John1.png";
-import Team5 from "../assets/team/Melody1.png";
-import Team6 from "../assets/team/Amarachi1.png";
-import Team7 from "../assets/team/Aminat1.png";
-import Team8 from "../assets/team/CEO.jpg";
-import Team9 from "../assets/team/DavidClev.png";
-import Team10 from "../assets/team/Dominic1.png";
-import Team11 from "../assets/team/Ifeanyi.png";
-
-
+// A profile link must point at a profile. The data currently holds bare
+// homepages ("https://www.linkedin.com/") as placeholders; those are not
+// rendered, so no card claims to link to a person's profile when it doesn't.
+// Replace them with real profile URLs and the icons appear automatically.
+function isProfileUrl(href) {
+  try {
+    return new URL(href).pathname.replace(/\/+$/, '') !== '';
+  } catch {
+    return false;
+  }
+}
 
 function SocialIcon({ href, label, children }) {
-  if (!href) return null;
+  if (!href || !isProfileUrl(href)) return null;
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="group inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/0 backdrop-blur transition duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#4F8CFF]/70"
+      className="grid place-items-center w-9 h-9 border border-[var(--line-2)] text-[var(--fg-2)] hover:bg-[var(--brand)] hover:border-[var(--brand)] hover:text-white transition-colors duration-300"
     >
-      <span className="text-white/80 transition duration-300 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-[linear-gradient(135deg,#4F8CFF_0%,#7B61FF_50%,#FF4FD8_100%)]">
-        {children}
-      </span>
+      {children}
     </a>
   );
 }
 
 export default function Team() {
+  const ref = useRef(null);
+  useScrollReveals(ref);
   const team = useMemo(() => {
     // Explicit mapping (simple + predictable). No filename parsing.
     // NOTE: you only have 6 images right now, but you want 12 logical members.
@@ -169,103 +179,52 @@ export default function Team() {
   }, []);
 
   return (
-    <section aria-labelledby="flux-team-title" className="relative overflow-hidden bg-[#050505]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[-180px] top-[90px] h-[260px] w-[260px] rounded-full bg-gradient-to-br from-[#4F8CFF] via-[#7B61FF] to-[#FF4FD8] opacity-15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-220px] top-[50px] h-[300px] w-[300px] rounded-full bg-gradient-to-br from-[#4F8CFF] via-[#7B61FF] to-[#FF4FD8] opacity-10 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center"
-        >
-          <p className="mx-auto w-fit rounded-full border border-white/10 bg-white/0 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-white/80 backdrop-blur">
-            OUR TEAM
-          </p>
-
-          <h2
-            id="flux-team-title"
-            className="mt-6 font-barlow text-3xl font-700 tracking-tight text-white sm:text-4xl md:text-5xl"
-          >
-            Meet the Team Behind Flux
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-3xl font-inter text-base font-400 leading-relaxed text-[#B8B8B8] sm:text-lg">
+    <section id="team" ref={ref} aria-labelledby="flux-team-title" className="section bg-[var(--bg-2)] border-y border-[var(--line)] scroll-mt-[var(--nav-h)]">
+      <div className="shell">
+        <div className="grid gap-8 lg:grid-cols-12 items-end">
+          <div className="lg:col-span-7">
+            <p className="t-meta">OUR TEAM</p>
+            <h2 id="flux-team-title" data-split className="t-h2 mt-5">Meet the Team Behind Flux</h2>
+          </div>
+          <p data-reveal className="lg:col-span-5 t-body">
             A multidisciplinary team of designers, developers, strategists, educators, and innovators building impactful digital experiences and empowering the next generation of tech talent.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="mt-12">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {team.map((member, index) => (
-              <motion.article
-                key={member.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-90px" }}
-                transition={{ duration: 0.55, ease: "easeOut", delay: index * 0.1 }}
-                className="group relative"
-              >
-                <div className="relative h-full rounded-2xl border border-white/8 bg-white/3 p-5 backdrop-blur transition duration-500 group-hover:-translate-y-2 group-hover:scale-[1.02]">
-                  <div className="overflow-hidden rounded-xl border border-white/10 bg-[#12051F]/40">
-                    <div className="relative">
-                      <img
-                        src={member.image}
-                        alt={`${member.name} profile`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full aspect-[1/1] object-cover transition duration-700 will-change-transform group-hover:scale-110"
-                      />
-
-                      {/* Gradient edge accent */}
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"
-                        style={{
-                          background:
-                            "linear-gradient(135deg, rgba(79,140,255,0.18) 0%, rgba(123,97,255,0.12) 50%, rgba(255,79,216,0.16) 100%)",
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="mt-5 text-left">
-                    <h3 className="font-barlow text-lg font-700 text-white">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1 font-inter text-sm font-600 text-white/70">{member.role}</p>
-                    <p className="mt-3 font-inter text-sm leading-relaxed text-[#B8B8B8]">
-                      {member.bio}
-                    </p>
-
-                    <div className="mt-5 mr-13 flex items-center gap-3">
-                      <div className="flex-1" />
-                      <SocialIcon href={member.social.linkedin} label={`${member.name} on LinkedIn`}>
-                        <span aria-hidden="true" className="text-white/80 group-hover:text-transparent">in</span>
-                      </SocialIcon>
-                      <SocialIcon href={member.social.x} label={`${member.name} on X (Twitter)`}>
-                        <span aria-hidden="true" className="text-white/80 group-hover:text-transparent">x</span>
-                      </SocialIcon>
-
-                    </div>
+        <ul data-reveal-group className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-14 list-none m-0 p-0">
+          {team.map((member, index) => (
+            <li key={member.id} className={`group ${index % 4 === 1 ? 'xl:translate-y-12' : ''} ${index % 4 === 3 ? 'xl:translate-y-12' : ''}`}>
+              <article>
+                <div className="media-frame aspect-[4/5] slant-img">
+                  <img
+                    src={member.image}
+                    alt={`${member.name} profile`}
+                    loading="lazy"
+                    decoding="async"
+                    width="760"
+                    height="950"
+                    className="grayscale-[35%] transition duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:grayscale-0 group-hover:scale-[1.06]"
+                  />
+                  <span aria-hidden="true" className="absolute left-0 right-0 bottom-0 h-1.5 bg-[var(--brand)] origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100" />
+                </div>
+                <div className="mt-5">
+                  <h3 className="text-[1.15rem] font-[700] text-[var(--fg)] m-0" style={{ fontVariationSettings: "'wdth' 108" }}>{member.name}</h3>
+                  <p className="t-sm t-brand font-[600] mt-1">{member.role}</p>
+                  <p className="t-sm mt-3">{member.bio}</p>
+                  <div className="mt-5 flex items-center gap-2">
+                    <SocialIcon href={member.social.linkedin} label={`${member.name} on LinkedIn`}>
+                      <FaLinkedinIn className="w-3.5 h-3.5" />
+                    </SocialIcon>
+                    <SocialIcon href={member.social.x} label={`${member.name} on X (Twitter)`}>
+                      <FaXTwitter className="w-3.5 h-3.5" />
+                    </SocialIcon>
                   </div>
                 </div>
-
-
-              </motion.article>
-            ))}
-          </div>
-        </div>
+              </article>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
-

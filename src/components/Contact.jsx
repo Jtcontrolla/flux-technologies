@@ -1,15 +1,15 @@
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
-import Squares from '../assets/Squares.png';
-import ContactImage from '../assets/contact-image.png'
-import Logo from '../assets/flux_small_logo.svg';
-import Tick from '../assets/Tick.svg'
+import Button from './ui/Button';
+import { Check } from './ui/Icons';
+import { useScrollReveals } from '../lib/gsap';
 
 export default function Contact () {
   const form = useRef();
+  const sectionRef = useRef(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [error, setError] = useState(null);
+  useScrollReveals(sectionRef);
 
   // Budget & Currency
   const [currency, setCurrency] = useState('USD');
@@ -23,17 +23,6 @@ export default function Contact () {
   const step = 100;
   const max = currencyMax[currency];
 
-  // Color Constants
-  const BG = '#191919';
-  const DIVIDER = 'rgba(255,255,255,0.10)';
-  const CARD_BG = 'rgba(255,255,255,0.03)';
-  const CARD_BORDER = 'rgba(255,255,255,0.08)';
-  const LABEL_TEXT = 'rgba(255,255,255,0.50)';
-  const BODY_TEXT = 'rgba(255,255,255,0.70)';
-  const SUBLINE_TEXT = 'rgba(255,255,255,0.60)';
-  const FEATURE_TEXT = 'rgba(255,255,255,0.70)';
-  const GRADIENT = 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)';
-
   // Currency conversion effect
   useEffect(() => {
     if (currency !== prevCurrency) {
@@ -45,6 +34,7 @@ export default function Contact () {
       setMaxBudget(prev => Math.round(prev * conversionFactor));
       setPrevCurrency(currency);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currency]);
 
   const handleMinChange = (e) => {
@@ -102,312 +92,156 @@ export default function Contact () {
     }
   };
 
+  const minPct = (minBudget / max) * 100;
+  const maxPct = (maxBudget / max) * 100;
+
   return (
-    <section id="contact" className="bg-[#191919] px-6 lg:px-[81px]">
-      <div className="border border-[#262626]">
-        {/* Contact Form */}
-        <div className="lg:px-[134px]">
-          <div className="lg:p-20 p-1.5 border border-[#262626]">
-            <form ref={form} onSubmit={handleSubmit} className="flex flex-col gap-y-10">
-
-              {/* Full Name & Email */}
-              <motion.div 
-                className="flex flex-col lg:flex-row justify-evenly gap-10"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.8 }}>
-                <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
-                  <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Full Name</label>
-                  <input type="text" name="full_name" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" required/>
-                </div>
-                <div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full">
-                  <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Email</label>
-                  <input type="email" name="from_email" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" required/>
-                </div>
-              </motion.div>
-
-              {/* Reason for Contact */}
-              <motion.div 
-                className="flex flex-col gap-10 rounded-xl border border-[#262626] p-10 bg-[#242424]/50 w-full"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.8 }}>
-                <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Why are you contacting us?</label>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-6 gap-x-2.5">
-                  {[
-                    { id: 'service1', label: 'Web Design & Development', value: 'Web' },
-                    { id: 'service2', label: 'Collaboration', value: 'Collaboration' },
-                    { id: 'service3', label: 'Mobile App Design & Development', value: 'Mobile' },
-                    { id: 'service4', label: 'Project Management', value: 'Project' },
-                    { id: 'service5', label: 'Tech Consulting', value: 'Tech' },
-                    { id: 'service6', label: 'Others', value: 'Others' },
-                  ].map((item) => (
-                    <div key={item.id} className="flex items-center gap-2.5">
-                      <input type="checkbox" id={item.id} name="reason_contact" value={item.value} className="hidden"/>
-                      <label htmlFor={item.id} className="flex items-center gap-2.5 cursor-pointer text-white font-barlow text-lg leading-[150%]">
-                        <span className="custom-checkbox"><img src={Tick} alt="Tick" /></span>
-                        {item.label}
-                      </label>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Budget & Currency */}
-              <motion.div 
-                className="flex flex-col gap-10 rounded-xl border border-[#262626] p-10 pb-[65px] bg-[#242424]/50 w-full"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.8 }}>
-                <div className="flex flex-col gap-3.5">
-                  <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Your Budget</label>
-                  <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="bg-[#242424] border border-[#3B82F6] text-white rounded-md px-3 py-2 text-[16px] font-barlow">
-                    <option value="USD">USD ($)</option>
-                    <option value="NGN">NGN (₦)</option>
-                    <option value="EUR">EUR (€)</option>
-                    <option value="GBP">GBP (£)</option>
-                  </select>
-                  <label className="font-barlow font-normal text-lg leading-[150%] -tracking-[0.6%] text-[#E6E6E6]">
-                    Slide to indicate your budget range
-                  </label>
-                </div>
-                <div className="relative w-full">
-                  <div className="absolute top-1/2 left-0 right-0 h-1 bg-[#333333] rounded transform -translate-y-1/2 z-0" />
-                  <div className="absolute h-1 bg-[#3B82F6] rounded z-10"
-                    style={{
-                      left: `${(minBudget / max) * 100}%`,
-                      right: `${100 - (maxBudget / max) * 100}%`,
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                    }}/>
-                  <span className="absolute text-white text-[16px] font-inter font-medium mt-4 transform -translate-x-1/2" style={{ left: `${(minBudget / max) * 100}%` }}>
-                    {currencySymbols[currency]}{minBudget.toLocaleString()}
-                  </span>
-                  <span className="absolute text-white text-[16px] font-inter font-medium mt-4 transform -translate-x-1/2" style={{ left: `${(maxBudget / max) * 100}%` }}>
-                    {currencySymbols[currency]}{maxBudget.toLocaleString()}
-                  </span>
-                  <input type="range" min={min} max={max} step={step} value={minBudget} onChange={handleMinChange} className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20" name="minBudget"/>
-                  <input type="range" min={min} max={max} step={step} value={maxBudget} onChange={handleMaxChange} className="absolute w-full h-1 appearance-none bg-transparent pointer-events-none z-20" name="maxBudget"/>
-                  <style>
-                    {`
-                    input[type="range"]::-webkit-slider-thumb {
-                      -webkit-appearance: none;
-                      appearance: none;
-                      height: 32px;
-                      width: 32px;
-                      background-color: #3B82F6;
-                      border-radius: 50%;
-                      border: 1px solid #4C4C4D;
-                      cursor: pointer;
-                      pointer-events: all;
-                      margin-top: -5px;
-                      box-shadow: inset 0 0 0 8px #4C4C4D
-                    }
-                    input[type="range"]::-moz-range-thumb {
-                      height: 32px;
-                      width: 32px;
-                      background-color: #3B82F6;
-                      border-radius: 50%;
-                      border: 1px solid #4C4C4D;
-                      cursor: pointer;
-                      pointer-events: all;
-                      margin-top: -5px;
-                      box-shadow: inset 0 0 0 8px #4C4C4D
-                    }
-                    `}
-                  </style>
-                </div>
-              </motion.div>
-
-              {/* Message */}
-              <motion.div className="flex flex-col gap-5 rounded-lg border border-[#262626] py-6 px-10 bg-[#242424]/50 w-full"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.8 }}>
-                  <label className="font-barlow font-medium text-[22px] leading-[150%] text-white">Your Message</label>
-                  <input type="text" name="message" className="font-barlow font-normal text-lg leading-[150%] text-[#656567] focus:outline-none focus:text-white border-b border-[#333333]" placeholder="Type Here" required/>
-              </motion.div>
-
-              {/* Submit Button */}
-              <motion.div className="flex justify-center"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.8 }}>
-                <button type="submit" disabled={isLoading} className='px-4 py-2 rounded-lg font-barlow font-medium text-[13px] sm:text-[15px] leading-[150%] tracking-[0%] text-[#f2f2f2] cursor-pointer transition-all duration-300 ease-in-out'
-                                style={{
-                                    background: 'linear-gradient(90deg, #3B82F6 0%, #9B59FF 45%, #FF6FD8 100%)',
-                                    borderRadius: 0,
-                                }}
-                                whileHover={{ boxShadow: '0 0 8px #3B82F6' }}>
-                  {isLoading ? "Sending..." : "Send Message"}
-                </button>
-                {error && <p className="text-red-500 mt-2">{error}</p>}
-              </motion.div>
-
-            </form>
-
-            {/* Popup Message */}
-            {showPopup && (
-              <div className="popup-box">
-                <div className="popup-content">
-                  <h3>Your message has been sent successfully!</h3>
-                  <p>We'll get back to you soon. Thank you for choosing Flux!</p>
-                </div>
+    <section id="contact" ref={sectionRef} className="section" aria-labelledby="contact-form-title">
+      <div className="shell">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          {/* Left rail */}
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-[calc(var(--nav-h)+40px)]">
+              <h2 id="contact-form-title" className="sr-only">Contact form</h2>
+              {/* Note Message */}
+              <div data-reveal className="border-l-2 border-[var(--brand)] pl-6">
+                <p className="t-sm">
+                  Please{" "}
+                  you can also reach us directly — <span className="font-[600] text-[var(--fg)]">simply tap the WhatsApp or Email icons</span> floating at the corner of your screen to chat with us <span className="font-[600] text-[var(--fg)]">instantly or send a direct message.</span>
+                </p>
               </div>
-            )}
-
-
-
-            {/* Note Message */}
-            <div className="mt-6">
-                <div className="rounded-lg border border-gray-700/60 bg-gray-50/60 dark:bg-gray-900/60 p-4 sm:p-5 flex gap-3 items-start">
-                    {/* Icon */}
-                    <svg
-                    className="w-6 h-6 text-blue-500 flex-shrink-0 mt-0.5"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                    >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M13 16h-1v-4h-1m1-4h.01M12 19.5A7.5 7.5 0 1 0 12 4.5a7.5 7.5 0 0 0 0 15z"
-                    />
-                    </svg>
-
-                    {/* Text */}
-                    <div>
-                      <p className="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                          Please{" "}
-                          you can also reach us directly — <span className="font-medium">simply tap the WhatsApp or Email icons</span> floating at the corner of your screen to chat with us <span className="font-medium">instantly or send a direct message.</span>
-                      </p>
-                    </div>
-                </div>
             </div>
           </div>
+
+          {/* Contact Form */}
+          <form ref={form} onSubmit={handleSubmit} className="lg:col-span-8 flex flex-col gap-14" aria-describedby={error ? 'contact-error' : undefined}>
+
+            {/* Full Name & Email */}
+            <div data-reveal className="grid gap-10 md:grid-cols-2">
+              <div>
+                <label htmlFor="full_name" className="field-label">Full Name</label>
+                <div className="field-wrap">
+                  <input id="full_name" type="text" name="full_name" className="field" placeholder="Type Here" autoComplete="name" required />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="from_email" className="field-label">Email</label>
+                <div className="field-wrap">
+                  <input id="from_email" type="email" name="from_email" className="field" placeholder="Type Here" autoComplete="email" required />
+                </div>
+              </div>
+            </div>
+
+            {/* Reason for Contact */}
+            <fieldset data-reveal className="m-0 p-0 border-0">
+              <legend className="field-label">Why are you contacting us?</legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                {[
+                  { id: 'service1', label: 'Web Design & Development', value: 'Web' },
+                  { id: 'service2', label: 'Collaboration', value: 'Collaboration' },
+                  { id: 'service3', label: 'Mobile App Design & Development', value: 'Mobile' },
+                  { id: 'service4', label: 'Project Management', value: 'Project' },
+                  { id: 'service5', label: 'Tech Consulting', value: 'Tech' },
+                  { id: 'service6', label: 'Others', value: 'Others' },
+                ].map((item) => (
+                  <div key={item.id} className="relative">
+                    <input type="checkbox" id={item.id} name="reason_contact" value={item.value} className="chip-input" />
+                    <label htmlFor={item.id} className="chip">
+                      <span className="chip-box"><Check /></span>
+                      {item.label}
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+
+            {/* Budget & Currency */}
+            <fieldset data-reveal className="m-0 p-0 border-0 min-w-0">
+              <legend className="field-label">Your Budget</legend>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <p className="t-sm m-0" id="budget-help">Slide to indicate your budget range</p>
+                <label className="sr-only" htmlFor="currency">Currency</label>
+                <select id="currency" value={currency} onChange={(e) => setCurrency(e.target.value)} className="field-select">
+                  <option value="USD">USD ($)</option>
+                  <option value="NGN">NGN (₦)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+
+              <div className="mt-8 flex items-baseline gap-3 text-[clamp(1.6rem,3vw,2.5rem)] font-[750] tracking-[-0.02em] text-[var(--fg)] tabular-nums" style={{ fontVariationSettings: "'wdth' 115" }} aria-live="polite">
+                <span>{currencySymbols[currency]}{minBudget.toLocaleString()}</span>
+                <span aria-hidden="true" className="bar w-8 self-center" style={{ '--bar-h': '6px' }} />
+                <span>{currencySymbols[currency]}{maxBudget.toLocaleString()}</span>
+              </div>
+
+              <div className="relative w-full h-10 mt-4">
+                <div className="absolute top-1/2 left-0 right-0 h-1 bg-[var(--line-2)] -translate-y-1/2" />
+                <div className="absolute top-1/2 h-1 bg-[var(--brand)] -translate-y-1/2" style={{ left: `${minPct}%`, right: `${100 - maxPct}%` }} />
+                <input type="range" min={min} max={max} step={step} value={minBudget} onChange={handleMinChange} className="range" name="minBudget" aria-label="Minimum budget" aria-describedby="budget-help" aria-valuetext={`${currencySymbols[currency]}${minBudget.toLocaleString()}`} />
+                <input type="range" min={min} max={max} step={step} value={maxBudget} onChange={handleMaxChange} className="range" name="maxBudget" aria-label="Maximum budget" aria-describedby="budget-help" aria-valuetext={`${currencySymbols[currency]}${maxBudget.toLocaleString()}`} />
+              </div>
+              <div className="flex justify-between t-meta mt-1" aria-hidden="true">
+                <span>{currencySymbols[currency]}{min}</span>
+                <span>{currencySymbols[currency]}{max.toLocaleString()}</span>
+              </div>
+            </fieldset>
+
+            {/* Message */}
+            <div data-reveal>
+              <label htmlFor="message" className="field-label">Your Message</label>
+              <div className="field-wrap">
+                <textarea id="message" name="message" rows={3} className="field" placeholder="Type Here" required />
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <div data-reveal className="flex flex-wrap items-center gap-6">
+              <Button type="submit" disabled={isLoading} aria-busy={isLoading} magnetic={!isLoading}>
+                {isLoading ? "Sending..." : "Send Message"}
+              </Button>
+              {error && <p id="contact-error" role="alert" className="m-0 font-[600] text-[#E5484D]">{error}</p>}
+            </div>
+          </form>
         </div>
 
+        {/* Popup Message */}
+        {showPopup && (
+          <div className="fixed inset-0 z-[1000] grid place-items-center bg-black/60 backdrop-blur-sm px-6" role="alertdialog" aria-live="assertive" aria-labelledby="sent-title">
+            <div className="relative max-w-[520px] w-full bg-[var(--bg-2)] border border-[var(--line)] p-10 cut-corner animate-[popIn_.6s_cubic-bezier(.16,1,.3,1)]">
+              <span aria-hidden="true" className="block bar w-16 mb-8" style={{ '--bar-h': '12px' }} />
+              <h3 id="sent-title" className="t-h3">Your message has been sent successfully!</h3>
+              <p className="t-body mt-3">We'll get back to you soon. Thank you for choosing Flux!</p>
+            </div>
+          </div>
+        )}
 
         {/* SECTION 4 — CUSTOM PROJECTS BANNER */}
-        <div className="ml-[20px]"
-          style={{
-            marginTop: 56,
-            borderTop: `1px solid ${DIVIDER}`,
-            borderBottom: `1px solid ${DIVIDER}`,
-            paddingTop: 28,
-            paddingBottom: 28,
-          }}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-            <div>
-              <div style={{ fontSize: 11, letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'Barlow', fontWeight: 700 }}>
-                <span style={{ backgroundImage: GRADIENT, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>CUSTOM PROJECTS</span>
-              </div>
-              <div className="font-barlow font-bold uppercase" style={{ color: '#fff', fontSize: 'clamp(36px, 3.6vw, 40px)', lineHeight: 1.1, marginTop: 14 }}>
-                Need Something Beyond the Packages?
-              </div>
-            </div>
-
-            <div>
-              <p className="font-inter" style={{ fontSize: 14, color: BODY_TEXT, lineHeight: 1.8, maxWidth: 620 }}>
-                Enterprise software, complex integrations, IT infrastructure, AI systems — every custom project is scoped and quoted individually. Reach out and we'll turn around a detailed proposal within 48 hours.
-              </p>
-
-              <a href="https://wa.me/message/VDO2BO6HJHOTC1" className="inline-block mt-6">
-                <button
-                  style={{
-                    borderRadius: 0,
-                    background: 'transparent',
-                    border: `1px solid transparent`,
-                    paddingTop: 16,
-                    paddingBottom: 16,
-                    paddingLeft: 22,
-                    paddingRight: 22,
-                    fontFamily: 'Barlow',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    fontSize: 12,
-                    letterSpacing: '2px',
-                    color: 'transparent',
-                    backgroundImage: GRADIENT,
-                    WebkitBackgroundClip: 'text',
-                    backgroundClip: 'text',
-                    cursor: 'pointer',
-                  }}
-                >
-                  Request a Custom Quote
-                </button>
-              </a>
-            </div>
+        <div data-reveal className="mt-[clamp(96px,12vw,160px)] grid gap-10 lg:grid-cols-12 border-t border-[var(--line-2)] pt-12">
+          <div className="lg:col-span-6">
+            <p className="t-meta t-brand font-[700]">CUSTOM PROJECTS</p>
+            <h3 className="t-h2 mt-4 text-[clamp(1.9rem,3.6vw,3.25rem)] uppercase" style={{ '--wdth': 112 }}>
+              Need Something Beyond the Packages?
+            </h3>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8 flex flex-col justify-end">
+            <p className="t-body">
+              Enterprise software, complex integrations, IT infrastructure, AI systems — every custom project is scoped and quoted individually. Reach out and we'll turn around a detailed proposal within 48 hours.
+            </p>
+            <a href="https://wa.me/message/VDO2BO6HJHOTC1" className="link-u mt-8 w-fit uppercase tracking-[0.08em] text-[var(--fs-sm)] t-brand">
+              Request a Custom Quote
+            </a>
           </div>
         </div>
 
         {/* SECTION 5 — QUESTIONS BANNER */}
-        <div className="ml-[20px] mb-[20px]" style={{ marginTop: 44 }}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-            <div className="font-barlow font-bold uppercase" style={{ color: '#fff', fontSize: 'clamp(28px, 3.2vw, 32px)', lineHeight: 1.1 }}>
-              Questions About a Package?
-            </div>
-
-            <div className="flex gap-4">
-              <a href="/contact" className="w-1/2">
-                <button
-                  style={{
-                    width: '100%',
-                    borderRadius: 0,
-                    border: 'none',
-                    background: GRADIENT,
-                    color: '#fff',
-                    paddingTop: 16,
-                    paddingBottom: 16,
-                    fontFamily: 'Barlow',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    fontSize: 12,
-                    letterSpacing: '2px',
-                    cursor: 'pointer',
-                  }}
-                >
-                  Contact Us
-                </button>
-              </a>
-
-              <a href="mailto:info@fluxcreativetech.com" className="w-1/2">
-                <button
-                  style={{
-                    width: '100%',
-                    borderRadius: 0,
-                    border: `1px solid transparent`,
-                    background: 'transparent',
-                    paddingTop: 16,
-                    paddingBottom: 16,
-                    fontFamily: 'Barlow',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    fontSize: 12,
-                    letterSpacing: '2px',
-                    color: 'transparent',
-                    backgroundImage: GRADIENT,
-                    WebkitBackgroundClip: 'text',
-                    backgroundClip: 'text',
-                    cursor: 'pointer',
-                  }}
-                >
-                  Email Directly
-                </button>
-              </a>
-            </div>
+        <div data-reveal className="mt-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8 border-t border-[var(--line)] pt-10">
+          <h3 className="t-h3 uppercase" style={{ fontVariationSettings: "'wdth' 112" }}>Questions About a Package?</h3>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/contact" arrow={false}>Contact Us</Button>
+            <Button href="mailto:info@fluxcreativetech.com" variant="ghost" arrow={false}>Email Directly</Button>
           </div>
         </div>
-
       </div>
     </section>
   );

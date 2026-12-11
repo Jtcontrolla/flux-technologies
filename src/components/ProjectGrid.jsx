@@ -1,47 +1,73 @@
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import Img1 from '../assets/MCampus.png';
-import Img2 from '../assets/NurtureHope.png';
-import Img3 from '../assets/ITNext.png';
-import Img4 from '../assets/work/Tedx.png';
-import Img5 from '../assets/work/FLYNN.png';
-import Img6 from '../assets/work/SANA.png';
-import Img7 from '../assets/work/HOMY.png';
-import Img8 from '../assets/work/Fluxcampus.png';
-import Img9 from '../assets/work/Urbankey.png';
-import Img10 from '../assets/work/Nairo.png';
-import Img11 from '../assets/work/Travel.webp';
+import Img1 from '../assets/optimized/work/MCampus.webp';
+import Img2 from '../assets/optimized/work/NurtureHope.webp';
+import Img3 from '../assets/optimized/work/ITNext.webp';
+import Img4 from '../assets/optimized/work/Tedx.webp';
+import Img5 from '../assets/optimized/work/FLYNN.webp';
+import Img6 from '../assets/optimized/work/SANA.webp';
+import Img7 from '../assets/optimized/work/HOMY.webp';
+import Img8 from '../assets/optimized/work/Fluxcampus.webp';
+import Img9 from '../assets/optimized/work/Urbankey.webp';
+import Img10 from '../assets/optimized/work/Nairo.webp';
+import Img11 from '../assets/optimized/work/Travel.webp';
 import Img12 from '../assets/Brand_1.svg';
+import { ArrowUpRight } from './ui/Icons';
+import { gsap, MOTION_OK } from '../lib/gsap';
 
 const FILTERS = ['All Projects', 'Business','Education','Fintech', 'Design','Construction','Health','Entertainment/Event','Ecommerce', 'Technology', 'Management',];
 
-const brandGradient = 'linear-gradient(135deg, #2979FF, #7B2FFF)';
-
-function ProjectCard({ title, url, category, subtitle, image, index }) {
+function ProjectCard({ title, url, category, subtitle, image, index, wide }) {
   const displaySubtitle = subtitle || category;
+  const safeUrl = url && String(url).trim();
 
+  const body = (
+    <>
+      <div className={`media-frame slant-img ${wide ? 'aspect-[16/10] md:aspect-[16/9]' : 'aspect-[16/11]'}`}>
+        <img
+          src={image}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+          className="transition-transform duration-[1.1s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
+        />
+        <span aria-hidden="true" className="absolute top-4 right-4 bg-[#070A14]/80 backdrop-blur px-3 py-1.5 text-[11px] tracking-[0.14em] uppercase text-white/85">
+          {category}
+        </span>
+      </div>
+      <div className="mt-5 flex items-start justify-between gap-6">
+        <div className="min-w-0">
+          <span className="t-meta">{String(index + 1).padStart(2, '0')}</span>
+          <h3 className="mt-2 text-[clamp(1.1rem,1.6vw,1.45rem)] font-[700] leading-[1.15] tracking-[-0.01em] text-[var(--fg)]" style={{ fontVariationSettings: "'wdth' 106" }}>
+            {title}
+          </h3>
+          {/* A card with no URL has no preview to see, so it shows its category instead of "See Preview". */}
+          <p className="t-sm mt-1.5 truncate" title={safeUrl ? displaySubtitle : category}>
+            {safeUrl ? displaySubtitle : category}
+          </p>
+        </div>
+        {safeUrl && (
+          <span aria-hidden="true" className="shrink-0 grid place-items-center w-12 h-12 border border-[var(--line-2)] text-[var(--fg)] transition-colors duration-300 group-hover:bg-[var(--brand)] group-hover:border-[var(--brand)] group-hover:text-white">
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
+          </span>
+        )}
+      </div>
+    </>
+  );
 
-  const safeUrl = (url && String(url).trim()) || '#';
+  if (!safeUrl) {
+    return <article className="pg-card group block" aria-label={`${title} project card`}>{body}</article>;
+  }
 
   return (
     <a
-      className="pg-card"
-      style={{ animationDelay: `${index * 60}ms` }}
+      className="pg-card group block focus-visible:outline-offset-8"
       aria-label={`${title} project card`}
       href={safeUrl}
       target="_blank"
       rel="noopener noreferrer"
     >
-      <div className="pg-card-image">
-        <img src={image} alt={title} />
-      </div>
-
-      <div className="pg-card-text">
-        <div className="pg-card-title">{title}</div>
-        <div className="pg-card-subtitle" title={displaySubtitle || category}>
-          {displaySubtitle || category}
-        </div>
-      </div>
+      {body}
     </a>
   );
 }
@@ -66,54 +92,68 @@ export default function ProjectGrid() {
   );
 
   const [activeFilter, setActiveFilter] = useState('All Projects');
-  const gridKey = `pg-${activeFilter}`;
+  const gridRef = useRef(null);
 
   const filtered = useMemo(() => {
     if (activeFilter === 'All Projects') return projects;
     return projects.filter((p) => p.category === activeFilter);
   }, [activeFilter, projects]);
 
+  // Re-stagger the visible cards whenever the filter changes.
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return undefined;
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      gsap.from(grid.querySelectorAll('.pg-card'), {
+        y: 40, opacity: 0, duration: 0.9, stagger: 0.06, ease: 'expo.out',
+        scrollTrigger: { trigger: grid, start: 'top 90%', once: true },
+      });
+    });
+    return () => mm.revert();
+  }, [activeFilter]);
+
   return (
-    <section className="pg-section" aria-label="Project Grid">
-      <div className="pg-inner">
-        <div className="pg-title">Work</div>
+    <section className="section shell" aria-labelledby="pg-title">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <h2 id="pg-title" data-split className="t-h2">Work</h2>
+        <p className="t-meta" aria-live="polite">
+          {String(filtered.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+        </p>
+      </div>
 
-        <div className="pg-filters" role="tablist" aria-label="Project category filters">
-          {FILTERS.map((pill) => {
-            const isActive = pill === activeFilter;
-            return (
-              <button
-                key={pill}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`pg-pill ${isActive ? 'pg-pill--active' : 'pg-pill--inactive'}`}
-                onClick={() => setActiveFilter(pill)}
-                style={
-                  isActive
-                    ? {
-                        backgroundImage: brandGradient,
-                        color: '#fff',
-                        border: '1px solid transparent',
-                      }
-                    : {
-                        border: '1px solid rgba(255,255,255,0.18)',
-                        color: '#fff',
-                        background: 'transparent',
-                      }
-                }
-              >
-                {pill}
-              </button>
-            );
-          })}
-        </div>
+      <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Project category filters">
+        {FILTERS.map((pill) => {
+          const isActive = pill === activeFilter;
+          return (
+            <button
+              key={pill}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-controls="pg-grid"
+              onClick={() => setActiveFilter(pill)}
+              className={`relative px-4 py-2.5 text-[13px] tracking-[0.02em] border transition-colors duration-300 cursor-pointer ${
+                isActive
+                  ? 'bg-[var(--brand)] border-[var(--brand)] text-white'
+                  : 'border-[var(--line-2)] text-[var(--fg-2)] hover:text-[var(--fg)] hover:border-[var(--fg-3)]'
+              }`}
+            >
+              {pill}
+            </button>
+          );
+        })}
+      </div>
 
-
-        <div className="pg-grid" key={gridKey}>
-          {filtered.map((p, idx) => (
+      <div
+        id="pg-grid"
+        role="tabpanel"
+        ref={gridRef}
+        className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16"
+      >
+        {filtered.map((p, idx) => (
+          <div key={p.id} className={idx % 2 === 1 ? 'md:translate-y-20' : ''}>
             <ProjectCard
-              key={p.id}
               index={idx}
               title={p.title}
               subtitle={p.subtitle}
@@ -121,36 +161,10 @@ export default function ProjectGrid() {
               category={p.category}
               image={p.image}
             />
-          ))}
-        </div>
-        
-        
+          </div>
+        ))}
       </div>
-
-      <style>{`
-        .pg-section{background:#050505; padding:80px 0;}
-        .pg-inner{max-width:1200px; margin:0 auto; padding:0 80px;}
-        @media (max-width:1024px){.pg-inner{padding:0 24px;}}
-        .pg-title{font-family:'Barlow',sans-serif; font-weight:700; color:#fff; font-size:48px; text-align:center; margin-bottom:12px;}
-        @media (max-width:640px){.pg-title{font-size:34px;}}
-        .pg-filters{display:flex; gap:12px; margin-bottom:40px; justify-content:flex-start; flex-wrap:wrap;}
-        .pg-pill{border-radius:999px; padding:8px 20px; font-family:'Barlow',sans-serif; font-size:14px; cursor:pointer; transition:transform .15s ease, opacity .15s ease;}
-        .pg-pill:active{transform:translateY(1px);}
-        .pg-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
-        @media (max-width:900px){.pg-grid{grid-template-columns:repeat(2, 1fr);}}
-        @media (max-width:560px){.pg-grid{grid-template-columns:1fr;}}
-
-        .pg-card{border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); background:transparent; transform:translateY(0); transition:all .25s ease; animation:pgFade .35s ease both;}
-        .pg-card:hover{border:1px solid rgba(41,121,255,0.45); transform:translateY(-3px);}
-        .pg-card-image{height:220px; width:100%; background:#0A0A0A;}
-        .pg-card-image img{width:100%; height:100%; object-fit:cover; display:block;}
-        .pg-card-text{padding:14px 16px; background:#0D0D0D;}
-        .pg-card-title{font-family:'Barlow',sans-serif; font-weight:500; font-size:15px; color:#fff; margin-bottom:6px;}
-        .pg-card-subtitle{font-family:'Barlow',sans-serif; font-weight:400; font-size:13px; color:rgba(255,255,255,0.5); max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-
-        @keyframes pgFade{from{opacity:0;}to{opacity:1;}}
-      `}</style>
+      {filtered.length > 1 && <div aria-hidden="true" className="hidden md:block h-20" />}
     </section>
   );
 }
-
