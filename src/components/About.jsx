@@ -60,7 +60,7 @@ export default function About() {
     <section id="about" ref={ref} className="section" aria-labelledby="about-title">
       <div className="shell">
         <div className="grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
-          <h2 id="about-title" data-reveal className="lg:col-span-3 self-start t-meta text-[var(--fg)] text-[var(--fs-sm)] pt-4 flex items-center gap-3">
+          <h2 id="about-title" data-reveal className="lg:col-span-3 self-start t-meta text-[var(--fg)] text-[length:var(--fs-sm)] pt-4 flex items-center gap-3">
             <span aria-hidden="true" className="bar w-7" style={{ '--bar-h': '8px' }} />
             About Us
           </h2>
@@ -120,9 +120,9 @@ export default function About() {
         {/* What we do */}
         <div className="mt-[clamp(96px,12vw,180px)]">
           <h2 data-split className="t-h2 max-w-[12ch]">What We Do</h2>
-          <ul className="mt-14 border-t border-[var(--line-2)]">
+          <ul data-reveal-group className="mt-14 border-t border-[var(--line-2)]">
             {services.map((item) => (
-              <li key={item.id} data-reveal className="group relative border-b border-[var(--line-2)] overflow-hidden">
+              <li key={item.id} className="group relative border-b border-[var(--line-2)] overflow-hidden">
                 <span aria-hidden="true" className="absolute inset-0 bg-[var(--brand)] origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" style={{ clipPath: 'polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%)' }} />
                 <div className="relative grid gap-4 md:grid-cols-12 md:gap-10 py-8 md:py-10 transition-colors duration-500 group-hover:text-white">
                   <h3 className="md:col-span-5 t-h3 text-inherit group-hover:text-white transition-[font-variation-settings,color] duration-700" style={{ color: 'inherit' }}>

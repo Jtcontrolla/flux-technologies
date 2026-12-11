@@ -151,6 +151,7 @@ export default function Review() {
                 return (
                   <div
                     key={pageIndex}
+                    data-reveal-group
                     className="flex gap-6 w-full flex-shrink-0"
                     aria-hidden={pageIndex !== page || undefined}
                     inert={pageIndex !== page || undefined}

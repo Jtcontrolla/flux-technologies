@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import Marquee from './ui/Marquee';
+import AiVisual from '../assets/optimized/visuals/network.webp';
 import { gsap, useGsap, useScrollReveals, ScrollTrigger, MOTION_OK } from '../lib/gsap';
 
 const process = [
@@ -15,31 +16,37 @@ const process = [
     },
     {
         id: 3,
+        title: 'AI-Powered Workflow',
+        ai: true,
+        desc: 'AI is built into how we work. We use tools like Claude Code, ChatGPT and Codex to speed up research, prototyping, coding and testing, and our team reviews everything they produce. You get faster, leaner delivery without cutting corners on quality.',
+    },
+    {
+        id: 4,
         title: 'Design',
         desc: 'Wireframes, mockups, prototypes, we show you the product before it is built. You give feedback, we refine, until the design is exactly right.',
     },
     {
-        id: 4,
+        id: 5,
         title: 'Development',
         desc: 'Designs approved, we build. Clean code, scalable architecture, and regular updates so you are never left wondering what is happening on our end.',
     },
     {
-        id: 5,
+        id: 6,
         title: 'Testing and Quality Assurance',
         desc: 'We break it before your users do. Every device, every browser, every edge case, tested thoroughly before anything goes live.',
     },
     {
-        id: 6,
+        id: 7,
         title: 'Deployment and Launch',
         desc: 'We handle the technical side of going live - hosting, servers, integrations, deployment. You show up to a smooth launch, not a stressful one.',
     },
     {
-        id: 7,
+        id: 8,
         title: 'Post-Launch Support',
         desc: 'Launch is not the finish line. We stay close - fixing bugs, shipping updates, and keeping your product running at full performance.',
     },
     {
-        id: 8,
+        id: 9,
         title: 'Continuous Improvement',
         desc: 'We watch how users interact with your product and tell you what to improve next. Your product should keep getting better long after launch.',
     },
@@ -106,7 +113,7 @@ export default function Process() {
                         {process.map((item, index) => {
                             const on = index === active;
                             return (
-                                <li key={item.id} data-step className="relative grid grid-cols-[40px_1fr] md:grid-cols-[48px_1fr] gap-6 md:gap-10 pb-16 last:pb-0">
+                                <li key={item.id} data-step data-slide="right" className="relative grid grid-cols-[40px_1fr] md:grid-cols-[48px_1fr] gap-6 md:gap-10 pb-16 last:pb-0">
                                     <span
                                         className={`relative z-10 grid place-items-center w-10 h-10 md:w-12 md:h-12 text-sm font-[700] tabular-nums border transition-colors duration-500
                                             ${on ? 'bg-[var(--brand)] border-[var(--brand)] text-white' : 'bg-[var(--bg)] border-[var(--line-2)] text-[var(--fg-3)]'}`}
@@ -115,8 +122,21 @@ export default function Process() {
                                         {pad(item.id)}
                                     </span>
                                     <div className={`pt-1.5 transition-opacity duration-500 ${on ? 'opacity-100' : 'lg:opacity-45'}`}>
+                                        {item.ai && (
+                                            <span className="inline-flex items-center gap-2 mb-3 px-2.5 py-1 bg-[var(--brand)] text-white text-[11px] font-[700] tracking-[0.16em] uppercase">
+                                                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                                                AI
+                                            </span>
+                                        )}
                                         <h3 className="t-h3">{item.title}</h3>
                                         <p className="t-body mt-4">{item.desc}</p>
+                                        {item.ai && (
+                                            <div data-clip className="mt-8 max-w-[520px]">
+                                                <div className="media-frame slant-img aspect-[16/9]">
+                                                    <img src={AiVisual} alt="" loading="lazy" decoding="async" width="1400" height="962" data-parallax="10" className="scale-[1.12]" />
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 </li>
                             );

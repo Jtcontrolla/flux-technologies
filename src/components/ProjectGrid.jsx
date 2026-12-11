@@ -105,9 +105,12 @@ export default function ProjectGrid() {
     if (!grid) return undefined;
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
-      gsap.from(grid.querySelectorAll('.pg-card'), {
-        y: 40, opacity: 0, duration: 0.9, stagger: 0.06, ease: 'expo.out',
-        scrollTrigger: { trigger: grid, start: 'top 90%', once: true },
+      grid.querySelectorAll('.pg-card').forEach((card, i) => {
+        const fromLeft = i % 2 === 0;
+        gsap.from(card, {
+          x: fromLeft ? -80 : 80, y: 50, rotate: fromLeft ? -2 : 2, opacity: 0, duration: 1, ease: 'expo.out',
+          scrollTrigger: { trigger: card, start: 'top 94%', end: 'bottom 6%', toggleActions: 'play reverse play reverse' },
+        });
       });
     });
     return () => mm.revert();

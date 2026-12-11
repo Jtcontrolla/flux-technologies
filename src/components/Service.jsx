@@ -12,7 +12,7 @@ const SERVICES = [
   },
   {
     title: "Engineering & Development",
-    desc: "Clean code. Scalable architecture. High-performance applications built to grow with your business. We build it right the first time so you're not rebuilding it in six months.",
+    desc: "Clean code. Scalable architecture. High-performance applications built to grow with your business. We build it right the first time so you're not rebuilding it in six months. AI tools like Claude Code, ChatGPT and Codex speed up every build.",
     link: "/services#engineering",
   },
   {

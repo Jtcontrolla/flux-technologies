@@ -1,11 +1,25 @@
 import { useRef } from 'react';
 import { useScrollReveals } from '../../lib/gsap';
+import Prism from '../../assets/optimized/visuals/prism.webp';
+import Code from '../../assets/optimized/visuals/code.webp';
+import Terrain from '../../assets/optimized/visuals/terrain.webp';
+import Network from '../../assets/optimized/visuals/network.webp';
+import Ribbons from '../../assets/optimized/visuals/ribbons.webp';
+
+const VISUALS = {
+  design: Prism,
+  engineering: Code,
+  project: Terrain,
+  'it-infrastructure': Ribbons,
+  'ai-ml': Network,
+  'tech-consulting': Terrain,
+};
 
 /**
  * One service "chapter" on /services. Groups render as a spec sheet:
  * group name on the left, its offerings as a 2x2 grid of cells.
  */
-export default function ServiceChapter({ id, title, intro, lead, groups, index }) {
+export default function ServiceChapter({ id, title, intro, lead, groups, index, aiNote }) {
   const ref = useRef(null);
   useScrollReveals(ref);
 
@@ -17,6 +31,27 @@ export default function ServiceChapter({ id, title, intro, lead, groups, index }
       </p>
       <h2 data-split className="t-h2 mt-6 max-w-[16ch]">{title}</h2>
       <p data-reveal className="t-lead mt-8">{intro}</p>
+
+      {VISUALS[id] && (
+        <div data-clip className="mt-10">
+          <div className="media-frame slant-img aspect-[21/9]">
+            <img src={VISUALS[id]} alt="" loading="lazy" decoding="async" width="1400" height="962" data-parallax="16" className="scale-[1.18]" />
+          </div>
+        </div>
+      )}
+
+      {aiNote && (
+        <aside data-slide="left" className="relative mt-10 overflow-hidden bg-[#070A14] text-white p-7 md:p-10 cut-corner" style={{ '--cut': '32px' }} aria-label="AI in our engineering">
+          <span aria-hidden="true" className="absolute inset-0 opacity-40 bg-cover bg-center" style={{ backgroundImage: `url(${Network})` }} />
+          <div className="relative">
+            <span className="inline-flex items-center gap-2 px-2.5 py-1 bg-[var(--brand)] text-white text-[11px] font-[700] tracking-[0.16em] uppercase">
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              AI-powered
+            </span>
+            <p className="mt-5 text-[clamp(1.1rem,1.7vw,1.45rem)] leading-[1.5] font-[550] text-white max-w-[52ch]">{aiNote}</p>
+          </div>
+        </aside>
+      )}
       <p data-reveal className="mt-10 font-[650] text-[var(--fg)]" style={{ fontVariationSettings: "'wdth' 108" }}>{lead}</p>
 
       <div className="mt-8 border-t border-[var(--line)]">

@@ -135,7 +135,7 @@ export default function Contact () {
             {/* Reason for Contact */}
             <fieldset data-reveal className="m-0 p-0 border-0">
               <legend className="field-label">Why are you contacting us?</legend>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+              <div data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                 {[
                   { id: 'service1', label: 'Web Design & Development', value: 'Web' },
                   { id: 'service2', label: 'Collaboration', value: 'Collaboration' },
@@ -228,7 +228,7 @@ export default function Contact () {
             <p className="t-body">
               Enterprise software, complex integrations, IT infrastructure, AI systems — every custom project is scoped and quoted individually. Reach out and we'll turn around a detailed proposal within 48 hours.
             </p>
-            <a href="https://wa.me/message/VDO2BO6HJHOTC1" className="link-u mt-8 w-fit uppercase tracking-[0.08em] text-[var(--fs-sm)] t-brand">
+            <a href="https://wa.me/message/VDO2BO6HJHOTC1" className="link-u mt-8 w-fit uppercase tracking-[0.08em] text-[length:var(--fs-sm)] t-brand">
               Request a Custom Quote
             </a>
           </div>

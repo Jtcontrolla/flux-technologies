@@ -8,7 +8,6 @@ import { gsap, useGsap, MOTION_OK } from '../lib/gsap';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navRef = useRef(null);
   const menuRef = useRef(null);
@@ -30,22 +29,11 @@ export default function Navbar() {
     return () => window.removeEventListener('resize', setH);
   }, []);
 
-  // Solid on scroll; tuck away when scrolling down, return when scrolling up.
+  // Always fixed; turns solid once the page has scrolled. No hide/show on
+  // scroll direction: toggling it on every scroll tick read as flicker.
   useEffect(() => {
-    let lastY = window.scrollY;
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 20);
-        setHidden(y > 400 && y > lastY + 4);
-        if (y < lastY - 4 || y < 400) setHidden(false);
-        lastY = y;
-        ticking = false;
-      });
-    };
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -115,9 +103,8 @@ export default function Navbar() {
       <nav
         ref={navRef}
         aria-label="Primary"
-        className={`fixed top-0 inset-x-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)]
-          ${mobileMenuOpen ? 'bg-[var(--bg)] border-b border-[var(--line)]' : scrolled ? 'bg-[color-mix(in_oklab,var(--bg)_82%,transparent)] backdrop-blur-xl border-b border-[var(--line)]' : 'border-b border-transparent'}
-          ${hidden && !mobileMenuOpen ? '-translate-y-full' : 'translate-y-0'}`}
+        className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)]
+          ${mobileMenuOpen ? 'bg-[var(--bg)] border-b border-[var(--line)]' : scrolled ? 'bg-[var(--bg)] border-b border-[var(--line)]' : 'border-b border-transparent'}`}
       >
         <div className="shell flex items-center justify-between h-[72px] md:h-[84px] gap-6">
           {/* Logo */}

@@ -21,7 +21,7 @@ export default function CTABand({ title, body, cta = 'Start Project', href = '/#
       });
       gsap.from(el.querySelectorAll('[data-in]'), {
         y: 40, opacity: 0, duration: 1.1, stagger: 0.1,
-        scrollTrigger: { trigger: el, start: 'top 75%', once: true },
+        scrollTrigger: { trigger: el, start: 'top 75%', end: 'bottom 10%', toggleActions: 'play reverse play reverse' },
       });
     });
   }, ref);
@@ -35,7 +35,7 @@ export default function CTABand({ title, body, cta = 'Start Project', href = '/#
       <div className="shell relative py-[clamp(96px,14vw,200px)]">
         <div className="max-w-[880px]">
           <H data-in className="t-h1 text-white" style={{ '--wdth': 116 }}>{title}</H>
-          <p data-in className="mt-8 text-[var(--fs-lead)] leading-[1.5] text-white/85 max-w-[58ch]">{body}</p>
+          <p data-in className="mt-8 text-[length:var(--fs-lead)] leading-[1.5] text-white/85 max-w-[58ch]">{body}</p>
           <div data-in className="mt-12">
             <Button href={onClick ? undefined : href} onClick={onClick} variant="light">{cta}</Button>
           </div>

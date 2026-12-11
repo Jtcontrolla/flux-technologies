@@ -34,7 +34,8 @@ export function useGsap(setup, scopeRef, deps = []) {
  * Declarative scroll behaviours for a page/section scope.
  *  [data-split]          headline: lines rise out of a mask
  *  [data-reveal]         block fades/slides in   (value = stagger group delay)
- *  [data-reveal-group]   direct children stagger in
+ *  [data-reveal-group]   direct children slide in, alternating left/right
+ *  [data-slide]          slides in from data-slide="left" | "right"
  *  [data-clip]           image wipes in along the 60deg slant
  *  [data-parallax="n"]   moves n% of its height across the viewport
  *  [data-count]          number counts up from 0
@@ -59,45 +60,67 @@ export function useScrollReveals(scopeRef, deps = []) {
       el.textContent = String(end);
     });
 
+    // Replays every time an element enters, in either scroll direction, and
+    // reverses as it leaves, so motion responds to scrolling continuously.
+    const REPLAY = 'play reverse play reverse';
+    const enter = (trigger, start = 'top 90%') => ({ trigger, start, end: 'bottom 6%', toggleActions: REPLAY });
+
     mm.add(MOTION_OK, () => {
       q('[data-split]').forEach((el) => {
-        let played = false;
         SplitText.create(el, {
           type: 'lines',
           mask: 'lines',
           autoSplit: true, // re-split after webfonts load / on resize
           onSplit(self) {
-            if (played) return undefined;
             return gsap.from(self.lines, {
               yPercent: 110,
-              duration: 1.15,
-              stagger: 0.09,
+              rotate: 2,
+              duration: 1.1,
+              stagger: 0.08,
               ease: 'expo.out',
-              scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-              onComplete: () => { played = true; },
+              scrollTrigger: enter(el, 'top 92%'),
             });
           },
+        });
+        // Headlines keep drifting sideways while they are on screen.
+        gsap.fromTo(el, { xPercent: 2.5 }, {
+          xPercent: -2.5,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
         });
       });
 
       q('[data-reveal]').forEach((el) => {
         gsap.from(el, {
-          y: 36,
+          y: 48,
           opacity: 0,
-          duration: 1.1,
+          duration: 1,
           delay: Number(el.dataset.reveal) || 0,
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          scrollTrigger: enter(el),
         });
       });
 
+      // Cards: each one slides in on its own, alternating from left and right.
       q('[data-reveal-group]').forEach((el) => {
-        gsap.from(el.children, {
-          y: 40,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.08,
-          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+        Array.from(el.children).forEach((child, i) => {
+          const fromLeft = i % 2 === 0;
+          gsap.from(child, {
+            x: fromLeft ? -70 : 70,
+            y: 40,
+            rotate: fromLeft ? -1.5 : 1.5,
+            opacity: 0,
+            duration: 1,
+            delay: (i % 3) * 0.06,
+            ease: 'expo.out',
+            scrollTrigger: enter(child, 'top 94%'),
+          });
         });
+      });
+
+      // Slide in from one side: data-slide="left" | "right".
+      q('[data-slide]').forEach((el) => {
+        const dir = el.dataset.slide === 'right' ? 1 : -1;
+        gsap.from(el, { xPercent: 18 * dir, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: enter(el) });
       });
 
       q('[data-clip]').forEach((el) => {
@@ -105,13 +128,12 @@ export function useScrollReveals(scopeRef, deps = []) {
           { clipPath: 'polygon(0% 0%, 0% 0%, -30% 100%, -30% 100%)' },
           {
             clipPath: 'polygon(0% 0%, 130% 0%, 100% 100%, -30% 100%)',
-            duration: 1.5,
+            duration: 1.4,
             ease: 'expo.inOut',
-            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-            onComplete: () => gsap.set(el, { clearProps: 'clipPath' }),
+            scrollTrigger: enter(el, 'top 88%'),
           });
         const img = el.querySelector('img, video');
-        if (img) gsap.from(img, { scale: 1.25, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+        if (img) gsap.from(img, { scale: 1.3, duration: 1.8, ease: 'expo.out', scrollTrigger: enter(el, 'top 88%') });
       });
 
       q('[data-parallax]').forEach((el) => {
@@ -131,7 +153,7 @@ export function useScrollReveals(scopeRef, deps = []) {
           v: end,
           duration: 1.6,
           ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'restart none restart none' },
           onUpdate: () => { el.textContent = String(Math.round(obj.v)); },
         });
       });
