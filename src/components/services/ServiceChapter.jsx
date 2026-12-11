@@ -1,18 +1,20 @@
 import { useRef } from 'react';
 import { useScrollReveals } from '../../lib/gsap';
-import Prism from '../../assets/optimized/visuals/prism.webp';
-import Code from '../../assets/optimized/visuals/code.webp';
-import Terrain from '../../assets/optimized/visuals/terrain.webp';
+import HoloDesk from '../../assets/optimized/photos/holo-desk.webp';
+import Robot from '../../assets/optimized/photos/ai-robot.webp';
+import Meeting from '../../assets/optimized/photos/team-boardroom.webp';
+import CloudRoom from '../../assets/optimized/photos/cloud-boardroom.webp';
+import Minds from '../../assets/optimized/photos/ai-minds.webp';
+import TeamLagos from '../../assets/optimized/photos/team-lagos.webp';
 import Network from '../../assets/optimized/visuals/network.webp';
-import Ribbons from '../../assets/optimized/visuals/ribbons.webp';
 
 const VISUALS = {
-  design: Prism,
-  engineering: Code,
-  project: Terrain,
-  'it-infrastructure': Ribbons,
-  'ai-ml': Network,
-  'tech-consulting': Terrain,
+  design: HoloDesk,
+  engineering: Robot,
+  project: Meeting,
+  'it-infrastructure': CloudRoom,
+  'ai-ml': Minds,
+  'tech-consulting': TeamLagos,
 };
 
 /**
@@ -34,8 +36,8 @@ export default function ServiceChapter({ id, title, intro, lead, groups, index, 
 
       {VISUALS[id] && (
         <div data-clip className="mt-10">
-          <div className="media-frame slant-img aspect-[21/9]">
-            <img src={VISUALS[id]} alt="" loading="lazy" decoding="async" width="1400" height="962" data-parallax="16" className="scale-[1.18]" />
+          <div className="media-frame slant-img aspect-[16/9]">
+            <img src={VISUALS[id]} alt="" loading="lazy" decoding="async" width="736" height="490" data-parallax="12" className="scale-[1.12]" />
           </div>
         </div>
       )}

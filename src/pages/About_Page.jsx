@@ -7,7 +7,15 @@ import CTABand from '../components/ui/CTABand';
 import FloatingContact from '../components/ui/FloatingContact';
 import FluxMark from '../components/ui/FluxMark';
 import StoryImage from '../assets/optimized/contact-image.webp';
-import WideVisual from '../assets/optimized/visuals/terrain.webp';
+import PhotoBoardroom from '../assets/optimized/photos/team-boardroom.webp';
+import PhotoTeam from '../assets/optimized/photos/team-lagos.webp';
+import PhotoAnalytics from '../assets/optimized/photos/cloud-analytics.webp';
+
+const BAND = [
+  { src: PhotoBoardroom, alt: 'A team working on laptops around a boardroom table', pos: '50% 50%' },
+  { src: PhotoTeam, alt: 'Colleagues smiling together at a shared workspace', pos: '50% 50%' },
+  { src: PhotoAnalytics, alt: 'Team reviewing cloud analytics dashboards on laptops and tablets', pos: '50% 40%' },
+];
 import { useScrollReveals } from '../lib/gsap';
 
 const VALUES = [
@@ -136,10 +144,12 @@ export default function About_Page() {
         </section>
 
         {/* MISSION / VISION */}
-        <div data-clip className="shell">
-          <div className="media-frame slant-img aspect-[21/8]">
-            <img src={WideVisual} alt="" loading="lazy" decoding="async" width="1400" height="962" data-parallax="18" className="scale-[1.2]" />
-          </div>
+        <div data-reveal-group className="shell grid grid-cols-3 gap-2 md:gap-4">
+          {BAND.map((b) => (
+            <div key={b.src} className="media-frame slant-img aspect-[3/4] md:aspect-[4/5]">
+              <img src={b.src} alt={b.alt} loading="lazy" decoding="async" width="736" height="920" style={{ objectPosition: b.pos }} />
+            </div>
+          ))}
         </div>
         <div className="h-[clamp(48px,6vw,96px)]" aria-hidden="true" />
         <section className="bg-[var(--bg-2)] border-y border-[var(--line)]" aria-label="Mission and vision">

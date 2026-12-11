@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import Marquee from './ui/Marquee';
-import AiVisual from '../assets/optimized/visuals/network.webp';
+import AiVisual from '../assets/optimized/photos/ai-handshake.webp';
 import { gsap, useGsap, useScrollReveals, ScrollTrigger, MOTION_OK } from '../lib/gsap';
 
 const process = [
@@ -133,7 +133,7 @@ export default function Process() {
                                         {item.ai && (
                                             <div data-clip className="mt-8 max-w-[520px]">
                                                 <div className="media-frame slant-img aspect-[16/9]">
-                                                    <img src={AiVisual} alt="" loading="lazy" decoding="async" width="1400" height="962" data-parallax="10" className="scale-[1.12]" />
+                                                    <img src={AiVisual} alt="" loading="lazy" decoding="async" width="735" height="490" data-parallax="10" className="scale-[1.12]" />
                                                 </div>
                                             </div>
                                         )}

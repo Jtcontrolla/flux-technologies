@@ -12,6 +12,11 @@ import Img9 from '../assets/optimized/work/Urbankey.webp';
 import Img10 from '../assets/optimized/work/Nairo.webp';
 import Img11 from '../assets/optimized/work/Travel.webp';
 import Img12 from '../assets/Brand_1.svg';
+import Img13 from '../assets/optimized/work/Bulwark.webp';
+import Img14 from '../assets/optimized/work/Evergrove.webp';
+import Img15 from '../assets/optimized/work/VitalDecor.webp';
+import Img16 from '../assets/optimized/work/Dento.webp';
+import Img17 from '../assets/optimized/work/CocaCola.webp';
 import { ArrowUpRight } from './ui/Icons';
 import { gsap, MOTION_OK } from '../lib/gsap';
 
@@ -75,6 +80,11 @@ function ProjectCard({ title, url, category, subtitle, image, index, wide }) {
 export default function ProjectGrid() {
   const projects = useMemo(
     () => [
+      { id: 13, title: 'Bulwark Roofing Website', subtitle: 'See Preview', category: 'Construction', image: Img13, url: 'https://bulwark-eta.vercel.app' },
+      { id: 14, title: 'EVERGROVE Landscaping Website', subtitle: 'See Preview', category: 'Business', image: Img14, url: 'https://evergrove-website.vercel.app/' },
+      { id: 15, title: 'Vital Decor Interior Design Website', subtitle: 'See Preview', category: 'Design', image: Img15, url: 'https://vital-decor.vercel.app/' },
+      { id: 16, title: 'DENTO Oral Care Store', subtitle: 'See Preview', category: 'Ecommerce', image: Img16, url: 'https://dento-lemon.vercel.app/' },
+      { id: 17, title: 'Coca-Cola Cinematic Experience (Concept)', subtitle: 'See Preview', category: 'Entertainment/Event', image: Img17, url: 'https://coca-cola-cinematic-experience.vercel.app/' },
       { id: 1, title: 'Campus Market- Mobile App', subtitle: 'See Preview', category: 'Ecommerce', image: Img1, url: 'https://studentsmarket.com.ng' },
       { id: 2, title: 'TEDx Okumagba Official Website', subtitle: 'See Preview', category: 'Entertainment/Event', image: Img4, url: 'https://www.tedxokumagba.com/' },
       { id: 3, title: 'IT.Next- Website', subtitle: 'See Preview', category: 'Technology', image: Img3, url: 'https://jtcontrolla.github.io/ITNext.com/' },
