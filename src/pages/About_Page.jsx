@@ -7,6 +7,7 @@ import CTABand from '../components/ui/CTABand';
 import FloatingContact from '../components/ui/FloatingContact';
 import FluxMark from '../components/ui/FluxMark';
 import StoryImage from '../assets/optimized/contact-image.webp';
+import WideVisual from '../assets/optimized/visuals/terrain.webp';
 import { useScrollReveals } from '../lib/gsap';
 
 const VALUES = [
@@ -135,6 +136,12 @@ export default function About_Page() {
         </section>
 
         {/* MISSION / VISION */}
+        <div data-clip className="shell">
+          <div className="media-frame slant-img aspect-[21/8]">
+            <img src={WideVisual} alt="" loading="lazy" decoding="async" width="1400" height="962" data-parallax="18" className="scale-[1.2]" />
+          </div>
+        </div>
+        <div className="h-[clamp(48px,6vw,96px)]" aria-hidden="true" />
         <section className="bg-[var(--bg-2)] border-y border-[var(--line)]" aria-label="Mission and vision">
           <div className="shell grid lg:grid-cols-2">
             {[

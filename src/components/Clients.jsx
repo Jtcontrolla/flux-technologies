@@ -26,7 +26,7 @@ export default function clients () {
                     <span aria-hidden="true" className="bar w-6" style={{ '--bar-h': '7px' }} />
                     Clients/Partners
                 </h2>
-                <ul className="lg:col-span-10 grid grid-cols-4 sm:grid-cols-8 gap-px bg-[var(--line)] border border-[var(--line)]">
+                <ul data-reveal-group className="lg:col-span-10 grid grid-cols-4 sm:grid-cols-8 gap-px bg-[var(--line)] border border-[var(--line)]">
                     {LOGOS.map((l) => (
                         <li key={l.alt} className="group grid place-items-center aspect-square bg-white">
                             <img src={l.src} alt={l.alt} width={64} height={64} loading="lazy" decoding="async"

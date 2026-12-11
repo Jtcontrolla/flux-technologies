@@ -41,7 +41,7 @@ export default function PageHeader({ title, intro, index = [], kicker }) {
               <ul className="border-t border-[var(--line-2)]">
                 {index.map((item) => (
                   <li key={item.href} className="border-b border-[var(--line)]">
-                    <a href={item.href} className="group flex items-center justify-between py-3 text-[var(--fs-sm)] font-medium text-[var(--fg-2)] hover:text-[var(--fg)] transition-colors">
+                    <a href={item.href} className="group flex items-center justify-between py-3 text-[length:var(--fs-sm)] font-medium text-[var(--fg-2)] hover:text-[var(--fg)] transition-colors">
                       <span>{item.label}</span>
                       <span aria-hidden="true" className="h-[6px] w-[14px] bg-[var(--brand)] scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100" style={{ clipPath: 'polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)' }} />
                     </a>

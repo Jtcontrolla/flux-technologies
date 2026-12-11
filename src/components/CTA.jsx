@@ -36,7 +36,7 @@ const CTA = () => {
           Let's Build Something Great.
         </h2>
         <div className="mt-12 grid gap-10 md:grid-cols-12 items-end">
-          <p data-reveal className="md:col-span-6 text-[var(--fs-lead)] leading-[1.5] text-white/80 max-w-[48ch]">
+          <p data-reveal className="md:col-span-6 text-[length:var(--fs-lead)] leading-[1.5] text-white/80 max-w-[48ch]">
             Have a project in mind? A question? Or just want to know if we're the right fit? Reach out, we respond within 24 hours.
           </p>
           <div data-reveal className="md:col-span-6 md:justify-self-end">

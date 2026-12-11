@@ -68,8 +68,18 @@ export const SERVICE_DETAILS = [
           "Integration with Third-Party APIs and Systems",
           "Integration with Third-Party APIs and Systems"
         ]
+      },
+      {
+        "title": "AI-Assisted Development",
+        "items": [
+          "AI coding tools: Claude Code, ChatGPT and Codex",
+          "Faster prototyping and iteration",
+          "AI-assisted testing and code review",
+          "Every line reviewed by our engineers before it ships"
+        ]
       }
-    ]
+    ],
+    "aiNote": "We build with AI in the loop. Our engineers use Claude Code, ChatGPT and Codex to move from idea to working software faster, and our team reviews everything before it reaches your product. Faster delivery, same standard."
   },
   {
     "id": "project",
