@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Plus } from './ui/Icons';
 import { useScrollReveals } from '../lib/gsap';
-import FaqVisual from '../assets/optimized/visuals/prism.webp';
+import FaqVisual from '../assets/optimized/photos/web-security.webp';
 
 const faqs = [
     {
@@ -64,7 +64,7 @@ export default function FAQ () {
                         <p data-reveal className="t-body mt-6 max-w-[34ch]">Still you have any questions? Contact our Team via any of Our Platform</p>
                         <div data-clip className="hidden lg:block mt-12">
                             <div className="media-frame slant-img aspect-[4/5]">
-                                <img src={FaqVisual} alt="" loading="lazy" decoding="async" width="1400" height="962" data-parallax="14" className="scale-[1.15]" />
+                                <img src={FaqVisual} alt="" loading="lazy" decoding="async" width="736" height="736" data-parallax="14" className="scale-[1.15]" />
                             </div>
                         </div>
                     </div>
