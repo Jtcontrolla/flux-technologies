@@ -3,13 +3,15 @@ import FluxMark from './ui/FluxMark';
 import Button from './ui/Button';
 import FloatingContact from './ui/FloatingContact';
 import Wave from '../assets/optimized/process-image.webp';
-import ImageDeck from './ui/ImageDeck';
+import ImageRing from './ui/ImageRing';
 import PhotoRobot from '../assets/optimized/photos/ai-robot.webp';
 import PhotoTeam from '../assets/optimized/photos/team-lagos.webp';
 import PhotoDesk from '../assets/optimized/photos/holo-desk.webp';
 import PhotoAiApp from '../assets/optimized/photos/app-ai.webp';
 import PhotoCloud from '../assets/optimized/photos/cloud-boardroom.webp';
 import PhotoMeeting from '../assets/optimized/photos/team-meeting.webp';
+import PhotoHandshake from '../assets/optimized/photos/ai-handshake.webp';
+import PhotoMinds from '../assets/optimized/photos/ai-minds.webp';
 
 const HERO_IMAGES = [
   { src: PhotoRobot, alt: 'Humanoid robot interacting with floating digital interfaces', position: '38% 50%' },
@@ -18,6 +20,8 @@ const HERO_IMAGES = [
   { src: PhotoAiApp, alt: 'Phone showing an AI assistant app with floating cards', position: '50% 40%' },
   { src: PhotoCloud, alt: 'Holographic cloud network above a boardroom table', position: '50% 50%' },
   { src: PhotoMeeting, alt: 'Colleagues reviewing documents in a bright office', position: '50% 35%' },
+  { src: PhotoHandshake, alt: 'A robotic hand shaking a human hand', position: '50% 50%' },
+  { src: PhotoMinds, alt: 'Two humanoid robots facing each other', position: '50% 50%' },
 ];
 import { gsap, useGsap, MOTION_OK } from '../lib/gsap';
 import { LOADER_EXIT_EVENT } from './HomeLoader';
@@ -181,13 +185,11 @@ export default function Hero() {
         {/* Visual */}
         <div className="lg:col-span-5 relative">
           <div data-hero-visual className="relative">
-            <div className="pr-[13%] pt-[11%] pb-10">
-              <ImageDeck
-                images={HERO_IMAGES}
-                className="aspect-[4/5] sm:aspect-[16/12] lg:aspect-[4/5]"
-                imgProps={{ fetchPriority: 'high', 'data-hero-img': '' }}
-              />
-            </div>
+            <ImageRing
+              images={HERO_IMAGES}
+              className="aspect-[5/4] sm:aspect-[16/10] lg:aspect-[1/1]"
+              imgProps={{ fetchPriority: 'high', 'data-hero-img': '' }}
+            />
             <span aria-hidden="true" data-hero-bar className="bar absolute -left-6 bottom-10 w-28" style={{ '--bar-h': '12px' }} />
             <span aria-hidden="true" data-hero-bar className="bar absolute -left-2 bottom-3 w-16 opacity-50" style={{ '--bar-h': '12px' }} />
           </div>
