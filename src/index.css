@@ -521,3 +521,15 @@ select.field-select {
 .chip-input:checked + label .chip-box { background: var(--brand); border-color: var(--brand); }
 .chip-input:checked + label .chip-box svg { opacity: 1; transform: scale(1); }
 .chip-input:focus-visible + label { outline: 2px solid var(--brand-text); outline-offset: 2px; }
+
+/* Hero image ring: turns anticlockwise seen from above (front moves right). */
+@keyframes flux-ring-spin {
+  from { transform: rotateX(-12deg) rotateY(0deg); }
+  to   { transform: rotateX(-12deg) rotateY(360deg); }
+}
+.flux-ring-face { position: absolute !important; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flux-ring-spin { transform: rotateX(-12deg); animation: flux-ring-spin var(--ring-dur, 28s) linear infinite; }
+.flux-ring:hover .flux-ring-spin { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .flux-ring-spin { animation: none; transform: rotateX(-12deg) rotateY(0deg); }
+}

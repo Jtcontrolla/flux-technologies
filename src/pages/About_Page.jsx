@@ -7,14 +7,15 @@ import CTABand from '../components/ui/CTABand';
 import FloatingContact from '../components/ui/FloatingContact';
 import FluxMark from '../components/ui/FluxMark';
 import StoryImage from '../assets/optimized/contact-image.webp';
-import PhotoBoardroom from '../assets/optimized/photos/team-boardroom.webp';
-import PhotoTeam from '../assets/optimized/photos/team-lagos.webp';
-import PhotoAnalytics from '../assets/optimized/photos/cloud-analytics.webp';
+// Photos from Unsplash (Unsplash License); credits in src/assets/optimized/photos/CREDITS.md
+import PhotoBoardroom from '../assets/optimized/photos/about-1.webp';
+import PhotoTeam from '../assets/optimized/photos/about-2.webp';
+import PhotoAnalytics from '../assets/optimized/photos/about-3.webp';
 
 const BAND = [
-  { src: PhotoBoardroom, alt: 'A team working on laptops around a boardroom table', pos: '50% 50%' },
-  { src: PhotoTeam, alt: 'Colleagues smiling together at a shared workspace', pos: '50% 50%' },
-  { src: PhotoAnalytics, alt: 'Team reviewing cloud analytics dashboards on laptops and tablets', pos: '50% 40%' },
+  { src: PhotoBoardroom, alt: 'A professional on a call at her laptop in a bright office', pos: '50% 50%' },
+  { src: PhotoTeam, alt: 'A woman smiling while working on a laptop', pos: '50% 30%' },
+  { src: PhotoAnalytics, alt: 'Three women in a meeting around a laptop', pos: '72% 50%' },
 ];
 import { useScrollReveals } from '../lib/gsap';
 

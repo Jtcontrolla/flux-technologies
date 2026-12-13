@@ -1,20 +1,21 @@
 import { useRef } from 'react';
 import { useScrollReveals } from '../../lib/gsap';
-import HoloDesk from '../../assets/optimized/photos/holo-desk.webp';
-import Robot from '../../assets/optimized/photos/ai-robot.webp';
-import Meeting from '../../assets/optimized/photos/team-boardroom.webp';
-import CloudRoom from '../../assets/optimized/photos/cloud-boardroom.webp';
-import Minds from '../../assets/optimized/photos/ai-minds.webp';
-import TeamLagos from '../../assets/optimized/photos/team-lagos.webp';
+// Photos from Unsplash (Unsplash License); credits in src/assets/optimized/photos/CREDITS.md
+import Design from '../../assets/optimized/photos/svc-design.webp';
+import Engineering from '../../assets/optimized/photos/svc-engineering.webp';
+import Project from '../../assets/optimized/photos/svc-project.webp';
+import Infra from '../../assets/optimized/photos/svc-infra.webp';
+import Ai from '../../assets/optimized/photos/svc-ai.webp';
+import Consult from '../../assets/optimized/photos/svc-consult.webp';
 import Network from '../../assets/optimized/visuals/network.webp';
 
 const VISUALS = {
-  design: HoloDesk,
-  engineering: Robot,
-  project: Meeting,
-  'it-infrastructure': CloudRoom,
-  'ai-ml': Minds,
-  'tech-consulting': TeamLagos,
+  design: Design,
+  engineering: Engineering,
+  project: Project,
+  'it-infrastructure': Infra,
+  'ai-ml': Ai,
+  'tech-consulting': Consult,
 };
 
 /**
@@ -37,7 +38,7 @@ export default function ServiceChapter({ id, title, intro, lead, groups, index, 
       {VISUALS[id] && (
         <div data-clip className="mt-10">
           <div className="media-frame slant-img aspect-[16/9]">
-            <img src={VISUALS[id]} alt="" loading="lazy" decoding="async" width="736" height="490" data-parallax="12" className="scale-[1.12]" />
+            <img src={VISUALS[id]} alt="" loading="lazy" decoding="async" width="1600" height="1067" data-parallax="12" className="scale-[1.12]" />
           </div>
         </div>
       )}
